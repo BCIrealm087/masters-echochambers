@@ -44,6 +44,8 @@ Last updated 2026-11-28.
 
 **First holdout review, 2026-11-28.** The [advisor report](docs/reports/m3-holdout-first-review.md) records +45.54 percentage points of internal reposting above the registered reference and +0.406 nats per action of predictive gain over the history model. Runtime evidence is archived. The second review awaits the remaining sensitivity results or feasibility dispositions.
 
+**Granularity follow-up, 2026-11-28.** Registered a [finer-grained community comparison](docs/reports/m3-holdout-first-review.md#follow-up-on-finer-grained-communities) for consideration after M3. The two dominant groups accounted for 99.43% of eligible holdout reposts.
+
 ## M2 · Repost feasibility and coverage
 
 **Objective.** Measure which observed Lula- and Bolsonaro-context reposts from 16–21 October 2022 have a verified action date, sharing account and historical original author.

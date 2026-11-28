@@ -34,6 +34,10 @@ This is evidence of persistent internal repost circulation within the corpus win
 
 Assigning all 5,545 unresolved destinations from otherwise eligible assigned sharers first outside and then inside their groups bounds the **raw internal share** at 96.16–96.28%. Endpoint refits can also change the grouping and matched expectation. Those comparisons are still running.
 
+## Follow-up on finer-grained communities
+
+The two dominant groups account for 99.43% of eligible holdout actions. The selection rule prioritized stability across seeds and selected a coarse partition. Treat that partition as the broad structural baseline. After the registered M3 sensitivities, consider whether either dominant group contains reproducible subcommunities with distinct patterns of reposting or item circulation. Compare higher-resolution whole-graph fits with within-group fits using discovery data. Measure stability, account and action coverage, and sensitivity to hubs. Compare the subdivision with its parent-group baseline on a fresh, untouched evaluation window. Use independently coded Portuguese content for any claim about political or linguistic differences. [Thesis roadmap](thesis-direction-synthesis.md#when-advanced-methods-become-relevant)
+
 ## Runtime and second review
 
 The completed primary reference used eight workers on the 16-core corpus host and finished 1,413 batches in about 4 hours 14 minutes. The separate day-only sensitivity spends much more time finding legal allocations on October 20. The aggregate record preserves a performance checkpoint with accepted draws, proposals and median batch duration. This gives future runs a benchmark for the broader reference as well as the primary one. Distinct-dyad, concentration, endpoint and alternative-reference comparisons will be reviewed together when their outputs or feasibility dispositions are available. The workflow continues under the frozen configuration.
