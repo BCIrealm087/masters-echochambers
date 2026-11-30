@@ -4,7 +4,7 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Revised sensitivity pipeline prepared. Original outputs preserved. Second review pending. |
+| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-sensitivity-addendum.md) | Revised sensitivity workflow running. Original outputs preserved. Second review pending. |
 
 ## M3 · Within-corpus repost pilot
 
@@ -59,6 +59,8 @@ Last updated 2026-11-30.
 **Sampler performance handoff, 2026-11-30.** The [final benchmark](docs/reports/m3-sampler-performance.md#final-benchmark-and-recommendation) measured 85.6% lower wall time at eight workers for equal proposal counts and 88.9% lower wall time in the paired exact-draw trials. A separately validated weighted method provides a feasible pooled alternative. The cancelled production stages remain stopped.
 
 **Revised sensitivity plan, 2026-11-30.** The researcher approved the [addendum](docs/reports/m3-sensitivity-addendum.md), which sets pilot gates, draw budgets, effect-size precision targets and a separate weighted pooled comparison. The original frozen outputs remain preserved.
+
+**Revised sensitivity launch, 2026-11-30.** Started all 12 [addendum cases](docs/reports/m3-sensitivity-addendum.md#launch-and-monitoring) in a detached workflow. The two top-1% exclusions, distinct dyads, and weighted pooling started their pilots first. The remaining cases run as slots free up.
 
 ## M2 · Repost feasibility and coverage
 

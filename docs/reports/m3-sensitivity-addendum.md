@@ -20,3 +20,10 @@ The exact pilots time fixed accepted draws with a two-minute batch timeout and p
 The [performance investigation](m3-sampler-performance.md#final-benchmark-and-recommendation) verified the optimized exact distribution and event-weighted scoring, but the new margins can change rejection rates. The launcher verifies the original freeze, ledger and membership hashes, the scenario ledgers and refits, and both experimental binary fingerprints. Exhaustive small fixtures passed for both candidate binaries. A reverse-time example also checked checkpoint reuse. The cancelled workflow and its five completed outputs are preserved under their original paths.
 
 Review effect sizes, eligibility, Monte Carlo precision, and feasibility dispositions together. Cross-case differences can reflect changes to the population or reference. The threshold for a materially weaker result is a five-point decline from the completed primary excess. Evidence here concerns observed reposting in the holdout window.
+
+
+## Launch and monitoring
+
+The workflow started at 20:10 UTC in the detached `revised-sensitivities` session on tmux socket `m3-revised`. The `/home` filesystem ran out of space before the first launch could start a job. The generated performance inputs and new evaluation checkpoints use private scratch on the root filesystem, with their existing `runs/local/` paths retained as symlinks. The five frozen outcomes and cancelled-run markers remain in their original directories. The host has about 35 GiB available for scratch at launch.
+
+Read `runs/local/m3-holdout-revised/workflow-status.json` for the workflow state and each case's `status.json` and `pilot-summary.json` for progress. Each valid result is committed locally as an atomic JSON file. The launcher emits a terminal bell at completion if attached. The user can disconnect from SSH or Codex while the jobs run.
