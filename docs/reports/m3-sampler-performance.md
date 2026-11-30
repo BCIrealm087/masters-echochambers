@@ -78,3 +78,43 @@ A close-to-zero Taylor approximation for the per-slot log weight changed the pai
 A conservative weighted rank test is a further option for the pooled null. Let W be the importance weight, T the event-weighted internal count and X the observed allocation. Add W(X) to both the weighted exceedance sum and the sum of proposal weights. The resulting ratio is a valid conservative Monte Carlo p-value under the fixed-margin null when the proposal covers every legal allocation, the observed allocation's weight can be evaluated, and the proposal is fixed independently of the observed pairing given the margins. The normalization of the proposal conditional on completion cancels in the ratio. For forward traversal, order the action rows by their own time and ID. Ordering the original rows by their paired observed action in a reverse weighted test would require a separate invariance check. The ordinary plus-one p-value belongs to the independent uniform sampler.
 
 A five-slot fixture enumerated all 11 legal observed and proposal allocations, with three distinct weights and positive probability of an incomplete proposal. The observed-weight replay matched exact proposal ratios. Enumerating the corrected test's 16 attainable p-values confirmed that its null rejection probability never exceeded the threshold on that fixture. In a separate calibration with 1,000 discovery-derived null observations per scenario and 512 weighted draws per observation, corrected rejection rates were 3.5%, 3.1% and 2.5% for the base, concentrated and concentrated self-repost cases. The corresponding enumerated tests rejected with probabilities 3.63%, 3.35% and 2.84%. In the additional self-repost case, the median number of effective moderate-tail exceedances was only 3.6. The corrected test addresses significance validity and does not stabilize the raw tail estimate. This test is an experimental alternative to the frozen protocol. It does not require claiming accurate estimates of an extreme tail probability. [Harrison, 2012](https://doi.org/10.1093/biomet/asr079)
+
+## Reproducing the final benchmark
+
+Build the timed compact binary from revision `c143e71` of [the C++ kernel](../../scripts/m3_reference_benchmark.cpp) with GCC 11.4.0 and `-O3 -march=native -std=c++17 -Wall -Wextra -DM3_USE_BOTH_RANDOM_HALVES`. Use the binary pinned by the [evaluation freeze](m3-evaluation-freeze.json) as the baseline. The native flag targets this Xeon. Other hosts should recompile and repeat the benchmark. The benchmark inputs derive from the frozen ledger and memberships with [the driver](../../scripts/m3_reference_benchmark.py) in `prepare` mode. Store those inputs locally. The following commands assume the baseline and native binary paths have been set and the two private data paths refer to the frozen directories.
+
+```bash
+study=runs/local/m3-performance
+discovery=runs/local/m3-discovery
+holdout=runs/local/m3-holdout
+python3 scripts/m3_reference_benchmark.py validate "$native"
+python3 scripts/m3_reference_benchmark.py concurrency "$study" "$baseline" "$native" \
+  "$study/production-workers-profile.json" --days 2022-10-19 2022-10-20 2022-10-21 all \
+  --proposals 512 --workers 8 --seed 1471100
+python3 scripts/m3_reference_benchmark.py compare-archive "$native" "$holdout/holdout.parquet" \
+  "$discovery/leiden-weighted/accounts.npy" "$discovery/leiden-weighted/0.5-3.npy" \
+  "$holdout/reference-day-context--True" "$study/native-exact-holdout-check.json"
+```
+
+Use the timing driver's `measure` command to repeat equal-accepted-draw trials with `--variant baseline --variant native-reverse --native "$native" --days 2022-10-20 2022-10-21 --draws 3 --limit 50000 --seed 9260`, passing the existing baseline and compact paths and a local output file. The [precision driver](../../scripts/m3_reference_precision.py) implements the reduced-budget, weighted real-input and synthetic calibration checks. The frozen output hashes, both reference implementations and the cancellation markers are the audit surfaces.
+
+## Final benchmark and recommendation
+
+The native compact reverse sampler achieved the performance target on the research-host benchmark. It preserved the legal-allocation reference and the event-weighted internal count. It completed identical targets of three accepted draws per day on October 20 and 21 in **50.5 seconds combined**, versus **454.1 seconds** with the frozen binary. That is an **88.9% wall-time reduction** in small trials. Proposal counts varied by chance. For a less variable throughput comparison, the three-seed single-worker profile used equal proposal counts on both days and the pooled input and took **84.6% less time**. The eight-worker profile covered all three dates and the pooled input and used **85.6% less wall time** across the equal-proposal trials.
+
+| Input | Frozen, eight workers | Native compact reverse, eight workers |
+| --- | ---: | ---: |
+| October 19 | 10.82 s | 1.99 s |
+| October 20 | 11.46 s | 1.29 s |
+| October 21 | 9.40 s | 1.28 s |
+| Pooled | 11.96 s | 1.72 s |
+
+Each cell used 4,096 total proposals and recorded acceptances separately. A forecast from those measured rates and the completed day-only run's actual proposal counts gives **9.1 hours** with the native sampler. The same calculation predicts 71.7 hours for the baseline, close to its observed 69.1 hours. These estimates assume comparable system load and proposal cost over the full run.
+
+The exact native candidate passed the exhaustive validation fixtures. Three independent 2,048-draw real-input checks on the `both` query strata matched the existing exact means within **0.003 percentage points** and central reference endpoints within **0.01 points**. Rerunning the checked-in comparison command reproduced those estimates exactly at the same seeds. The [final benchmark record](m3-sampler-performance-final.json) archives the inputs' hashes where measured, compiler settings, proposal counts, timings and exact comparisons. The benchmarked interface supports the event-weighted statistic for day-only and pooled comparisons. Other weighted or group statistics still use the frozen evaluator.
+
+**Day-only and similarly feasible strata.** Use the optimized exact kernel in a separately approved evaluation revision. A separately registered smaller draw budget could further shorten global effect-size sensitivities where their reference precision is adequate. Retain enough draws for any requested tail resolution and group correction.
+
+**Pooled.** The exact rejection benchmark remains limited by acceptance. Even at the measured eight-worker native rate, the weighted acceptance estimate implies roughly 19 days of compute per expected independent exact draw. Use the separately validated weighted proposal for pooled reference means and central ranges if the researcher approves a revised evaluation. A conservative weighted rank test is available as a validated prototype for a revised protocol, with a fixed proposal, an observed-allocation weight, independent proposal draws and explicit power checks. The pooled benchmark supplied no production p-value. These rules also apply when a sensitivity changes the eligible margins enough to make acceptance unpredictable.
+
+The investigation is complete. All five completed frozen outputs still match their saved hashes, and the pooled and 11 queued stages remain cancelled. The second M3 review can proceed with the completed evidence while decisions about rerunning the missing sensitivities remain with the researcher.

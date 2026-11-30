@@ -1,0 +1,464 @@
+{
+  "review_date_utc": "2026-11-30",
+  "timed_candidate_source_commit": "c143e71",
+  "timed_candidate_source_sha256": "514bfa1dc207a0280972062bcde0d1c15442ae5f5dd855a1829cc65522b17d0c",
+  "host": "Intel Xeon E-2378, 8 physical cores, 16 logical CPUs, 62 GiB RAM",
+  "compiler": "GCC 11.4.0",
+  "native_flags": [
+    "-O3",
+    "-march=native",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-DM3_USE_BOTH_RANDOM_HALVES"
+  ],
+  "equal_accepted_draws": {
+    "baseline": [
+      {
+        "day": "2022-10-20",
+        "variant": "baseline",
+        "seed": 9260,
+        "draw_target": 3,
+        "proposal_limit": 50000,
+        "accepted": 3,
+        "proposals": 10904,
+        "visited": null,
+        "seconds": 110.29193565499736,
+        "completed": true
+      },
+      {
+        "day": "2022-10-21",
+        "variant": "baseline",
+        "seed": 9260,
+        "draw_target": 3,
+        "proposal_limit": 50000,
+        "accepted": 3,
+        "proposals": 41455,
+        "visited": null,
+        "seconds": 343.78898680902785,
+        "completed": true
+      }
+    ],
+    "native": [
+      {
+        "day": "2022-10-20",
+        "seed": 9260,
+        "draw_target": 3,
+        "proposal_limit": 50000,
+        "accepted": 3,
+        "seconds": 11.56399967597099,
+        "proposals": 8801,
+        "visited": 1299034610,
+        "completed": true
+      },
+      {
+        "day": "2022-10-21",
+        "seed": 9260,
+        "draw_target": 3,
+        "proposal_limit": 50000,
+        "accepted": 3,
+        "seconds": 38.92527028394397,
+        "proposals": 27007,
+        "visited": 4483437741,
+        "completed": true
+      }
+    ],
+    "baseline_seconds": 454.0809224640252,
+    "native_seconds": 50.489269959914964,
+    "wall_time_reduction": 0.8888099731520542
+  },
+  "fixed_proposal_replicates_single_worker": [
+    {
+      "input": "2022-10-20",
+      "variant": "frozen",
+      "seed": 9260,
+      "seconds": 19.76837693701964,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 2
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "compact",
+      "seed": 9260,
+      "seconds": 4.207543974975124,
+      "proposals": 2048,
+      "visited": 304647594,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "native-halves",
+      "seed": 9260,
+      "seconds": 2.796129729016684,
+      "proposals": 2048,
+      "visited": 306609603,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "frozen",
+      "seed": 9260,
+      "seconds": 16.543139062006958,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "compact",
+      "seed": 9260,
+      "seconds": 4.619507608993445,
+      "proposals": 2048,
+      "visited": 340284149,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "native-halves",
+      "seed": 9260,
+      "seconds": 2.8998718920047395,
+      "proposals": 2048,
+      "visited": 324802200,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "frozen",
+      "seed": 9260,
+      "seconds": 22.32512225501705,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "compact",
+      "seed": 9260,
+      "seconds": 5.080805996956769,
+      "proposals": 2048,
+      "visited": 338985009,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "native-halves",
+      "seed": 9260,
+      "seconds": 3.3498386529972777,
+      "proposals": 2048,
+      "visited": 325845891,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "frozen",
+      "seed": 9262,
+      "seconds": 20.17432039603591,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 2
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "compact",
+      "seed": 9262,
+      "seconds": 4.207934371021111,
+      "proposals": 2048,
+      "visited": 305472497,
+      "accepted": 1
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "native-halves",
+      "seed": 9262,
+      "seconds": 2.7945722729782574,
+      "proposals": 2048,
+      "visited": 306578893,
+      "accepted": 1
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "frozen",
+      "seed": 9262,
+      "seconds": 16.871566927991807,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 1
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "compact",
+      "seed": 9262,
+      "seconds": 4.579652884975076,
+      "proposals": 2048,
+      "visited": 336108615,
+      "accepted": 1
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "native-halves",
+      "seed": 9262,
+      "seconds": 3.0500114950118586,
+      "proposals": 2048,
+      "visited": 341599422,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "frozen",
+      "seed": 9262,
+      "seconds": 20.202920940006152,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "compact",
+      "seed": 9262,
+      "seconds": 4.779196427960414,
+      "proposals": 2048,
+      "visited": 339978686,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "native-halves",
+      "seed": 9262,
+      "seconds": 3.23336874198867,
+      "proposals": 2048,
+      "visited": 344339082,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "frozen",
+      "seed": 9264,
+      "seconds": 20.185497007041704,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "compact",
+      "seed": 9264,
+      "seconds": 3.9929560589953326,
+      "proposals": 2048,
+      "visited": 288810147,
+      "accepted": 1
+    },
+    {
+      "input": "2022-10-20",
+      "variant": "native-halves",
+      "seed": 9264,
+      "seconds": 2.7581346119986847,
+      "proposals": 2048,
+      "visited": 301876340,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "frozen",
+      "seed": 9264,
+      "seconds": 16.718721245008055,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 0
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "compact",
+      "seed": 9264,
+      "seconds": 4.50672249001218,
+      "proposals": 2048,
+      "visited": 331876494,
+      "accepted": 1
+    },
+    {
+      "input": "2022-10-21",
+      "variant": "native-halves",
+      "seed": 9264,
+      "seconds": 2.9745019400143065,
+      "proposals": 2048,
+      "visited": 329711150,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "frozen",
+      "seed": 9264,
+      "seconds": 22.235721618984826,
+      "proposals": 2048,
+      "visited": null,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "compact",
+      "seed": 9264,
+      "seconds": 4.603419436956756,
+      "proposals": 2048,
+      "visited": 326207081,
+      "accepted": 0
+    },
+    {
+      "input": "all",
+      "variant": "native-halves",
+      "seed": 9264,
+      "seconds": 3.0962401389842853,
+      "proposals": 2048,
+      "visited": 328271850,
+      "accepted": 0
+    }
+  ],
+  "fixed_proposal_benchmark_eight_workers": {
+    "trials": [
+      {
+        "day": "2022-10-19",
+        "variant": "baseline",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 15,
+        "seconds": 10.820419821946416,
+        "binary_sha256": "0dd99c320b4375b4baed4169b46f99471dbc03b357e187bfaee59fdcd7f21e5e",
+        "input_sha256": "02a7d2f03949a4e5ff372514d2a70e24d74d4c1312ea743decca2d8a5660c06a"
+      },
+      {
+        "day": "2022-10-19",
+        "variant": "native-reverse",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 10,
+        "seconds": 1.9921513889566995,
+        "binary_sha256": "e0c593543b0bed1b4fb422b06a6c6589174fe61b64d106b8152ae59a42564e3a",
+        "input_sha256": "c8df584724d800cd08d863ff9a6fa772ec042a14283ba1c82cf4c419144c781f"
+      },
+      {
+        "day": "2022-10-20",
+        "variant": "baseline",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 0,
+        "seconds": 11.465117035957519,
+        "binary_sha256": "0dd99c320b4375b4baed4169b46f99471dbc03b357e187bfaee59fdcd7f21e5e",
+        "input_sha256": "398f87d1f8c34e8cee43766fe8e353dd5c5bba00c2ad8dbb3dc739dae818ba39"
+      },
+      {
+        "day": "2022-10-20",
+        "variant": "native-reverse",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 2,
+        "seconds": 1.2936593510094099,
+        "binary_sha256": "e0c593543b0bed1b4fb422b06a6c6589174fe61b64d106b8152ae59a42564e3a",
+        "input_sha256": "92086648978685b28a1268718615152d3edb5854a208008b4e1f630ba140df09"
+      },
+      {
+        "day": "2022-10-21",
+        "variant": "baseline",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 1,
+        "seconds": 9.395532823982649,
+        "binary_sha256": "0dd99c320b4375b4baed4169b46f99471dbc03b357e187bfaee59fdcd7f21e5e",
+        "input_sha256": "fe2a036afccf0c5aa68ad8153b6cc3a5a48b4ac2384779b9bb0c6d5ba7ca2ffa"
+      },
+      {
+        "day": "2022-10-21",
+        "variant": "native-reverse",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 0,
+        "seconds": 1.2812825869768858,
+        "binary_sha256": "e0c593543b0bed1b4fb422b06a6c6589174fe61b64d106b8152ae59a42564e3a",
+        "input_sha256": "6feb6cbd0ff7457a7ccf5d727617ab15d349755cae68659fa77333a651233fe9"
+      },
+      {
+        "day": "all",
+        "variant": "baseline",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 0,
+        "seconds": 11.957830069994088,
+        "binary_sha256": "0dd99c320b4375b4baed4169b46f99471dbc03b357e187bfaee59fdcd7f21e5e",
+        "input_sha256": "66be99f85eedadc488e3ac38fdda66336d2dfb6a0767f20aa11fda8fa883b2bc"
+      },
+      {
+        "day": "all",
+        "variant": "native-reverse",
+        "workers": 8,
+        "first_seed": 1471100,
+        "proposals": 4096,
+        "accepted": 0,
+        "seconds": 1.717027874023188,
+        "binary_sha256": "e0c593543b0bed1b4fb422b06a6c6589174fe61b64d106b8152ae59a42564e3a",
+        "input_sha256": "88f5c71585c2f69c53d44c91d44e7be468a4a0eefc135c9924e93ced8d3dcf12"
+      }
+    ],
+    "baseline_seconds": 43.63889975188067,
+    "native_seconds": 6.284121200966183,
+    "wall_time_reduction": 0.8559972584850661
+  },
+  "day_only_extrapolation": {
+    "archived_proposals_by_day": {
+      "2022-10-19": 2962440,
+      "2022-10-20": 41180609,
+      "2022-10-21": 58861907
+    },
+    "baseline_hours": 71.69829139506338,
+    "native_hours": 9.12774287578437
+  },
+  "exact_reference_archive_check": [
+    {
+      "day": "2022-10-19",
+      "query": "both",
+      "seed": 1471011,
+      "draws": 2048,
+      "slots": 224458,
+      "mean_difference_pp": -0.0027356357941386023,
+      "combined_mcse_pp": 0.0024611475165448736,
+      "quantile_differences_pp": [
+        0.006838695880745149,
+        -0.00246148499941512
+      ],
+      "seconds": 5.952601583034266
+    },
+    {
+      "day": "2022-10-20",
+      "query": "both",
+      "seed": 1471014,
+      "draws": 2048,
+      "slots": 205619,
+      "mean_difference_pp": -0.0027985273471813343,
+      "combined_mcse_pp": 0.0025666137727222444,
+      "quantile_differences_pp": [
+        -0.009240391208983567,
+        0.006930293406739452
+      ],
+      "seconds": 5.008446923980955
+    },
+    {
+      "day": "2022-10-21",
+      "query": "both",
+      "seed": 1471017,
+      "draws": 2048,
+      "slots": 210942,
+      "mean_difference_pp": -0.002357025516964484,
+      "combined_mcse_pp": 0.002570611356702916,
+      "quantile_differences_pp": [
+        -0.00187255264479802,
+        -0.0012207146988245654
+      ],
+      "seconds": 5.766810649016406
+    }
+  ],
+  "frozen_workflow_disposition": "cancelled; five completed outputs verified"
+}

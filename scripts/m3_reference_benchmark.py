@@ -1,5 +1,6 @@
 """Prepare isolated timing inputs for the M3 exact-sampler benchmark."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from itertools import permutations
 import json
 from pathlib import Path
@@ -43,10 +44,13 @@ def prepare(ledger, accounts, memberships, output):
             (output / f"{day}-reverse-risk.bin").write_bytes(reverse_risk)
 
 
-def measure(directory, baseline, compact, days, draws, limit, seeds, output, selected=None):
+def measure(directory, baseline, compact, days, draws, limit, seeds, output, selected=None,
+            native=None):
     variants = [("baseline", baseline, "forward"), ("compact-forward", compact, "forward"),
                 ("compact-reverse", compact, "reverse"),
                 ("compact-reverse-risk", compact, "reverse-risk")]
+    if native is not None:
+        variants.append(("native-reverse", native, "reverse"))
     if selected is not None:
         variants = [variant for variant in variants if variant[0] in selected]
     checkpoints = output.with_suffix(".cases")
@@ -125,6 +129,72 @@ def validate(binary):
     return checked
 
 
+def concurrency(directory, baseline, native, days, proposals, workers, seed, output):
+    """Measure proposal throughput at the worker count used by the frozen run."""
+    results = []
+    for day in days:
+        for name, binary, order in (("baseline", baseline, "forward"),
+                                    ("native-reverse", native, "reverse")):
+            payload = directory / f"{day}-{order}.bin"
+
+            def work(offset):
+                with payload.open("rb") as stream:
+                    result = subprocess.run([
+                        str(binary.resolve()), str(proposals+1), str(seed+offset), str(proposals),
+                    ], stdin=stream, capture_output=True)
+                if result.returncode != 4 or int(result.stderr.split()[0]) != proposals:
+                    raise ValueError(f"Unexpected fixed-proposal result on {day}, {name}")
+                return len(result.stdout.splitlines())
+
+            started = perf_counter()
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                accepted = list(pool.map(work, range(workers)))
+            elapsed = perf_counter()-started
+            record = dict(day=day, variant=name, workers=workers, first_seed=seed,
+                          proposals=proposals*workers, accepted=sum(accepted), seconds=elapsed,
+                          binary_sha256=digest(binary), input_sha256=digest(payload))
+            results.append(record)
+            atomic_json(output, results)
+            print(json.dumps(record), flush=True)
+
+
+def compare_archive(binary, ledger, accounts, memberships, checkpoints):
+    from m3_reference_precision import stratum_scores
+
+    archived = stratum_scores(checkpoints)
+    checks = []
+    strata = load_strata(ledger, np.load(accounts), np.load(memberships), days=HOLDOUT_DAYS)
+    for index, (day, context, data) in enumerate(strata):
+        if context != "both":
+            continue
+        sharers, authors = data["sharer"], data["author"]
+        action, publication = data["action_second"], data["original_second"]
+        sg, ag = data["sharer_group"], data["author_group"]
+        pivot = max(action.max(), publication.max())
+        original_order = np.argsort(pivot-publication, kind="stable")
+        payload = pack(authors[original_order], (pivot-publication)[original_order],
+                       sharers, pivot-action, ag[original_order], sg)
+        seed = 1471009 + index
+        start = perf_counter()
+        process = subprocess.run([str(binary.resolve()), "2048", str(seed), "80000"],
+                                 input=payload, capture_output=True, check=True)
+        trial = np.asarray(list(map(int, process.stdout.split())), dtype=float)*100/len(action)
+        ref = archived[index][:, 0]*100/len(action)
+        diff = float(trial.mean()-ref.mean())
+        mcse = float(np.hypot(trial.std(ddof=1)/np.sqrt(len(trial)),
+                              ref.std(ddof=1)/np.sqrt(len(ref))))
+        quantiles = np.quantile(trial, [.025, .975])-np.quantile(ref, [.025, .975])
+        if abs(diff) > min(.01, 4*mcse) or max(abs(quantiles)) > .02:
+            raise ValueError(f"Native exact sample disagrees with archived reference on {day}")
+        checks.append(dict(day=day, query=context, seed=seed, draws=len(trial), slots=len(action),
+                           mean_difference_pp=diff, combined_mcse_pp=mcse,
+                           quantile_differences_pp=quantiles.tolist(),
+                           seconds=perf_counter()-start))
+    if len(checks) != len(HOLDOUT_DAYS):
+        raise ValueError("Expected 'both' validation strata on all three days")
+    return checks
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -139,16 +209,38 @@ if __name__ == "__main__":
     timing.add_argument("--limit", type=int, required=True)
     timing.add_argument("--seed", type=int, action="append")
     timing.add_argument("--variant", action="append", choices=(
-        "baseline", "compact-forward", "compact-reverse", "compact-reverse-risk"))
+        "baseline", "compact-forward", "compact-reverse", "compact-reverse-risk",
+        "native-reverse"))
+    timing.add_argument("--native", type=Path, help="optional native-target build")
     fixture = commands.add_parser("validate")
     fixture.add_argument("binary", type=Path)
+    parallel = commands.add_parser("concurrency")
+    for name in ("directory", "baseline", "native", "output"):
+        parallel.add_argument(name, type=Path)
+    parallel.add_argument("--days", nargs="+", required=True)
+    parallel.add_argument("--proposals", type=int, default=512)
+    parallel.add_argument("--workers", type=int, default=8)
+    parallel.add_argument("--seed", type=int, default=1471100)
+    comparison = commands.add_parser("compare-archive")
+    for name in ("binary", "ledger", "accounts", "memberships", "checkpoints", "output"):
+        comparison.add_argument(name, type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.ledger, args.accounts, args.memberships, args.output)
     elif args.command == "measure":
         if min(args.draws, args.limit) < 1:
             parser.error("Draw and proposal limits must be positive")
+        if args.variant and "native-reverse" in args.variant and args.native is None:
+            parser.error("native-reverse requires --native")
         measure(args.directory, args.baseline, args.compact, args.days,
-                args.draws, args.limit, args.seed or [9260], args.output, args.variant)
-    else:
+                args.draws, args.limit, args.seed or [9260], args.output, args.variant, args.native)
+    elif args.command == "validate":
         print(f"{validate(args.binary)} comparisons against exhaustive distributions passed")
+    elif args.command == "concurrency":
+        if min(args.workers, args.proposals) < 1:
+            parser.error("Worker and proposal counts must be positive")
+        concurrency(args.directory, args.baseline, args.native, args.days, args.proposals,
+                    args.workers, args.seed, args.output)
+    else:
+        atomic_json(args.output, compare_archive(args.binary, args.ledger, args.accounts,
+                                                args.memberships, args.checkpoints))

@@ -4,7 +4,7 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Cancelled sensitivities remain stopped. Sampler performance investigation active. Second review pending. |
+| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Sampler performance benchmark complete. Cancelled sensitivities remain stopped. Second review pending. |
 
 ## M3 · Within-corpus repost pilot
 
@@ -12,7 +12,7 @@ Last updated 2026-11-30.
 
 **Completion condition.** Archive a reproducible discovery freeze, validated comparisons, holdout estimates and sensitivity results or a documented feasibility limit.
 
-**Current task.** Benchmark validated methods to speed up the matched-post sampler, especially day-only and pooled references. Aim for about 80% lower wall time at comparable precision. Keep the frozen M3 results and cancelled production runs intact, and archive measured gains or feasibility limits.
+**Current task.** Review the completed M3 results and record sensitivity dispositions. A revised sensitivity run requires the researcher’s decision. The original completed outputs and cancelled stage records are preserved.
 
 **Specification handoff, 2026-11-26.** Registered [protocol v1](docs/reports/m3-repost-pilot-specification.md) with a discovery-only selection rule, matched post-slot reference, history-aware prediction and interpretation thresholds. The executable manifest and fitted partition are pending implementation and verification.
 
@@ -55,6 +55,8 @@ Last updated 2026-11-30.
 **Weighted validation checkpoint, 2026-11-30.** On the two hardest completed daily strata, 2,048 weighted proposals per stratum reproduced the [exact reference means and central ranges](docs/reports/m3-sampler-performance.md#weighted-validation-on-completed-daily-references) within the benchmark tolerances. Pooled checks and exact throughput replication remain active.
 
 **Pooled benchmark checkpoint, 2026-11-30.** Independent weighted traversals agreed on the [center and central range of the pooled benchmark](docs/reports/m3-sampler-performance.md#independent-pooled-checks). Validated a conservative weighted-test correction on small fixtures and discovery-derived simulations. The exact timing replication remains in progress, and cancelled stages remain stopped.
+
+**Sampler performance handoff, 2026-11-30.** The [final benchmark](docs/reports/m3-sampler-performance.md#final-benchmark-and-recommendation) measured 85.6% lower wall time at eight workers for equal proposal counts and 88.9% lower wall time in the paired exact-draw trials. A separately validated weighted method provides a feasible pooled alternative. The cancelled production stages remain stopped.
 
 ## M2 · Repost feasibility and coverage
 
