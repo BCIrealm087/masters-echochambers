@@ -4,7 +4,15 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| Next · Distinct-item circulation and prior contact | [Plan the item-circulation and prior-contact audit](docs/reports/thesis-direction-synthesis.md#work-sequence-and-evidence-needed-to-advance) | Queued. M3 sensitivity review is complete. |
+| M4 · Distinct-item circulation and prior contact | [Audit exact prior-contact linkage on discovery data](docs/reports/m4-contact-coverage.md) | Bounded host pilot launched. Coverage and independent validation pending. |
+
+## M4 · Distinct-item circulation and prior contact
+
+**Objective.** Establish whether the archive can link a prior reply to a quote of the exact item, and measure coverage before interpreting same-item contact and distinct-item circulation across the frozen groups.
+
+**Completion condition for the active task.** Reconcile the discovery join and denominators, verify positive links and near misses independently, and archive aggregate coverage, runtime and a feasibility decision.
+
+**Pilot launch, 2026-11-30.** Passed synthetic extraction and match checks and started the [bounded October 16 host audit](docs/reports/m4-contact-coverage.md), with the previous day of reply coverage.
 
 ## M3 · Within-corpus repost pilot
 
