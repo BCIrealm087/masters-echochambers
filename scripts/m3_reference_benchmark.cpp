@@ -14,7 +14,34 @@
 using Word = std::uint64_t;
 using Code = std::uint32_t;
 
-Code bounded(std::mt19937_64& random, Code length) {
+class RandomWords {
+public:
+    explicit RandomWords(Word seed) : engine(seed) {}
+
+    Code operator()() {
+#ifdef M3_USE_BOTH_RANDOM_HALVES
+        if (has_upper) {
+            has_upper = false;
+            return upper;
+        }
+        const Word word = engine();
+        upper = static_cast<Code>(word >> 32);
+        has_upper = true;
+        return static_cast<Code>(word);
+#else
+        return static_cast<Code>(engine());
+#endif
+    }
+
+private:
+    std::mt19937_64 engine;
+#ifdef M3_USE_BOTH_RANDOM_HALVES
+    Code upper = 0;
+    bool has_upper = false;
+#endif
+};
+
+Code bounded(RandomWords& random, Code length) {
     if (length == 1) return 0;
     Word product = Word(static_cast<Code>(random())) * length;
     if (static_cast<Code>(product) < length) {
@@ -30,7 +57,7 @@ int sample(const std::vector<Slot>& rows, const std::vector<Slot>& released,
            const std::vector<Code>& release_end, unsigned account_bits, Word draws,
            Word seed, Word limit, std::size_t accounts) {
     const Slot account_mask = (Slot{1} << account_bits) - 1;
-    std::mt19937_64 random(seed);
+    RandomWords random(seed);
     std::vector<Slot> pool(rows.size());
     std::vector<Code> counts(Weighted ? accounts : 0);
     std::vector<Code> initial_counts(counts.size());
