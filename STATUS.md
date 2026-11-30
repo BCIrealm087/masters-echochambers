@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-11-28.
+Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | First holdout review archived. Sensitivities running. Second review pending. |
+| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Pooled and queued sensitivities cancelled at researcher request. Day-only result available. Second review pending. |
 
 ## M3 · Within-corpus repost pilot
 
@@ -45,6 +45,8 @@ Last updated 2026-11-28.
 **First holdout review, 2026-11-28.** The [advisor report](docs/reports/m3-holdout-first-review.md) records +45.54 percentage points of internal reposting above the registered reference and +0.406 nats per action of predictive gain over the history model. Runtime evidence is archived. The second review awaits the remaining sensitivity results or feasibility dispositions.
 
 **Granularity follow-up, 2026-11-28.** Registered a [finer-grained community comparison](docs/reports/m3-holdout-first-review.md#follow-up-on-finer-grained-communities) for consideration after M3. The two dominant groups accounted for 99.43% of eligible holdout reposts.
+
+**Run disposition, 2026-11-30.** The day-only sensitivity finished. The researcher stopped the pooled reference and cancelled the 11 queued sensitivity stages. The five completed outputs were verified against their saved hashes. The second review can use the completed outputs and record the cancelled comparisons.
 
 ## M2 · Repost feasibility and coverage
 
