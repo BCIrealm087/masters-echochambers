@@ -1,0 +1,112 @@
+{
+  "date_utc": "2026-11-30",
+  "frozen_evaluator_sha256": "c7a7944ee666ca67a92bf3d8a8650f3fdee4a102a99e121d1e44d2741211ffad",
+  "workflow_sha256": "ef2e97774b94139e4bfb8499676e1d4acde5fe05f5513bf1f1698694a32fd6be",
+  "support_sha256": {
+    "m3_reference_precision.py": "f44aaa034c2efee67327a17d568d721f1985fc0bf319e059e8656fc9426953cb",
+    "m3_distinct_dyads.py": "0e99e6fa46c6736fe760c17b858d28016340fb7632a1805ca0e53885b47b0fdb",
+    "m3_reference_score.py": "e59be322aaf4c53f06d8ca81095e292ec8219e4f733b0b65cec0fb01882dab57"
+  },
+  "native_binary_sha256": "e0c593543b0bed1b4fb422b06a6c6589174fe61b64d106b8152ae59a42564e3a",
+  "weighted_binary_sha256": "9e818f4b0a569e596e9f06083c88f5d59493668219ad8966bf151d9a788d41fb",
+  "primary_excess_pp": 45.53717509466361,
+  "primary_observed_share": 0.9627427616454943,
+  "seed": 2026113001,
+  "exact_batch_size": 16,
+  "pilot_draws": 8,
+  "initial_exact_draws": 249,
+  "max_exact_draws": 999,
+  "max_mean_mc_half_width_pp": 0.1,
+  "threshold_guard_band_pp": 1.0,
+  "reference_workers_per_case": 2,
+  "dyad_workers": 2,
+  "exact_stage_estimated_limit_seconds": 2700,
+  "proposals_per_draw": 10000,
+  "pilot_batch_timeout_seconds": 120,
+  "production_batch_timeout_seconds": 180,
+  "pooled_pilot_draws": 64,
+  "pooled_initial_draws": 512,
+  "pooled_max_draws": 2048,
+  "pooled_timeout_seconds": 600,
+  "pooled_mean_agreement_pp": 0.01,
+  "pooled_endpoint_agreement_pp": 0.02,
+  "pooled_minimum_ess_fraction": 0.75,
+  "queue": [
+    {
+      "name": "exclude-author-1pct",
+      "method": "exact",
+      "exclude": [
+        "author",
+        "1%"
+      ]
+    },
+    {
+      "name": "exclude-target-1pct",
+      "method": "exact",
+      "exclude": [
+        "target",
+        "1%"
+      ]
+    },
+    {
+      "name": "distinct-dyads",
+      "method": "dyad"
+    },
+    {
+      "name": "reference-pooled",
+      "method": "weighted"
+    },
+    {
+      "name": "endpoint-internal-rare",
+      "method": "exact",
+      "scenario": "internal-rare"
+    },
+    {
+      "name": "endpoint-external-rare",
+      "method": "exact",
+      "scenario": "external-rare"
+    },
+    {
+      "name": "endpoint-internal-frequent",
+      "method": "exact",
+      "scenario": "internal-frequent"
+    },
+    {
+      "name": "endpoint-external-frequent",
+      "method": "exact",
+      "scenario": "external-frequent"
+    },
+    {
+      "name": "exclude-author-1",
+      "method": "exact",
+      "exclude": [
+        "author",
+        "1"
+      ]
+    },
+    {
+      "name": "exclude-target-1",
+      "method": "exact",
+      "exclude": [
+        "target",
+        "1"
+      ]
+    },
+    {
+      "name": "exclude-author-5",
+      "method": "exact",
+      "exclude": [
+        "author",
+        "5"
+      ]
+    },
+    {
+      "name": "exclude-target-5",
+      "method": "exact",
+      "exclude": [
+        "target",
+        "5"
+      ]
+    }
+  ]
+}

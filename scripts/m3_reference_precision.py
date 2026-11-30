@@ -124,14 +124,14 @@ def exhaustive_corrected_test():
                 test_draws=2, attainable_values=len(p_distribution))
 
 
-def importance_report(binary, payload, draws, seed, exact=None, count_origin=0):
+def importance_report(binary, payload, draws, seed, exact=None, count_origin=0, timeout=None):
     started = perf_counter()
     with payload.open("rb", buffering=0) as stream:
         slots = int.from_bytes(stream.read(8), "little")
         stream.seek(0)
         result = subprocess.run([str(binary.resolve()), str(draws), str(seed),
                                  str(4*draws), "--importance"], stdin=stream,
-                                capture_output=True, check=True)
+                                capture_output=True, check=True, timeout=timeout)
     elapsed = perf_counter() - started
     proposals, visited = map(int, result.stderr.split())
     values = np.loadtxt(result.stdout.splitlines(), ndmin=2)

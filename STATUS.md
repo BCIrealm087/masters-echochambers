@@ -4,7 +4,7 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Sampler performance benchmark complete. Cancelled sensitivities remain stopped. Second review pending. |
+| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Revised sensitivity pipeline prepared. Original outputs preserved. Second review pending. |
 
 ## M3 · Within-corpus repost pilot
 
@@ -12,7 +12,7 @@ Last updated 2026-11-30.
 
 **Completion condition.** Archive a reproducible discovery freeze, validated comparisons, holdout estimates and sensitivity results or a documented feasibility limit.
 
-**Current task.** Review the completed M3 results and record sensitivity dispositions. A revised sensitivity run requires the researcher’s decision. The original completed outputs and cancelled stage records are preserved.
+**Current task.** Run the revised sensitivities under the registered addendum and review their effects, Monte Carlo precision and feasibility dispositions together with the completed M3 results.
 
 **Specification handoff, 2026-11-26.** Registered [protocol v1](docs/reports/m3-repost-pilot-specification.md) with a discovery-only selection rule, matched post-slot reference, history-aware prediction and interpretation thresholds. The executable manifest and fitted partition are pending implementation and verification.
 
@@ -57,6 +57,8 @@ Last updated 2026-11-30.
 **Pooled benchmark checkpoint, 2026-11-30.** Independent weighted traversals agreed on the [center and central range of the pooled benchmark](docs/reports/m3-sampler-performance.md#independent-pooled-checks). Validated a conservative weighted-test correction on small fixtures and discovery-derived simulations. The exact timing replication remains in progress, and cancelled stages remain stopped.
 
 **Sampler performance handoff, 2026-11-30.** The [final benchmark](docs/reports/m3-sampler-performance.md#final-benchmark-and-recommendation) measured 85.6% lower wall time at eight workers for equal proposal counts and 88.9% lower wall time in the paired exact-draw trials. A separately validated weighted method provides a feasible pooled alternative. The cancelled production stages remain stopped.
+
+**Revised sensitivity plan, 2026-11-30.** The researcher approved the [addendum](docs/reports/m3-sensitivity-addendum.md), which sets pilot gates, draw budgets, effect-size precision targets and a separate weighted pooled comparison. The original frozen outputs remain preserved.
 
 ## M2 · Repost feasibility and coverage
 
