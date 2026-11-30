@@ -4,7 +4,7 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-sensitivity-addendum.md) | Revised sensitivity workflow running. Original outputs preserved. Second review pending. |
+| Next · Distinct-item circulation and prior contact | [Plan the item-circulation and prior-contact audit](docs/reports/thesis-direction-synthesis.md#work-sequence-and-evidence-needed-to-advance) | Queued. M3 sensitivity review is complete. |
 
 ## M3 · Within-corpus repost pilot
 
@@ -12,7 +12,7 @@ Last updated 2026-11-30.
 
 **Completion condition.** Archive a reproducible discovery freeze, validated comparisons, holdout estimates and sensitivity results or a documented feasibility limit.
 
-**Current task.** Run the revised sensitivities under the registered addendum and review their effects, Monte Carlo precision and feasibility dispositions together with the completed M3 results.
+**Disposition.** Complete. The [second review](docs/reports/m3-holdout-second-review.md) archives the primary and day-only exact tests, all 12 revised sensitivity comparisons, and performance measurements. The pooled sensitivity has a weighted descriptive estimate.
 
 **Specification handoff, 2026-11-26.** Registered [protocol v1](docs/reports/m3-repost-pilot-specification.md) with a discovery-only selection rule, matched post-slot reference, history-aware prediction and interpretation thresholds. The executable manifest and fitted partition are pending implementation and verification.
 
@@ -61,6 +61,8 @@ Last updated 2026-11-30.
 **Revised sensitivity plan, 2026-11-30.** The researcher approved the [addendum](docs/reports/m3-sensitivity-addendum.md), which sets pilot gates, draw budgets, effect-size precision targets and a separate weighted pooled comparison. The original frozen outputs remain preserved.
 
 **Revised sensitivity launch, 2026-11-30.** Started all 12 [addendum cases](docs/reports/m3-sensitivity-addendum.md#launch-and-monitoring) in a detached workflow. The two top-1% exclusions, distinct dyads, and weighted pooling started their pilots first. The remaining cases run as slots free up.
+
+**M3 completion handoff, 2026-11-30.** Verified and archived [all sensitivity outcomes](docs/reports/m3-holdout-second-review.md). The excess ranged from +40.75 to +46.77 percentage points, with the largest reduction after excluding the top 1% of authors. The revised workflow took 15 minutes 53 seconds. The next milestone is distinct-item circulation and the [prior-contact coverage audit](docs/reports/repost-intermediaries.md).
 
 ## M2 · Repost feasibility and coverage
 

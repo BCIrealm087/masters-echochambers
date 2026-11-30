@@ -1,0 +1,1742 @@
+{
+  "review_date_utc": "2026-11-30",
+  "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+  "primary": {
+    "slots": 4770214,
+    "draws": 9999,
+    "observed_share": 0.9627427616454943,
+    "expected_share": 0.5073710106988581,
+    "excess_percentage_points": 45.53717509466361,
+    "plus_one_upper_p": 0.0001
+  },
+  "day_only": {
+    "draws": 9999,
+    "strata": [
+      {
+        "day": "2022-10-19",
+        "context": "all",
+        "slots": 1559155,
+        "observed_internal": 1510837,
+        "reference_mean_internal": 764732.5741574158,
+        "proposals": 2962440
+      },
+      {
+        "day": "2022-10-20",
+        "context": "all",
+        "slots": 1647731,
+        "observed_internal": 1583846,
+        "reference_mean_internal": 814611.8312831284,
+        "proposals": 41180609
+      },
+      {
+        "day": "2022-10-21",
+        "context": "all",
+        "slots": 1563328,
+        "observed_internal": 1497806,
+        "reference_mean_internal": 785734.1501150115,
+        "proposals": 58861907
+      }
+    ],
+    "slots": 4770214,
+    "observed_share": 0.9627427616454943,
+    "expected_share": 0.4958013530536692,
+    "excess_percentage_points": 46.69414085918251,
+    "practical_screens": {
+      "2.5": true,
+      "5": true,
+      "10": true,
+      "20": true
+    },
+    "central_95_reference_share": [
+      0.49535910757882146,
+      0.49623665730719835
+    ],
+    "plus_one_upper_p": 0.0001
+  },
+  "revised_runs": {
+    "exclude-author-1pct": {
+      "result": {
+        "draws": 999,
+        "observed_share": 0.8833998577695867,
+        "reference_mean_share": 0.4759357744631388,
+        "excess_pp": 40.7464083306448,
+        "difference_from_primary_pp": -4.790766764018812,
+        "reference_central_95_share": [
+          0.47493032462589396,
+          0.47688649361966384
+        ],
+        "reference_mean_mcse_pp": 0.0015745878221575928,
+        "excess_mc_95_pp": [
+          40.74332213851337,
+          40.749494522776224
+        ],
+        "extend": true,
+        "draw_precision_met": true,
+        "near_comparison_threshold": true,
+        "method": "exact compact reverse, event weighted",
+        "slots": 798704,
+        "elapsed_seconds": 19.830994826974347,
+        "observed_internal": 705575,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 107679,
+            "proposals": 4657
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 126926,
+            "proposals": 4264
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 39151,
+            "proposals": 1487
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 140701,
+            "proposals": 28250
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 90515,
+            "proposals": 7415
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 30024,
+            "proposals": 1374
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 138740,
+            "proposals": 12940
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 92158,
+            "proposals": 39832
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 32810,
+            "proposals": 1480
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:10:54+00:00",
+        "finished_utc": "2026-11-30T20:11:16+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "f7a2d2041b600f740da692ca55dd9686b64b50a612217d326ec7ae72616227cf"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 6.238035537680844,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 107679,
+            "proposals": 33,
+            "worker_seconds": 0.054403513961005956
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 126926,
+            "proposals": 25,
+            "worker_seconds": 0.06160417495993897
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 39151,
+            "proposals": 9,
+            "worker_seconds": 0.012921831978019327
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 140701,
+            "proposals": 247,
+            "worker_seconds": 0.10778945498168468
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 90515,
+            "proposals": 62,
+            "worker_seconds": 0.03277633304242045
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 30024,
+            "proposals": 11,
+            "worker_seconds": 0.006608715979382396
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 138740,
+            "proposals": 120,
+            "worker_seconds": 0.06644076103111729
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 92158,
+            "proposals": 143,
+            "worker_seconds": 0.041438243992161006
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 32810,
+            "proposals": 16,
+            "worker_seconds": 0.016854594985488802
+          }
+        ]
+      }
+    },
+    "exclude-target-1pct": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9356887195473964,
+        "reference_mean_share": 0.5052283593581312,
+        "excess_pp": 43.04603601892653,
+        "difference_from_primary_pp": -2.491139075737081,
+        "reference_central_95_share": [
+          0.5045658191416109,
+          0.5059320771512821
+        ],
+        "reference_mean_mcse_pp": 0.002169408699661348,
+        "excess_mc_95_pp": [
+          43.04178397787519,
+          43.050288059977866
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 1671573,
+        "elapsed_seconds": 27.6875089709647,
+        "observed_internal": 1564072,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 258023,
+            "proposals": 3800
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 255905,
+            "proposals": 1689
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 93846,
+            "proposals": 520
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 262994,
+            "proposals": 58120
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 164705,
+            "proposals": 2386
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 74846,
+            "proposals": 503
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 297721,
+            "proposals": 33564
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 178483,
+            "proposals": 9899
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 85050,
+            "proposals": 662
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:10:54+00:00",
+        "finished_utc": "2026-11-30T20:11:24+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "26a622265c970ab7b4675f8f324354fe4a39f561a0e347d631291f99e9624ccd"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 43.403280915033974,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 258023,
+            "proposals": 89,
+            "worker_seconds": 0.12604035396361724
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 255905,
+            "proposals": 43,
+            "worker_seconds": 0.07677957898704335
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 93846,
+            "proposals": 14,
+            "worker_seconds": 0.02110901300329715
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 262994,
+            "proposals": 1984,
+            "worker_seconds": 0.6667565840180032
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 164705,
+            "proposals": 120,
+            "worker_seconds": 0.07120137801393867
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 74846,
+            "proposals": 18,
+            "worker_seconds": 0.027280009991955012
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 297721,
+            "proposals": 1108,
+            "worker_seconds": 1.2206777169485576
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 178483,
+            "proposals": 348,
+            "worker_seconds": 0.537328239006456
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 85050,
+            "proposals": 16,
+            "worker_seconds": 0.0417929679970257
+          }
+        ]
+      }
+    },
+    "distinct-dyads": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9496535317556088,
+        "reference_mean_share": 0.5005280479013952,
+        "excess_pp": 44.91254838542137,
+        "difference_from_primary_pp": -0.6246267092422428,
+        "reference_central_95_share": [
+          0.5001127757045177,
+          0.5009615955864409
+        ],
+        "reference_mean_mcse_pp": 0.0013609849759764873,
+        "excess_mc_95_pp": [
+          44.909880854868454,
+          44.91521591597428
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "observed_distinct_dyads": 3161473,
+        "method": "exact whole-window distinct dyads",
+        "elapsed_seconds": 952.634709394013
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:10:54+00:00",
+        "finished_utc": "2026-11-30T20:26:47+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "7d9dc693f4c1ef7a687d3433503cfaad5350712d42d33a41b25533ace09d5cd5"
+      },
+      "pilot": {
+        "draws": 8,
+        "seconds": 50.87034634099109,
+        "proposed_initial_seconds": 1583.3395298633477,
+        "workers": 2
+      }
+    },
+    "reference-pooled": {
+      "result": {
+        "method": "pooled sequential importance sampling",
+        "draws_per_repeat": 512,
+        "repeats": [
+          {
+            "input": "forward",
+            "slots": 4770214,
+            "seed": 12509178619503863091,
+            "complete_draws": 512,
+            "proposals": 512,
+            "visited": 2442349568,
+            "seconds": 63.539313498011325,
+            "ess": 511.32074337219245,
+            "max_weight": 0.0021802120553436896,
+            "time_feasible_proposal_acceptance_estimate": 2.5657042630780554e-10,
+            "mean_pp": 49.50260316429909,
+            "mean_mcse_pp": 0.0009665940560477628,
+            "reference_quantiles_pp": [
+              49.45897605432377,
+              49.548447931266814
+            ]
+          },
+          {
+            "input": "forward",
+            "slots": 4770214,
+            "seed": 14182620094602633445,
+            "complete_draws": 512,
+            "proposals": 512,
+            "visited": 2442349568,
+            "seconds": 65.15558372600935,
+            "ess": 511.32085583345,
+            "max_weight": 0.0021416792946349376,
+            "time_feasible_proposal_acceptance_estimate": 2.5631313770215057e-10,
+            "mean_pp": 49.5014506720554,
+            "mean_mcse_pp": 0.0009944870866031561,
+            "reference_quantiles_pp": [
+              49.45887123722332,
+              49.54633062583775
+            ]
+          }
+        ],
+        "mean_difference_pp": 0.0011524922436905172,
+        "max_endpoint_difference_pp": 0.0021173054290670734,
+        "qualified": true,
+        "observed_share": 0.9627427616454943,
+        "reference_mean_pp": 49.50202691817724,
+        "reference_mean_mcse_pp": 0.0006934170164135178,
+        "excess_pp": 46.77224924637219,
+        "p_value_disposition": "not part of this addendum",
+        "elapsed_seconds": 140.20770168001764
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:10:54+00:00",
+        "finished_utc": "2026-11-30T20:13:14+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "dbef369d30ef43e20b47290087ca24f9d076f75a69f2d69daf500ffbb1ec4d77"
+      },
+      "pilot": {
+        "draws": 64,
+        "seconds": 8.362083969986998,
+        "proposals": 64,
+        "ess": 63.9348742423397
+      }
+    },
+    "endpoint-internal-rare": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.8654474838520566,
+        "reference_mean_share": 0.42157168901520264,
+        "excess_pp": 44.3875794836854,
+        "difference_from_primary_pp": -1.14959561097821,
+        "reference_central_95_share": [
+          0.4211872742690242,
+          0.4219848204097442
+        ],
+        "reference_mean_mcse_pp": 0.001377816931001694,
+        "excess_mc_95_pp": [
+          44.384878962500636,
+          44.390280004870164
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4776150,
+        "elapsed_seconds": 139.73258039401844,
+        "observed_internal": 4133507,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 10138
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 2151
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 730
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 154345
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 2984
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 492
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 54124
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 6163
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 661
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:11:16+00:00",
+        "finished_utc": "2026-11-30T20:13:39+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "71a0486a5fe65d5bd92308e814418940c92597f923fd5024dd0944612b78664d"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 119.70613635424161,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 277,
+            "worker_seconds": 0.5061004810268059
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 57,
+            "worker_seconds": 0.25835455098422244
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 10,
+            "worker_seconds": 0.04428863595239818
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 3746,
+            "worker_seconds": 3.8308358030044474
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 57,
+            "worker_seconds": 0.1389579949900508
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 17,
+            "worker_seconds": 0.046689881943166256
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 1804,
+            "worker_seconds": 2.6105638310546055
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 169,
+            "worker_seconds": 0.1988208509865217
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 29,
+            "worker_seconds": 0.05734853900503367
+          }
+        ]
+      }
+    },
+    "endpoint-external-rare": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.8653053191377993,
+        "reference_mean_share": 0.42154769092596844,
+        "excess_pp": 44.37576282118309,
+        "difference_from_primary_pp": -1.1614122734805221,
+        "reference_central_95_share": [
+          0.42118061618667757,
+          0.4219636317954838
+        ],
+        "reference_mean_mcse_pp": 0.0013193266788946978,
+        "excess_mc_95_pp": [
+          44.373176940892456,
+          44.37834870147372
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4776150,
+        "elapsed_seconds": 140.58051225496456,
+        "observed_internal": 4132828,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 10171
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 1709
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 682
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 158550
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 3466
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 487
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 50617
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 6180
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 695
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:11:24+00:00",
+        "finished_utc": "2026-11-30T20:13:48+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "3297b7c6a5f4e441ba07d9a9c90c4652edbf27e164b5f06083f6655044b80291"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 94.86671696417034,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 200,
+            "worker_seconds": 0.424936490948312
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 47,
+            "worker_seconds": 0.28196844999911264
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 23,
+            "worker_seconds": 0.06787729996722192
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 3239,
+            "worker_seconds": 3.3123652249923907
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 150,
+            "worker_seconds": 0.2373212130041793
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 16,
+            "worker_seconds": 0.04767723398981616
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 912,
+            "worker_seconds": 1.4938110379735008
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 129,
+            "worker_seconds": 0.1752988279913552
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 20,
+            "worker_seconds": 0.05459752003662288
+          }
+        ]
+      }
+    },
+    "endpoint-internal-frequent": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9646730106885253,
+        "reference_mean_share": 0.5078854862305918,
+        "excess_pp": 45.67875244579335,
+        "difference_from_primary_pp": 0.14157735112974024,
+        "reference_central_95_share": [
+          0.5074784502161783,
+          0.5082520858850748
+        ],
+        "reference_mean_mcse_pp": 0.0013288654229837587,
+        "excess_mc_95_pp": [
+          45.6761478695643,
+          45.6813570220224
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4776150,
+        "elapsed_seconds": 170.69463528203778,
+        "observed_internal": 4607423,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 8530
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 2294
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 693
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 186935
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 3117
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 502
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 57670
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 5571
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 701
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:13:14+00:00",
+        "finished_utc": "2026-11-30T20:16:08+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "e44dbc1fdf0d18db3f9cfd03012dd4886545664cbe1a5252720ffa172ca3af45"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 187.68419886918127,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 308,
+            "worker_seconds": 0.6518582769786008
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 60,
+            "worker_seconds": 0.32415094698080793
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 21,
+            "worker_seconds": 0.05968838499393314
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 7239,
+            "worker_seconds": 7.476985191984568
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 67,
+            "worker_seconds": 0.18639621703187004
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 17,
+            "worker_seconds": 0.05480795004405081
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 1840,
+            "worker_seconds": 3.0334369060001336
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 162,
+            "worker_seconds": 0.21403261896921322
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 21,
+            "worker_seconds": 0.05867235001642257
+          }
+        ]
+      }
+    },
+    "endpoint-external-frequent": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9636768108204307,
+        "reference_mean_share": 0.508125617636527,
+        "excess_pp": 45.55511931839037,
+        "difference_from_primary_pp": 0.01794422372675797,
+        "reference_central_95_share": [
+          0.5076763501983815,
+          0.5085542958240424
+        ],
+        "reference_mean_mcse_pp": 0.001483260559770015,
+        "excess_mc_95_pp": [
+          45.55221212769322,
+          45.55802650908752
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4776150,
+        "elapsed_seconds": 155.78650705399923,
+        "observed_internal": 4602665,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 10118
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 1826
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 709
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 163488
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 2964
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 507
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 52092
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 6036
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 669
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:13:39+00:00",
+        "finished_utc": "2026-11-30T20:16:18+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "4f7f0d18184101892ed1cd45aeae3e6161e744e4ff88d56614bf3ec19b5067b1"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 192.11847068887437,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 645234,
+            "proposals": 486,
+            "worker_seconds": 0.9127110759727657
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 691140,
+            "proposals": 69,
+            "worker_seconds": 0.3027126310043968
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224530,
+            "proposals": 18,
+            "worker_seconds": 0.05483072600327432
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 927631,
+            "proposals": 8592,
+            "worker_seconds": 8.326314434991218
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 516025,
+            "proposals": 90,
+            "worker_seconds": 0.19300772697897628
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205806,
+            "proposals": 14,
+            "worker_seconds": 0.051363038015551865
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 915922,
+            "proposals": 1215,
+            "worker_seconds": 2.1395653929794207
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 438826,
+            "proposals": 284,
+            "worker_seconds": 0.3088331040344201
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 211036,
+            "proposals": 23,
+            "worker_seconds": 0.05562384199583903
+          }
+        ]
+      }
+    },
+    "exclude-author-1": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.961223996314925,
+        "reference_mean_share": 0.5034045668569126,
+        "excess_pp": 45.78194294580125,
+        "difference_from_primary_pp": 0.2447678511376381,
+        "reference_central_95_share": [
+          0.50297429747789,
+          0.5038161751592253
+        ],
+        "reference_mean_mcse_pp": 0.0014410195744632222,
+        "excess_mc_95_pp": [
+          45.7791185474353,
+          45.78476734416719
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4569785,
+        "elapsed_seconds": 132.67503826500615,
+        "observed_internal": 4392587,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 626713,
+            "proposals": 9192
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 676883,
+            "proposals": 2076
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 198954,
+            "proposals": 604
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 874126,
+            "proposals": 149801
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 504634,
+            "proposals": 2498
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 200904,
+            "proposals": 547
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 874375,
+            "proposals": 49491
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 410399,
+            "proposals": 5392
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 202797,
+            "proposals": 701
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:13:48+00:00",
+        "finished_utc": "2026-11-30T20:16:03+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "872ba2429706d17e53446a8165d1730780ba958bea8ba36b74f82124884274db"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 115.56329564525731,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 626713,
+            "proposals": 432,
+            "worker_seconds": 0.7642418839968741
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 676883,
+            "proposals": 28,
+            "worker_seconds": 0.28148279897868633
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 198954,
+            "proposals": 20,
+            "worker_seconds": 0.07691717299167067
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 874126,
+            "proposals": 3225,
+            "worker_seconds": 3.1631257300032303
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 504634,
+            "proposals": 95,
+            "worker_seconds": 0.17469319398514926
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 200904,
+            "proposals": 15,
+            "worker_seconds": 0.06990031100576743
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 874375,
+            "proposals": 1602,
+            "worker_seconds": 2.497062604990788
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 410399,
+            "proposals": 187,
+            "worker_seconds": 0.2929301780532114
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 202797,
+            "proposals": 30,
+            "worker_seconds": 0.1054000630392693
+          }
+        ]
+      }
+    },
+    "exclude-target-1": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9626133481415399,
+        "reference_mean_share": 0.5065723450849904,
+        "excess_pp": 45.604100305654946,
+        "difference_from_primary_pp": 0.06692521099133586,
+        "reference_central_95_share": [
+          0.5061303828065944,
+          0.5070371889892452
+        ],
+        "reference_mean_mcse_pp": 0.0014304149299498095,
+        "excess_mc_95_pp": [
+          45.601296692392246,
+          45.606903918917645
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4750519,
+        "elapsed_seconds": 152.21960686397506,
+        "observed_internal": 4572913,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 644295,
+            "proposals": 10412
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 690402,
+            "proposals": 2019
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224458,
+            "proposals": 728
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 926742,
+            "proposals": 160411
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 502630,
+            "proposals": 2881
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205619,
+            "proposals": 502
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 914652,
+            "proposals": 59166
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 430779,
+            "proposals": 6174
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 210942,
+            "proposals": 714
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:16:03+00:00",
+        "finished_utc": "2026-11-30T20:18:39+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "10c8f0d3a702ca293a3ec8d139387cfea3361062c73defd6a2ad0b70dd93b6d9"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 116.56316824636087,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 644295,
+            "proposals": 332,
+            "worker_seconds": 0.6818297699792311
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 690402,
+            "proposals": 74,
+            "worker_seconds": 0.30260095599805936
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224458,
+            "proposals": 17,
+            "worker_seconds": 0.05338988400762901
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 926742,
+            "proposals": 3537,
+            "worker_seconds": 3.9980237950221635
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 502630,
+            "proposals": 131,
+            "worker_seconds": 0.21899803000269458
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205619,
+            "proposals": 12,
+            "worker_seconds": 0.04892695095622912
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 914652,
+            "proposals": 1053,
+            "worker_seconds": 1.7355871799518354
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 430779,
+            "proposals": 184,
+            "worker_seconds": 0.3597275840002112
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 210942,
+            "proposals": 32,
+            "worker_seconds": 0.09091862896457314
+          }
+        ]
+      }
+    },
+    "exclude-author-5": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9587199336440803,
+        "reference_mean_share": 0.5025174444782206,
+        "excess_pp": 45.62024891658597,
+        "difference_from_primary_pp": 0.0830738219223619,
+        "reference_central_95_share": [
+          0.502087852316887,
+          0.502937616260945
+        ],
+        "reference_mean_mcse_pp": 0.001446119535228899,
+        "excess_mc_95_pp": [
+          45.617414522296926,
+          45.62308331087502
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4272716,
+        "elapsed_seconds": 110.36661404097686,
+        "observed_internal": 4096338,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 605622,
+            "proposals": 9936
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 649681,
+            "proposals": 1981
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 191353,
+            "proposals": 622
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 780647,
+            "proposals": 86332
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 485402,
+            "proposals": 2278
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 190227,
+            "proposals": 541
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 784671,
+            "proposals": 58553
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 391992,
+            "proposals": 5153
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 193121,
+            "proposals": 720
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:16:08+00:00",
+        "finished_utc": "2026-11-30T20:18:01+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "2e24dfd4f4e2edb96fec194b9705b74b8a5e87483d36ca55909b7a0678c1be5b"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 145.59657154760134,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 605622,
+            "proposals": 302,
+            "worker_seconds": 0.6189389580395073
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 649681,
+            "proposals": 21,
+            "worker_seconds": 0.33165062696207315
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 191353,
+            "proposals": 25,
+            "worker_seconds": 0.05088515201350674
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 780647,
+            "proposals": 4890,
+            "worker_seconds": 5.019864584959578
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 485402,
+            "proposals": 62,
+            "worker_seconds": 0.16334585403092206
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 190227,
+            "proposals": 12,
+            "worker_seconds": 0.05038540798705071
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 784671,
+            "proposals": 2004,
+            "worker_seconds": 2.847131005022675
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 391992,
+            "proposals": 234,
+            "worker_seconds": 0.21740722801769152
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 193121,
+            "proposals": 34,
+            "worker_seconds": 0.05599417397752404
+          }
+        ]
+      }
+    },
+    "exclude-target-5": {
+      "result": {
+        "draws": 249,
+        "observed_share": 0.9621809286674059,
+        "reference_mean_share": 0.5054407832369632,
+        "excess_pp": 45.67401454304427,
+        "difference_from_primary_pp": 0.13683944838066253,
+        "reference_central_95_share": [
+          0.5049986926039807,
+          0.5058513496062337
+        ],
+        "reference_mean_mcse_pp": 0.0013726007390464394,
+        "excess_mc_95_pp": [
+          45.67132424559574,
+          45.6767048404928
+        ],
+        "extend": false,
+        "draw_precision_met": true,
+        "near_comparison_threshold": false,
+        "method": "exact compact reverse, event weighted",
+        "slots": 4684885,
+        "elapsed_seconds": 150.0502893209923,
+        "observed_internal": 4507707,
+        "strata": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 622762,
+            "proposals": 9349
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 677461,
+            "proposals": 2036
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224458,
+            "proposals": 699
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 917513,
+            "proposals": 168247
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 499634,
+            "proposals": 3118
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205619,
+            "proposals": 510
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 913748,
+            "proposals": 57222
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 412748,
+            "proposals": 6275
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 210942,
+            "proposals": 676
+          }
+        ]
+      },
+      "status": {
+        "state": "complete",
+        "started_utc": "2026-11-30T20:16:18+00:00",
+        "finished_utc": "2026-11-30T20:18:51+00:00",
+        "addendum_sha256": "17c88663f0d76c78f7770cc1adb0b09e2417abe951b6fcab722e5f196b5f2b72",
+        "result_sha256": "1455d848c17bb77d224c794e7ff5cab849c561a2ee80d619b4c52b48572f6215"
+      },
+      "pilot": {
+        "estimated_initial_seconds": 203.4079308180735,
+        "workers": 2,
+        "pilot_draws": 8,
+        "per_stratum": [
+          {
+            "day": "2022-10-19",
+            "context": "Bolsonaro only",
+            "slots": 622762,
+            "proposals": 285,
+            "worker_seconds": 0.6404531769803725
+          },
+          {
+            "day": "2022-10-19",
+            "context": "Lula only",
+            "slots": 677461,
+            "proposals": 81,
+            "worker_seconds": 0.397335639980156
+          },
+          {
+            "day": "2022-10-19",
+            "context": "both",
+            "slots": 224458,
+            "proposals": 18,
+            "worker_seconds": 0.05719619494630024
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Bolsonaro only",
+            "slots": 917513,
+            "proposals": 6588,
+            "worker_seconds": 6.932254644983914
+          },
+          {
+            "day": "2022-10-20",
+            "context": "Lula only",
+            "slots": 499634,
+            "proposals": 69,
+            "worker_seconds": 0.16858645400498062
+          },
+          {
+            "day": "2022-10-20",
+            "context": "both",
+            "slots": 205619,
+            "proposals": 17,
+            "worker_seconds": 0.05236992100253701
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Bolsonaro only",
+            "slots": 913748,
+            "proposals": 3008,
+            "worker_seconds": 4.602219822991174
+          },
+          {
+            "day": "2022-10-21",
+            "context": "Lula only",
+            "slots": 412748,
+            "proposals": 121,
+            "worker_seconds": 0.16486495599383488
+          },
+          {
+            "day": "2022-10-21",
+            "context": "both",
+            "slots": 210942,
+            "proposals": 21,
+            "worker_seconds": 0.05510831798892468
+          }
+        ]
+      }
+    }
+  },
+  "workflow_elapsed_seconds": 953.0
+}
