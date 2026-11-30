@@ -4,7 +4,7 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Audit exact prior-contact linkage on discovery data](docs/reports/m4-contact-coverage.md) | Bounded host pilot launched. Coverage and independent validation pending. |
+| M4 · Distinct-item circulation and prior contact | [Audit exact prior-contact linkage on discovery data](docs/reports/m4-contact-coverage.md) | One-day pilot complete. Three-day discovery scan launched. Independent validation pending. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -13,6 +13,8 @@ Last updated 2026-11-30.
 **Completion condition for the active task.** Reconcile the discovery join and denominators, verify positive links and near misses independently, and archive aggregate coverage, runtime and a feasibility decision.
 
 **Pilot launch, 2026-11-30.** Passed synthetic extraction and match checks and started the [bounded October 16 host audit](docs/reports/m4-contact-coverage.md), with the previous day of reply coverage.
+
+**Coverage checkpoint, 2026-11-30.** The [one-day pilot](docs/reports/m4-contact-coverage.md#one-day-pilot-result-and-full-scan) reconciled 3,212,220 focal reposts in 43.3 seconds. Started the full three-day extraction. Independent source validation remains pending.
 
 ## M3 · Within-corpus repost pilot
 
