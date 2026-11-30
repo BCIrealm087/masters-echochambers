@@ -241,5 +241,226 @@
       "seconds": 18.548258770024404,
       "completed": true
     }
-  ]
+  ],
+  "pooled-forward-importance-check": {
+    "input": "all-forward",
+    "slots": 4770214,
+    "seed": 9262,
+    "complete_draws": 2048,
+    "proposals": 2048,
+    "visited": 9769398272,
+    "seconds": 301.52345086296555,
+    "ess": 2045.5803183493954,
+    "max_weight": 0.0005468323266314668,
+    "time_feasible_proposal_acceptance_estimate": 2.5582131175941853e-10,
+    "mean_pp": 49.50291398646234,
+    "mean_mcse_pp": 0.00048758630988807086,
+    "reference_quantiles_pp": [
+      49.458913164063496,
+      49.54423428382878
+    ]
+  },
+  "pooled-independent": {
+    "input": "all-reverse",
+    "slots": 4770214,
+    "seed": 100028,
+    "complete_draws": 1024,
+    "proposals": 1024,
+    "visited": 4884699136,
+    "seconds": 151.14300340000773,
+    "ess": 916.4816134490155,
+    "max_weight": 0.0026018759883440117,
+    "time_feasible_proposal_acceptance_estimate": 2.605558014994247e-10,
+    "mean_pp": 49.501027696807064,
+    "mean_mcse_pp": 0.000739117835514227,
+    "reference_quantiles_pp": [
+      49.455265528967885,
+      49.54318611282429
+    ]
+  },
+  "weighted-calibration-2048": {
+    "seed": 9261,
+    "replicates": 1000,
+    "weighted_draws_per_replicate": 2048,
+    "scenarios": {
+      "base": {
+        "slots": 90,
+        "exact_mean_share": 0.6596879286694101,
+        "mean_bias_pp": 0.0053303969478848655,
+        "mean_95_interval_coverage": 0.951,
+        "tail_probability": 0.03626063948458816,
+        "tail_bias": -8.686359588158665e-06,
+        "tail_95_interval_coverage": 0.936,
+        "unadjusted_weighted_test_rejection_rate": 0.038,
+        "exact_test_rejection_probability": 0.03626063948458816,
+        "median_ess": 2048.0,
+        "median_effective_exceedances": 74.0,
+        "minimum_completion_rate": 1.0
+      },
+      "concentrated": {
+        "slots": 126,
+        "exact_mean_share": 0.7074498047367095,
+        "mean_bias_pp": 8.86607536593991e-05,
+        "mean_95_interval_coverage": 0.957,
+        "tail_probability": 0.033513508272989476,
+        "tail_bias": -1.448483548947832e-05,
+        "tail_95_interval_coverage": 0.943,
+        "unadjusted_weighted_test_rejection_rate": 0.026,
+        "exact_test_rejection_probability": 0.033513508272989476,
+        "median_ess": 2048.0,
+        "median_effective_exceedances": 69.0,
+        "minimum_completion_rate": 1.0
+      },
+      "concentrated-self-risk": {
+        "slots": 126,
+        "exact_mean_share": 0.5017215365675545,
+        "mean_bias_pp": 0.0071081910269818254,
+        "mean_95_interval_coverage": 0.955,
+        "tail_probability": 0.021041090931924505,
+        "tail_bias": -0.00019668222232023871,
+        "tail_95_interval_coverage": 0.868,
+        "unadjusted_weighted_test_rejection_rate": 0.028,
+        "exact_test_rejection_probability": 0.021041090931924505,
+        "median_ess": 518.1883271021843,
+        "median_effective_exceedances": 14.647946790876716,
+        "minimum_completion_rate": 0.21456783596708018
+      }
+    }
+  },
+  "pooled_independent_comparison": {
+    "mean_difference_pp": 0.0018862896552747088,
+    "combined_mean_mcse_pp": 0.0008854578388412978,
+    "endpoint_differences_pp": [
+      0.003647635095610724,
+      0.0010481710044913939
+    ]
+  },
+  "pooled-reverse-importance-check": {
+    "input": "all-reverse",
+    "slots": 4770214,
+    "seed": 9262,
+    "complete_draws": 2048,
+    "proposals": 2048,
+    "visited": 9769398272,
+    "seconds": 279.56283081899164,
+    "ess": 1845.8054308713872,
+    "max_weight": 0.00135713413631743,
+    "time_feasible_proposal_acceptance_estimate": 2.551851861288551e-10,
+    "mean_pp": 49.5020241702701,
+    "mean_mcse_pp": 0.0005151241731335167,
+    "reference_quantiles_pp": [
+      49.457592468597845,
+      49.544381027769404
+    ]
+  },
+  "fast-log-profile": [
+    {
+      "case": "2022-10-21-reverse",
+      "weighted_draws": 128,
+      "seed": 942755,
+      "compact-clean_seconds": 5.398081274994183,
+      "compact-fast-log_seconds": 5.396643893036526,
+      "max_abs_log_weight_difference": 3.552713678800501e-15
+    },
+    {
+      "case": "all-forward",
+      "weighted_draws": 128,
+      "seed": 942755,
+      "compact-clean_seconds": 18.164463269000407,
+      "compact-fast-log_seconds": 17.595184426987544,
+      "max_abs_log_weight_difference": 5.684341886080802e-14
+    },
+    {
+      "case": "all-reverse",
+      "weighted_draws": 128,
+      "seed": 942755,
+      "compact-clean_seconds": 18.608910725975875,
+      "compact-fast-log_seconds": 18.739336622995324,
+      "max_abs_log_weight_difference": 7.105427357601002e-15
+    }
+  ],
+  "deferred-score-profile": [
+    {
+      "case": "2022-10-20-reverse",
+      "proposals": 4096,
+      "seed": 722915,
+      "compact-score-inline_seconds": 8.98848086700309,
+      "compact-score-replay_seconds": 9.056123193004169,
+      "accepted": 0
+    },
+    {
+      "case": "2022-10-21-reverse",
+      "proposals": 4096,
+      "seed": 722915,
+      "compact-score-inline_seconds": 9.69550380698638,
+      "compact-score-replay_seconds": 9.55045960098505,
+      "accepted": 2
+    },
+    {
+      "case": "all-reverse",
+      "proposals": 4096,
+      "seed": 722915,
+      "compact-score-inline_seconds": 9.756597238010727,
+      "compact-score-replay_seconds": 9.82233933499083,
+      "accepted": 0
+    }
+  ],
+  "weighted-corrected-calibration": {
+    "seed": 9261,
+    "replicates": 1000,
+    "weighted_draws_per_replicate": 512,
+    "exact_corrected_test_fixture": {
+      "legal_states": 11,
+      "distinct_weights": 3,
+      "test_draws": 2,
+      "attainable_values": 16
+    },
+    "scenarios": {
+      "base": {
+        "slots": 90,
+        "exact_mean_share": 0.6596879286694101,
+        "mean_bias_pp": -0.0056939086076744794,
+        "mean_95_interval_coverage": 0.948,
+        "tail_probability": 0.03626063948458816,
+        "tail_bias": -0.00017665510958815578,
+        "tail_95_interval_coverage": 0.945,
+        "unadjusted_weighted_test_rejection_rate": 0.035,
+        "corrected_weighted_test_rejection_rate": 0.035,
+        "exact_test_rejection_probability": 0.03626063948458816,
+        "median_ess": 512.0,
+        "median_effective_exceedances": 18.0,
+        "minimum_completion_rate": 1.0
+      },
+      "concentrated": {
+        "slots": 126,
+        "exact_mean_share": 0.7074498047367095,
+        "mean_bias_pp": 0.008770766408425003,
+        "mean_95_interval_coverage": 0.951,
+        "tail_probability": 0.033513508272989476,
+        "tail_bias": 0.0001232104770105269,
+        "tail_95_interval_coverage": 0.952,
+        "unadjusted_weighted_test_rejection_rate": 0.032,
+        "corrected_weighted_test_rejection_rate": 0.031,
+        "exact_test_rejection_probability": 0.033513508272989476,
+        "median_ess": 512.0,
+        "median_effective_exceedances": 17.0,
+        "minimum_completion_rate": 1.0
+      },
+      "concentrated-self-risk": {
+        "slots": 126,
+        "exact_mean_share": 0.462001731902628,
+        "mean_bias_pp": 0.015391417494098072,
+        "mean_95_interval_coverage": 0.928,
+        "tail_probability": 0.028419804457953307,
+        "tail_bias": -0.000765537276241221,
+        "tail_95_interval_coverage": 0.719,
+        "unadjusted_weighted_test_rejection_rate": 0.034,
+        "corrected_weighted_test_rejection_rate": 0.025,
+        "exact_test_rejection_probability": 0.028419804457953307,
+        "median_ess": 89.06876268853073,
+        "median_effective_exceedances": 3.558709901888088,
+        "minimum_completion_rate": 0.7486792099679618
+      }
+    }
+  }
 }

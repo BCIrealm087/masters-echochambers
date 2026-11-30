@@ -1,6 +1,10 @@
 """Compare reference precision and runtime on isolated M3 benchmark inputs."""
 import argparse
+from collections import Counter
+from fractions import Fraction
+from itertools import permutations, product
 import json
+from math import log1p
 from pathlib import Path
 import subprocess
 from time import perf_counter
@@ -57,6 +61,69 @@ def weighted_quantile(values, weights, probability):
     return float(values[order[min(position, len(order)-1)]])
 
 
+def observed_importance_weight(sharers, actions, observed_authors, original_seconds):
+    """Replay one legal observed allocation under the forward proposal."""
+    index = np.argsort(original_seconds, kind="stable")
+    release = original_seconds[index]
+    authors = observed_authors[index]
+    pool = Counter()
+    next_slot = 0
+    log_weight = 0.0
+    for row, (own, clock, assigned) in enumerate(zip(sharers, actions, observed_authors)):
+        while next_slot < len(release) and release[next_slot] <= clock:
+            pool[authors[next_slot]] += 1
+            next_slot += 1
+        if own == assigned or not pool[assigned]:
+            raise ValueError("Observed assignment is outside the legal proposal support")
+        log_weight += log1p(-pool[own]/(next_slot-row))
+        pool[assigned] -= 1
+    return log_weight
+
+
+def exhaustive_corrected_test():
+    # Distinct slots, with overlapping source/sharer accounts and a clock restriction.
+    s, a, d, p, sg, ag = map(np.asarray, (
+        [3, 1, 2, 0, 3], [2, 3, 4, 5, 6], [3, 1, 2, 3, 0], [1, 2, 0, 4, 3],
+        [2, 2, 1, 1, 2], [2, 2, 1, 2, 1],
+    ))
+    states = []
+    for order in permutations(range(len(s))):
+        available = set(range(len(s)))
+        q = Fraction(1)
+        t = Fraction(1)
+        for row, slot in enumerate(order):
+            timed = {j for j in available if p[j] <= a[row]}
+            legal = {j for j in timed if d[j] != s[row]}
+            if slot not in legal:
+                break
+            q /= len(legal)
+            t /= len(timed)
+            available.remove(slot)
+        else:
+            indexes = np.asarray(order)
+            score = int(np.count_nonzero(sg == ag[indexes]))
+            weight = t/q
+            np.testing.assert_allclose(
+                np.exp(observed_importance_weight(s, a, d[indexes], p[indexes])), float(weight))
+            states.append((score, weight, q))
+    proposal_complete = sum(state[2] for state in states)
+    assert len(states) == 11 and proposal_complete == Fraction(11, 18)
+    p_distribution = Counter()
+    for observed, left, right in product(states, repeat=3):
+        weights = (observed[1], left[1], right[1])
+        p_value = sum(weight for weight, case in zip(weights, (observed, left, right))
+                      if case[0] >= observed[0]) / sum(weights)
+        p_distribution[p_value] += left[2]*right[2]/(len(states)*proposal_complete**2)
+    cumulative = Fraction(0)
+    for p_value, mass in sorted(p_distribution.items()):
+        cumulative += mass
+        if cumulative > p_value:
+            raise ValueError("Corrected weighted test is anticonservative on enumerated fixture")
+    assert cumulative == 1
+    return dict(legal_states=len(states), distinct_weights=len({state[1] for state in states}),
+                test_draws=2, attainable_values=len(p_distribution))
+
+
 def importance_report(binary, payload, draws, seed, exact=None, count_origin=0):
     started = perf_counter()
     with payload.open("rb", buffering=0) as stream:
@@ -109,7 +176,7 @@ def importance_report(binary, payload, draws, seed, exact=None, count_origin=0):
 def calibration(binary, ledger, accounts, memberships, seed, replicates, draws):
     """Calibrate weighted estimates against a tractable stratified discovery null."""
     from m3_reference_score import pack
-    from m3_reference_simulation import concentrated, distribution, select_profiles
+    from m3_reference_simulation import concentrated, distribution, generator, select_profiles
 
     random = np.random.default_rng(seed)
     ids, labels = np.load(accounts), np.load(memberships)
@@ -119,6 +186,8 @@ def calibration(binary, ledger, accounts, memberships, seed, replicates, draws):
         exact = np.array([1.0])
         scores = np.zeros((replicates, draws), dtype=np.int32)
         log_weights = np.zeros_like(scores, dtype=float)
+        observed_scores = np.zeros(replicates, dtype=np.int32)
+        observed_log_weights = np.zeros(replicates, dtype=float)
         completion_rates = []
         size = 0
         for profile, _ in profiles:
@@ -142,6 +211,15 @@ def calibration(binary, ledger, accounts, memberships, seed, replicates, draws):
             values = np.loadtxt(process.stdout.splitlines()).reshape(replicates, draws, 2)
             scores += values[:, :, 0].astype(np.int32)
             log_weights += values[:, :, 1]
+            null = generator(profile, 0.0)
+            for replicate in range(replicates):
+                allocation = null(random)
+                observed_authors = profile[2, allocation]
+                observed_groups = profile[5, allocation]
+                observed_scores[replicate] += np.count_nonzero(
+                    (profile[4] != 0) & (profile[4] == observed_groups))
+                observed_log_weights[replicate] += observed_importance_weight(
+                    profile[0], profile[1], observed_authors, profile[3, allocation])
         grid = np.arange(size + 1)
         exact /= exact.sum()
         exact_mean = float(exact @ grid)
@@ -157,8 +235,13 @@ def calibration(binary, ledger, accounts, memberships, seed, replicates, draws):
         tail_ess = np.divide(tails**2, tail_squares, out=np.zeros_like(tails),
                              where=tail_squares > 0)
         tail_se = np.linalg.norm(weights*((scores >= cutoff)-tails[:, None]), axis=1)
-        observed = random.choice(grid, size=replicates, p=exact)
-        estimated_tests = (weights*(scores >= observed[:, None])).sum(axis=1)
+        exceedances = scores >= observed_scores[:, None]
+        estimated_tests = (weights*exceedances).sum(axis=1)
+        max_weight = np.maximum(observed_log_weights, log_weights.max(axis=1))
+        observed_weights = np.exp(observed_log_weights-max_weight)
+        sample_weights = np.exp(log_weights-max_weight[:, None])
+        corrected = ((observed_weights + (sample_weights*exceedances).sum(axis=1)) /
+                     (observed_weights + sample_weights.sum(axis=1)))
         results[case] = dict(
             slots=size, exact_mean_share=float(exact_mean/size),
             mean_bias_pp=float((means.mean()-exact_mean)*100/size),
@@ -166,12 +249,14 @@ def calibration(binary, ledger, accounts, memberships, seed, replicates, draws):
             tail_probability=known_tail, tail_bias=float(tails.mean()-known_tail),
             tail_95_interval_coverage=float(np.mean(abs(tails-known_tail) <= 1.96*tail_se)),
             unadjusted_weighted_test_rejection_rate=float(np.mean(estimated_tests <= .05)),
+            corrected_weighted_test_rejection_rate=float(np.mean(corrected <= .05)),
             exact_test_rejection_probability=known_tail,
             median_ess=float(np.median(1/np.sum(weights**2, axis=1))),
             median_effective_exceedances=float(np.median(tail_ess)),
             minimum_completion_rate=float(min(completion_rates)),
         )
     return dict(seed=seed, replicates=replicates, weighted_draws_per_replicate=draws,
+                exact_corrected_test_fixture=exhaustive_corrected_test(),
                 scenarios=results)
 
 

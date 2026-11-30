@@ -8,6 +8,7 @@
 #include <limits>
 #include <random>
 #include <string_view>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 
@@ -52,6 +53,18 @@ Code bounded(RandomWords& random, Code length) {
     return static_cast<Code>(product >> 32);
 }
 
+double log_legal_fraction(Code forbidden, Code available) {
+    const double blocked = double(forbidden) / available;
+#ifdef M3_FAST_LOG_FRACTION
+    // Below 1/128 the absolute Taylor remainder is less than 2.6e-16
+    // per slot, before floating point rounding.
+    if (blocked <= 1.0 / 128)
+        return -blocked * (1 + blocked * (0.5 + blocked * (1.0/3 + blocked *
+               (0.25 + blocked * (0.2 + blocked/6)))));
+#endif
+    return std::log1p(-blocked);
+}
+
 template <bool Weighted, typename Slot>
 int sample(const std::vector<Slot>& rows, const std::vector<Slot>& released,
            const std::vector<Code>& release_end, unsigned account_bits, Word draws,
@@ -67,15 +80,18 @@ int sample(const std::vector<Slot>& rows, const std::vector<Slot>& released,
         std::cout << std::setprecision(17);
     }
     Word accepted = 0, proposals = 0, visited = 0;
-    while (accepted < draws && proposals < limit) {
-        ++proposals;
+    struct Result {
+        bool legal;
+        Code score;
+        double log_weight;
+    };
+    auto propose = [&](auto with_score) -> Result {
         Code next = release_end.front();
         Code length = next;
         std::copy_n(released.begin(), length, pool.begin());
         double log_weight = 0;
         if constexpr (Weighted) std::copy(initial_counts.begin(), initial_counts.end(), counts.begin());
         Code score = 0;
-        bool legal = true;
         for (std::size_t row = 0; row < rows.size(); ++row) {
             const Code end = release_end[row];
             while (next < end) {
@@ -83,16 +99,14 @@ int sample(const std::vector<Slot>& rows, const std::vector<Slot>& released,
                 pool[length++] = slot;
                 if constexpr (Weighted) ++counts[slot & account_mask];
             }
-            if (!length) return 3;
             const Slot own = rows[row] & account_mask;
             if constexpr (Weighted) {
                 const Code forbidden = counts[own];
                 if (forbidden == length) {
                     visited += row + 1;
-                    legal = false;
-                    break;
+                    return {false, 0, 0};
                 }
-                if (forbidden) log_weight += std::log1p(-double(forbidden) / length);
+                if (forbidden) log_weight += log_legal_fraction(forbidden, length);
             }
             Code choice = bounded(random, length);
             if constexpr (Weighted) {
@@ -103,18 +117,36 @@ int sample(const std::vector<Slot>& rows, const std::vector<Slot>& released,
             const Slot selected = pool[choice];
             if ((selected & account_mask) == own) {
                 visited += row + 1;
-                legal = false;
-                break;
+                return {false, 0, 0};
             }
-            score += (selected >> account_bits) != 0 &&
-                     ((selected ^ rows[row]) >> account_bits) == 0;
+            if constexpr (decltype(with_score)::value)
+                score += (selected >> account_bits) != 0 &&
+                         ((selected ^ rows[row]) >> account_bits) == 0;
             pool[choice] = pool[--length];
         }
-        if (legal) {
-            visited += rows.size();
+        visited += rows.size();
+        return {true, score, log_weight};
+    };
+    while (accepted < draws && proposals < limit) {
+        ++proposals;
+        Result result;
+#ifdef M3_DEFER_SCORE
+        if constexpr (!Weighted) {
+            const RandomWords saved = random;
+            result = propose(std::false_type{});
+            if (result.legal) {
+                random = saved;
+                result = propose(std::true_type{});
+            }
+        } else
+#endif
+        {
+            result = propose(std::true_type{});
+        }
+        if (result.legal) {
             ++accepted;
-            std::cout << score;
-            if constexpr (Weighted) std::cout << ' ' << log_weight;
+            std::cout << result.score;
+            if constexpr (Weighted) std::cout << ' ' << result.log_weight;
             std::cout << '\n';
         }
     }

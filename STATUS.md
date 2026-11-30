@@ -54,6 +54,8 @@ Last updated 2026-11-30.
 
 **Weighted validation checkpoint, 2026-11-30.** On the two hardest completed daily strata, 2,048 weighted proposals per stratum reproduced the [exact reference means and central ranges](docs/reports/m3-sampler-performance.md#weighted-validation-on-completed-daily-references) within the benchmark tolerances. Pooled checks and exact throughput replication remain active.
 
+**Pooled benchmark checkpoint, 2026-11-30.** Independent weighted traversals agreed on the [center and central range of the pooled benchmark](docs/reports/m3-sampler-performance.md#independent-pooled-checks). Validated a conservative weighted-test correction on small fixtures and discovery-derived simulations. The exact timing replication remains in progress, and cancelled stages remain stopped.
+
 ## M2 · Repost feasibility and coverage
 
 **Objective.** Measure which observed Lula- and Bolsonaro-context reposts from 16–21 October 2022 have a verified action date, sharing account and historical original author.
