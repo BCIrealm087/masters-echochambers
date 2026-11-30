@@ -4,17 +4,19 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Audit exact prior-contact linkage on discovery data](docs/reports/m4-contact-coverage.md) | One-day pilot complete. Three-day discovery scan launched. Independent validation pending. |
+| M4 · Distinct-item circulation and prior contact | [Prepare the distinct-original overlap comparison](docs/reports/thesis-direction-synthesis.md#work-sequence-and-evidence-needed-to-advance) | Prior-contact audit complete. Item overlap comparison queued. |
 
 ## M4 · Distinct-item circulation and prior contact
 
 **Objective.** Establish whether the archive can link a prior reply to a quote of the exact item, and measure coverage before interpreting same-item contact and distinct-item circulation across the frozen groups.
 
-**Completion condition for the active task.** Reconcile the discovery join and denominators, verify positive links and near misses independently, and archive aggregate coverage, runtime and a feasibility decision.
+**Prior-contact audit completion condition.** Reconcile the discovery join and denominators, verify positive links and near misses independently, and archive aggregate coverage, runtime and a feasibility decision. The next task is to specify, implement and verify the distinct-original overlap comparison.
 
 **Pilot launch, 2026-11-30.** Passed synthetic extraction and match checks and started the [bounded October 16 host audit](docs/reports/m4-contact-coverage.md), with the previous day of reply coverage.
 
 **Coverage checkpoint, 2026-11-30.** The [one-day pilot](docs/reports/m4-contact-coverage.md#one-day-pilot-result-and-full-scan) reconciled 3,212,220 focal reposts in 43.3 seconds. Started the full three-day extraction. Independent source validation remains pending.
+
+**Prior-contact audit handoff, 2026-11-30.** The [verified three-day audit](docs/reports/m4-contact-coverage.md#independent-verification-and-decision) found 14 internal reposts with a documented outside quoter among 6,679,479 eligible internal actions. All 283 blind packet rows agreed with independent source retrieval. Treat the trace as a sparse descriptive finding and advance the companion item-overlap comparison next.
 
 ## M3 · Within-corpus repost pilot
 
