@@ -1,0 +1,74 @@
+[
+  {
+    "day": "2022-10-20",
+    "variant": "original",
+    "seconds": 4.962440618022811,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": null
+  },
+  {
+    "day": "2022-10-20",
+    "variant": "compact-forward",
+    "seconds": 2.252467183978297,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": 164652705
+  },
+  {
+    "day": "2022-10-20",
+    "variant": "compact-reverse",
+    "seconds": 1.0339239010354504,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": 74764717
+  },
+  {
+    "day": "2022-10-21",
+    "variant": "original",
+    "seconds": 4.014285301032942,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": null
+  },
+  {
+    "day": "2022-10-21",
+    "variant": "compact-forward",
+    "seconds": 1.825000066019129,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": 129397526
+  },
+  {
+    "day": "2022-10-21",
+    "variant": "compact-reverse",
+    "seconds": 1.098723373026587,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": 81185466
+  },
+  {
+    "day": "all",
+    "variant": "original",
+    "seconds": 5.348337618983351,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": null
+  },
+  {
+    "day": "all",
+    "variant": "compact-forward",
+    "seconds": 2.1757692139944993,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": 144004178
+  },
+  {
+    "day": "all",
+    "variant": "compact-reverse",
+    "seconds": 1.310532701027114,
+    "accepted": 0,
+    "proposals": 512,
+    "visited": 85201608
+  }
+]

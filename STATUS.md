@@ -4,7 +4,7 @@ Last updated 2026-11-30.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Pooled and queued sensitivities cancelled at researcher request. Day-only result available. Second review pending. |
+| M3 · Within-corpus repost pilot | [Complete the holdout sensitivities and second review](docs/reports/m3-holdout-first-review.md) | Cancelled sensitivities remain stopped. Sampler performance investigation active. Second review pending. |
 
 ## M3 · Within-corpus repost pilot
 
@@ -12,7 +12,7 @@ Last updated 2026-11-30.
 
 **Completion condition.** Archive a reproducible discovery freeze, validated comparisons, holdout estimates and sensitivity results or a documented feasibility limit.
 
-**Current task.** Run the frozen holdout’s primary reference and prediction comparisons and the registered sensitivities. Archive shareable estimates, uncertainty and any inference feasibility limits.
+**Current task.** Benchmark validated methods to speed up the matched-post sampler, especially day-only and pooled references. Aim for about 80% lower wall time at comparable precision. Keep the frozen M3 results and cancelled production runs intact, and archive measured gains or feasibility limits.
 
 **Specification handoff, 2026-11-26.** Registered [protocol v1](docs/reports/m3-repost-pilot-specification.md) with a discovery-only selection rule, matched post-slot reference, history-aware prediction and interpretation thresholds. The executable manifest and fitted partition are pending implementation and verification.
 
@@ -47,6 +47,8 @@ Last updated 2026-11-30.
 **Granularity follow-up, 2026-11-28.** Registered a [finer-grained community comparison](docs/reports/m3-holdout-first-review.md#follow-up-on-finer-grained-communities) for consideration after M3. The two dominant groups accounted for 99.43% of eligible holdout reposts.
 
 **Run disposition, 2026-11-30.** The day-only sensitivity finished. The researcher stopped the pooled reference and cancelled the 11 queued sensitivity stages. The five completed outputs were verified against their saved hashes. The second review can use the completed outputs and record the cancelled comparisons.
+
+**Sampler performance checkpoint, 2026-11-30.** The [initial profile](docs/reports/m3-sampler-performance.md) found substantially cheaper proposals with compact storage and reverse-time traversal. Equal-draw timing and weighted-sampler validation are underway.
 
 ## M2 · Repost feasibility and coverage
 
