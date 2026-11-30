@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-from m3_reference_score import HOLDOUT_DAYS, load_strata, pack
+from m3_reference_score import HOLDOUT_DAYS, atomic_json, digest, load_strata, pack
 
 
 def risk_order(rows, clocks, pool, release_clocks):
@@ -43,26 +43,46 @@ def prepare(ledger, accounts, memberships, output):
             (output / f"{day}-reverse-risk.bin").write_bytes(reverse_risk)
 
 
-def measure(directory, baseline, compact, days, draws, limit, seed):
+def measure(directory, baseline, compact, days, draws, limit, seeds, output, selected=None):
     variants = [("baseline", baseline, "forward"), ("compact-forward", compact, "forward"),
                 ("compact-reverse", compact, "reverse"),
                 ("compact-reverse-risk", compact, "reverse-risk")]
+    if selected is not None:
+        variants = [variant for variant in variants if variant[0] in selected]
+    checkpoints = output.with_suffix(".cases")
+    checkpoints.mkdir(mode=0o700, parents=True, exist_ok=True)
+    binaries = {name: digest(binary) for name, binary, _ in variants}
+    payloads = {(day, order): digest(directory / f"{day}-{order}.bin")
+                for day in days for order in {v[2] for v in variants}}
     cases = []
-    for day in days:
-        for name, binary, order in variants:
-            start = perf_counter()
-            with (directory / f"{day}-{order}.bin").open("rb") as payload:
-                process = subprocess.run([str(binary.resolve()), str(draws), str(seed), str(limit)],
-                                         stdin=payload, capture_output=True)
-            elapsed = perf_counter() - start
-            if process.returncode not in (0, 4):
-                process.check_returncode()
-            fields = list(map(int, process.stderr.split()))
-            cases.append(dict(day=day, variant=name, seed=seed, draw_target=draws,
-                              proposal_limit=limit, accepted=len(process.stdout.splitlines()),
-                              proposals=fields[0], visited=fields[1] if len(fields) > 1 else None,
-                              seconds=elapsed, completed=process.returncode == 0))
-            print(json.dumps(cases[-1]), flush=True)
+    for seed in seeds:
+        for day in days:
+            for name, binary, order in variants:
+                options = dict(day=day, variant=name, seed=seed, draw_target=draws,
+                               proposal_limit=limit, binary_sha256=binaries[name],
+                               input_sha256=payloads[day, order])
+                saved = checkpoints / f"{day}-{name}-{seed}.json"
+                if saved.exists():
+                    case = json.loads(saved.read_text())
+                    if any(case.get(key) != val for key, val in options.items()):
+                        raise ValueError(f"Benchmark checkpoint fingerprint mismatch: {saved}")
+                else:
+                    start = perf_counter()
+                    with (directory / f"{day}-{order}.bin").open("rb") as payload:
+                        process = subprocess.run(
+                            [str(binary.resolve()), str(draws), str(seed), str(limit)],
+                            stdin=payload, capture_output=True)
+                    elapsed = perf_counter() - start
+                    if process.returncode not in (0, 4):
+                        process.check_returncode()
+                    fields = list(map(int, process.stderr.split()))
+                    case = dict(options, accepted=len(process.stdout.splitlines()),
+                                proposals=fields[0], visited=fields[1] if len(fields) > 1 else None,
+                                seconds=elapsed, completed=process.returncode == 0)
+                    atomic_json(saved, case)
+                cases.append(case)
+                print(json.dumps(case), flush=True)
+    atomic_json(output, cases)
     return cases
 
 
@@ -117,15 +137,18 @@ if __name__ == "__main__":
     timing.add_argument("--days", nargs="+", required=True)
     timing.add_argument("--draws", type=int, required=True)
     timing.add_argument("--limit", type=int, required=True)
-    timing.add_argument("--seed", type=int, default=9260)
+    timing.add_argument("--seed", type=int, action="append")
+    timing.add_argument("--variant", action="append", choices=(
+        "baseline", "compact-forward", "compact-reverse", "compact-reverse-risk"))
     fixture = commands.add_parser("validate")
     fixture.add_argument("binary", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.ledger, args.accounts, args.memberships, args.output)
     elif args.command == "measure":
-        cases = measure(args.directory, args.baseline, args.compact, args.days,
-                        args.draws, args.limit, args.seed)
-        args.output.write_text(json.dumps(cases, indent=2) + "\n")
+        if min(args.draws, args.limit) < 1:
+            parser.error("Draw and proposal limits must be positive")
+        measure(args.directory, args.baseline, args.compact, args.days,
+                args.draws, args.limit, args.seed or [9260], args.output, args.variant)
     else:
         print(f"{validate(args.binary)} comparisons against exhaustive distributions passed")

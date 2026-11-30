@@ -52,6 +52,8 @@ Last updated 2026-11-30.
 
 **Sampler precision checkpoint, 2026-11-30.** Archived [draw-budget and weighted-proposal diagnostics](docs/reports/m3-sampler-performance.md#precision-and-first-equal-draw-check). The first equal-draw trial favored compact reverse sampling. Cross-stratum timing and weighted tail validation remain in progress.
 
+**Weighted validation checkpoint, 2026-11-30.** On the two hardest completed daily strata, 2,048 weighted proposals per stratum reproduced the [exact reference means and central ranges](docs/reports/m3-sampler-performance.md#weighted-validation-on-completed-daily-references) within the benchmark tolerances. Pooled checks and exact throughput replication remain active.
+
 ## M2 · Repost feasibility and coverage
 
 **Objective.** Measure which observed Lula- and Bolsonaro-context reposts from 16–21 October 2022 have a verified action date, sharing account and historical original author.

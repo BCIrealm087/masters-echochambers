@@ -1,0 +1,245 @@
+{
+  "2022-10-20-importance-check": {
+    "input": "2022-10-20-reverse",
+    "slots": 1647731,
+    "seed": 9261,
+    "complete_draws": 2048,
+    "proposals": 2048,
+    "visited": 3374553088,
+    "seconds": 95.27124989795266,
+    "ess": 1960.8257320043613,
+    "max_weight": 0.0009492518877899539,
+    "time_feasible_proposal_acceptance_estimate": 0.00024334486620351483,
+    "mean_pp": 49.43677974993936,
+    "mean_mcse_pp": 0.0008580782377540474,
+    "reference_quantiles_pp": [
+      49.36206213271463,
+      49.50947697166588
+    ],
+    "exact_comparison": {
+      "mean_difference_pp": -0.0016195569334414017,
+      "exact_mean_pp": 49.4383993068728,
+      "exact_mcse_pp": 0.000379628791778123,
+      "combined_mcse_pp": 0.0009383050045981898,
+      "quantile_differences_pp": [
+        -0.002785648871082458,
+        -0.0034593025196514304
+      ],
+      "moderate_tail": {
+        "cutoff_pp": 49.50128388675093,
+        "exact_probability": 0.0501050105010501,
+        "weighted_probability": 0.04362556885591698,
+        "combined_mcse": 0.005073631492031251
+      }
+    }
+  },
+  "2022-10-21-importance-check": {
+    "input": "2022-10-21-reverse",
+    "slots": 1563328,
+    "seed": 9261,
+    "complete_draws": 2048,
+    "proposals": 2048,
+    "visited": 3201695744,
+    "seconds": 90.2288924229797,
+    "ess": 1960.1462031486012,
+    "max_weight": 0.0010955330723492153,
+    "time_feasible_proposal_acceptance_estimate": 0.0001721805467022105,
+    "mean_pp": 50.2599700066523,
+    "mean_mcse_pp": 0.0008758093002118398,
+    "reference_quantiles_pp": [
+      50.18230339378557,
+      50.33511841405003
+    ],
+    "exact_comparison": {
+      "mean_difference_pp": -0.0003816351663985529,
+      "exact_mean_pp": 50.2603516418187,
+      "exact_mcse_pp": 0.00038336105898005714,
+      "combined_mcse_pp": 0.0009560374636382528,
+      "quantile_differences_pp": [
+        -0.004285728906538111,
+        -0.0017334813935363513
+      ],
+      "moderate_tail": {
+        "cutoff_pp": 50.324186607033205,
+        "exact_probability": 0.05000500050005,
+        "weighted_probability": 0.04887302057151717,
+        "combined_mcse": 0.005340566796876829
+      }
+    }
+  },
+  "weighted-calibration": {
+    "seed": 9261,
+    "replicates": 1000,
+    "weighted_draws_per_replicate": 512,
+    "scenarios": {
+      "base": {
+        "slots": 90,
+        "exact_mean_share": 0.6596879286694101,
+        "mean_bias_pp": 0.0006689386145492588,
+        "mean_95_interval_coverage": 0.935,
+        "tail_probability": 0.03626063948458816,
+        "tail_bias": 2.2563640411844832e-05,
+        "tail_95_interval_coverage": 0.942,
+        "unadjusted_weighted_test_rejection_rate": 0.036,
+        "exact_test_rejection_probability": 0.03626063948458816,
+        "median_ess": 512.0
+      },
+      "concentrated": {
+        "slots": 126,
+        "exact_mean_share": 0.7074498047367095,
+        "mean_bias_pp": -0.006720925059838349,
+        "mean_95_interval_coverage": 0.938,
+        "tail_probability": 0.033513508272989476,
+        "tail_bias": -9.553952298947677e-05,
+        "tail_95_interval_coverage": 0.949,
+        "unadjusted_weighted_test_rejection_rate": 0.026,
+        "exact_test_rejection_probability": 0.033513508272989476,
+        "median_ess": 512.0
+      }
+    }
+  },
+  "weighted-calibration-stress": {
+    "seed": 9261,
+    "replicates": 1000,
+    "weighted_draws_per_replicate": 512,
+    "scenarios": {
+      "base": {
+        "slots": 90,
+        "exact_mean_share": 0.6596879286694101,
+        "mean_bias_pp": 0.0006689386145492588,
+        "mean_95_interval_coverage": 0.935,
+        "tail_probability": 0.03626063948458816,
+        "tail_bias": 2.2563640411844832e-05,
+        "tail_95_interval_coverage": 0.942,
+        "unadjusted_weighted_test_rejection_rate": 0.036,
+        "exact_test_rejection_probability": 0.03626063948458816,
+        "median_ess": 512.0,
+        "minimum_completion_rate": 1.0
+      },
+      "concentrated": {
+        "slots": 126,
+        "exact_mean_share": 0.7074498047367095,
+        "mean_bias_pp": -0.006720925059838349,
+        "mean_95_interval_coverage": 0.938,
+        "tail_probability": 0.033513508272989476,
+        "tail_bias": -9.553952298947677e-05,
+        "tail_95_interval_coverage": 0.949,
+        "unadjusted_weighted_test_rejection_rate": 0.026,
+        "exact_test_rejection_probability": 0.033513508272989476,
+        "median_ess": 512.0,
+        "minimum_completion_rate": 1.0
+      },
+      "concentrated-self-risk": {
+        "slots": 126,
+        "exact_mean_share": 0.5017215365675545,
+        "mean_bias_pp": 0.0019244295384026153,
+        "mean_95_interval_coverage": 0.951,
+        "tail_probability": 0.021041090931924505,
+        "tail_bias": -0.00012398386041255136,
+        "tail_95_interval_coverage": 0.783,
+        "unadjusted_weighted_test_rejection_rate": 0.037,
+        "exact_test_rejection_probability": 0.021041090931924505,
+        "median_ess": 136.92961273196948,
+        "minimum_completion_rate": 0.2145403013117966
+      }
+    }
+  },
+  "equal-draws": [
+    {
+      "day": "2022-10-20",
+      "variant": "baseline",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 10904,
+      "visited": null,
+      "seconds": 110.29193565499736,
+      "completed": true
+    },
+    {
+      "day": "2022-10-20",
+      "variant": "compact-forward",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 9847,
+      "visited": 3197097867,
+      "seconds": 43.55722518498078,
+      "completed": true
+    },
+    {
+      "day": "2022-10-20",
+      "variant": "compact-reverse",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 7574,
+      "visited": 1110927336,
+      "seconds": 14.217703087022528,
+      "completed": true
+    },
+    {
+      "day": "2022-10-20",
+      "variant": "compact-reverse-risk",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 10883,
+      "visited": 1622397571,
+      "seconds": 20.488828580011614,
+      "completed": true
+    },
+    {
+      "day": "2022-10-21",
+      "variant": "baseline",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 41455,
+      "visited": null,
+      "seconds": 343.78898680902785,
+      "completed": true
+    },
+    {
+      "day": "2022-10-21",
+      "variant": "compact-forward",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 20923,
+      "visited": 5077333959,
+      "seconds": 74.0987672979827,
+      "completed": true
+    },
+    {
+      "day": "2022-10-21",
+      "variant": "compact-reverse",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 23685,
+      "visited": 3952621960,
+      "seconds": 54.95109241100727,
+      "completed": true
+    },
+    {
+      "day": "2022-10-21",
+      "variant": "compact-reverse-risk",
+      "seed": 9260,
+      "draw_target": 3,
+      "proposal_limit": 50000,
+      "accepted": 3,
+      "proposals": 8240,
+      "visited": 1358851304,
+      "seconds": 18.548258770024404,
+      "completed": true
+    }
+  ]
+}
