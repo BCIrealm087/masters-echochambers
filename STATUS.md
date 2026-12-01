@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Design the criticism annotation pilot](docs/reports/m5-criticism-annotation-pilot.md) | Draft codebook and pilot design complete. Private packet preparation and independent annotation pending. |
+| M5 · Text coverage and attribution | [Prepare the criticism annotation packets](docs/reports/m5-annotation-packet-handoff.md) | Private packets verified. Two independent Portuguese readers and their judgments are pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -21,6 +21,10 @@ Last updated 2026-12-01.
 **Discovery coverage handoff, 2026-12-01.** Completed and independently checked the [October 16–18 coverage audit](docs/reports/m5-text-coverage-discovery.md). Repost body-and-writer coverage was 99.36% in group 0 and 97.19% in group 3. Combined quote/reply coverage and context roles limit that channel. The next task is to design the bounded Portuguese codebook and sample, with context and source-concentration checks.
 
 **Annotation design handoff, 2026-12-01.** Drafted the [Portuguese criticism codebook](docs/reports/m5-codebook-critica.md) and [bounded pilot design](docs/reports/m5-criticism-annotation-pilot.md), including probability frames, a separate challenge sample, blinded double annotation and reliability criteria. The next task is to prepare the private packets and arrange the independent judgments.
+
+**Packet preparation start, 2026-12-01.** Build private routine, calibration and challenge packets with a separate crosswalk. Complete after reconciling the sample counts, checking body and context retrieval and verifying the blinding fields.
+
+**Packet handoff, 2026-12-01.** Verified the [private packet build](docs/reports/m5-annotation-packet-handoff.md#verified-handoff). It contains 24 calibration items and 246 independent items, including 210 routine and 36 challenge items. The next task is calibration and independent double annotation.
 
 ## M4 · Distinct-item circulation and prior contact
 
