@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-11-30.
+Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Prepare the distinct-original overlap comparison](docs/reports/thesis-direction-synthesis.md#work-sequence-and-evidence-needed-to-advance) | Prior-contact audit complete. Item overlap comparison queued. |
+| M4 · Distinct-item circulation and prior contact | [Validate the distinct-original overlap reference](docs/reports/m4-item-overlap.md) | Discovery overlap measured. Bounded reference pilot complete. Longer diagnostics and restricted comparisons pending. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -17,6 +17,8 @@ Last updated 2026-11-30.
 **Coverage checkpoint, 2026-11-30.** The [one-day pilot](docs/reports/m4-contact-coverage.md#one-day-pilot-result-and-full-scan) reconciled 3,212,220 focal reposts in 43.3 seconds. Started the full three-day extraction. Independent source validation remains pending.
 
 **Prior-contact audit handoff, 2026-11-30.** The [verified three-day audit](docs/reports/m4-contact-coverage.md#independent-verification-and-decision) found 14 internal reposts with a documented outside quoter among 6,679,479 eligible internal actions. All 283 blind packet rows agreed with independent source retrieval. Treat the trace as a sparse descriptive finding and advance the companion item-overlap comparison next.
+
+**Item-overlap checkpoint, 2026-12-01.** Measured [6,273 shared originals](docs/reports/m4-item-overlap.md) across the two largest frozen-group repertoires. Validated the simple bipartite switch reference on an exhaustive fixture. Both host pilot traces approached about 79,800 shared items in 41 seconds. Finish the reference diagnostics and archive an interpretation or feasibility limit.
 
 ## M3 · Within-corpus repost pilot
 

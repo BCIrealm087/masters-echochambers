@@ -1,0 +1,38 @@
+# Do the dominant repost groups circulate the same original posts?
+
+**M4 · Distinct-item circulation · Design and pilot · 2026-12-01**
+
+The two largest frozen M3 groups shared **6,273 distinct originals** in the 16–18 October 2022 discovery window. That is **3.06% of the union** of their repertoires. More than half of all observed account–original links point to those shared items. The measured overlap is therefore small by distinct-item counts and prominent by volume. The degree-preserving reference is being tested before interpreting whether that overlap is unusual. [Observed aggregates](m4-item-overlap-observed.json)
+
+## Population and observed overlap
+
+One side of the bipartite graph contains sharing accounts and the other contains original post IDs. A binary edge records at least one verified native repost by that account of that exact original. This pilot uses the M3 graph eligibility rules for comparability, including resolved historical authors and the exclusion of self-reposts. It reads the 16–18 October São Paulo discovery ledger and frozen membership at their pinned hashes. It uses 6,764,928 actions, collapsed into 6,763,712 unique links from 631,099 sharers to 212,305 originals. The focal groups are the two largest by frozen account count, with canonical group label as a tie-break. Other groups stay in the graph and contribute to the original-post audience margins.
+
+| Quantity | Count or share |
+| --- | ---: |
+| Distinct originals shared by the larger group | 144,274 |
+| Distinct originals shared by the second group | 66,831 |
+| Shared originals | 6,273 |
+| Union of the two repertoires | 204,832 |
+| Shared fraction of the larger group's repertoire | 4.35% |
+| Shared fraction of the second group's repertoire | 9.39% |
+| Jaccard overlap | 3.06% |
+| Share of all account–original links pointing to shared items | 55.95% |
+
+The last quantity includes sharers in other groups. Among originals with audiences of 100 or more observed sharers, 2,383 of 7,316 appeared in both focal repertoires. These are observations from the same interval used to learn groups. Exact post IDs measure common items. Political similarity and shared topics require content evidence. [M3 discovery freeze](m3-discovery-freeze.json) · [Item overlap design](reflexive-report-3.md)
+
+## Degree-preserving reference
+
+The target is uniform over simple bipartite graphs with the observed number of distinct items per account and number of distinct sharers per item. Group repertoire sizes emerge from the account-level allocations, so the reference measures their sizes as well as shared counts and Jaccard. Each lazy transition selects two edges uniformly, retains invalid proposals as self-transitions, and otherwise exchanges their original endpoints. This preserves both degree sequences and excludes duplicate pairs. The reverse switch has the same probability. Legal two-edge switches connect the simple bipartite degree-sequence space in the absence of additional edge restrictions. The target distribution is uniform. Convergence on this large, heterogeneous graph remains an empirical question. [Kannan, Tetali and Vempala](https://doi.org/10.1002/%28SICI%291098-2418%28199907%2914%3A4%3C293%3A%3AAID-RSA1%3E3.0.CO%3B2-G) · [Switch-chain mixing study](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0201995)
+
+The [extractor](../../scripts/m4_item_overlap.py) built the graph in 1.3 seconds using DuckDB 1.5.6 and four workers. The [compiled switch kernel](../../scripts/m4_bipartite_switch.cpp) stores a flat edge list with a hashed duplicate check. It reuses hash nodes and updates the repertoire counts only for swaps involving different sides. It independently recomputes post degrees and overlap before exiting. The [small-graph check](../../scripts/m4_check_switch.py) enumerated 15 legal states and verified symmetric transitions and connectivity. Both observed and greedy-start compiled chains reproduced the enumerated score distribution within the fixture tolerance.
+
+The [two-start host pilot](../../scripts/m4_overlap_pilot.py) uses 16 sweeps of 6,763,712 proposals per chain and logs one aggregate record per sweep. One chain starts at the observed graph. The other starts at a greedy realization of the same margins. The 16-core host uses two single-threaded chain processes. The 78 MiB graph and logs stay in private scratch, under `runs/local/m4-item-overlap`. The first launch lacked the NumPy dependency path and exited before processing. The corrected detached launch uses tmux socket `m4-item-overlap` and session `overlap-reference-pilot`. Check `reference-pilot.exit` and `reference-pilot.log`.
+
+## Completion criteria
+
+Check throughput and whether the two pilot trajectories approach the same range. Before interpreting an empirical reference, verify agreement across longer dispersed chains and report effective sample size and Monte Carlo error for shared counts and Jaccard. Examine overlap by audience band and assess sensitivity to date or query restrictions, which change the reference. The present reference preserves account activity and audiences across the three-day window. It does not condition on item availability for individual accounts. If the reference cannot be validated at scale, report observed overlap and the feasibility limit. A confirmatory claim requires a separately registered, untouched interval.
+
+## Reference pilot checkpoint
+
+Both 16-sweep chains finished with their degree and counter checks intact in **41.1 seconds wall time**. About 44% of all proposals were accepted, including the effect of the explicit laziness. In the last eight sweeps, the observed-start trace showed 79,567–79,930 shared originals and the greedy-start trace showed 79,547–79,950. Final Jaccard overlap was 37.85% and 37.81%, respectively. The observed 3.06% is far below both preliminary traces. Their agreement supports extending the reference diagnostics. These short traces provide neither a calibrated reference interval nor a p-value. [Two-start trace and runtime](m4-item-overlap-reference-pilot.json)

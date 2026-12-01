@@ -1,0 +1,303 @@
+{
+  "sweeps": 16,
+  "chains": [
+    {
+      "start": "observed",
+      "seed": 2026120101,
+      "elapsed_seconds": 40.072381682985,
+      "trace": [
+        {
+          "sweep": 0,
+          "accepted": 0,
+          "repertoire_a": 144274,
+          "repertoire_b": 66831,
+          "shared": 6273,
+          "jaccard": 0.030625097640993595
+        },
+        {
+          "sweep": 1,
+          "accepted": 3033297,
+          "repertoire_a": 163237,
+          "repertoire_b": 118795,
+          "shared": 72801,
+          "jaccard": 0.3479455721188543
+        },
+        {
+          "sweep": 2,
+          "accepted": 6026723,
+          "repertoire_a": 163126,
+          "repertoire_b": 125645,
+          "shared": 78364,
+          "jaccard": 0.3724400804155755
+        },
+        {
+          "sweep": 3,
+          "accepted": 9006511,
+          "repertoire_a": 162562,
+          "repertoire_b": 127768,
+          "shared": 79427,
+          "jaccard": 0.3766044105584084
+        },
+        {
+          "sweep": 4,
+          "accepted": 11980980,
+          "repertoire_a": 161812,
+          "repertoire_b": 128918,
+          "shared": 79725,
+          "jaccard": 0.37783464846804576
+        },
+        {
+          "sweep": 5,
+          "accepted": 14954356,
+          "repertoire_a": 161932,
+          "repertoire_b": 128879,
+          "shared": 79691,
+          "jaccard": 0.3774677908298598
+        },
+        {
+          "sweep": 6,
+          "accepted": 17926126,
+          "repertoire_a": 161482,
+          "repertoire_b": 129465,
+          "shared": 79768,
+          "jaccard": 0.3777269520170093
+        },
+        {
+          "sweep": 7,
+          "accepted": 20895018,
+          "repertoire_a": 161474,
+          "repertoire_b": 129645,
+          "shared": 79930,
+          "jaccard": 0.3784761516935068
+        },
+        {
+          "sweep": 8,
+          "accepted": 23866288,
+          "repertoire_a": 161632,
+          "repertoire_b": 129307,
+          "shared": 79759,
+          "jaccard": 0.3776825456956151
+        },
+        {
+          "sweep": 9,
+          "accepted": 26837740,
+          "repertoire_a": 161762,
+          "repertoire_b": 129200,
+          "shared": 79776,
+          "jaccard": 0.3777523131268171
+        },
+        {
+          "sweep": 10,
+          "accepted": 29807853,
+          "repertoire_a": 161343,
+          "repertoire_b": 129419,
+          "shared": 79567,
+          "jaccard": 0.37674660858448356
+        },
+        {
+          "sweep": 11,
+          "accepted": 32780513,
+          "repertoire_a": 161769,
+          "repertoire_b": 129244,
+          "shared": 79819,
+          "jaccard": 0.3779416081896266
+        },
+        {
+          "sweep": 12,
+          "accepted": 35752635,
+          "repertoire_a": 161520,
+          "repertoire_b": 129345,
+          "shared": 79735,
+          "jaccard": 0.37765831478236156
+        },
+        {
+          "sweep": 13,
+          "accepted": 38725092,
+          "repertoire_a": 161562,
+          "repertoire_b": 129404,
+          "shared": 79826,
+          "jaccard": 0.3780714218054371
+        },
+        {
+          "sweep": 14,
+          "accepted": 41697847,
+          "repertoire_a": 161425,
+          "repertoire_b": 129617,
+          "shared": 79901,
+          "jaccard": 0.3784248440615513
+        },
+        {
+          "sweep": 15,
+          "accepted": 44669157,
+          "repertoire_a": 161539,
+          "repertoire_b": 129550,
+          "shared": 79898,
+          "jaccard": 0.378321045877902
+        },
+        {
+          "sweep": 16,
+          "accepted": 47639116,
+          "repertoire_a": 161727,
+          "repertoire_b": 129401,
+          "shared": 79930,
+          "jaccard": 0.37846002329567513
+        }
+      ]
+    },
+    {
+      "start": "greedy",
+      "seed": 2026120102,
+      "elapsed_seconds": 41.07365660998039,
+      "trace": [
+        {
+          "sweep": 0,
+          "accepted": 0,
+          "repertoire_a": 166425,
+          "repertoire_b": 97732,
+          "shared": 69073,
+          "jaccard": 0.3540679912242931
+        },
+        {
+          "sweep": 1,
+          "accepted": 2800855,
+          "repertoire_a": 163453,
+          "repertoire_b": 118128,
+          "shared": 76457,
+          "jaccard": 0.3727355160780796
+        },
+        {
+          "sweep": 2,
+          "accepted": 5690002,
+          "repertoire_a": 162068,
+          "repertoire_b": 125631,
+          "shared": 78801,
+          "jaccard": 0.3772223764708135
+        },
+        {
+          "sweep": 3,
+          "accepted": 8628493,
+          "repertoire_a": 161342,
+          "repertoire_b": 128314,
+          "shared": 79388,
+          "jaccard": 0.3775562615329009
+        },
+        {
+          "sweep": 4,
+          "accepted": 11590812,
+          "repertoire_a": 161508,
+          "repertoire_b": 129121,
+          "shared": 79828,
+          "jaccard": 0.3786889056503527
+        },
+        {
+          "sweep": 5,
+          "accepted": 14558005,
+          "repertoire_a": 161873,
+          "repertoire_b": 129017,
+          "shared": 79871,
+          "jaccard": 0.37850146195366297
+        },
+        {
+          "sweep": 6,
+          "accepted": 17525976,
+          "repertoire_a": 161653,
+          "repertoire_b": 129581,
+          "shared": 80105,
+          "jaccard": 0.3794125866176603
+        },
+        {
+          "sweep": 7,
+          "accepted": 20499667,
+          "repertoire_a": 161683,
+          "repertoire_b": 129388,
+          "shared": 79916,
+          "jaccard": 0.3784707915985887
+        },
+        {
+          "sweep": 8,
+          "accepted": 23473094,
+          "repertoire_a": 161604,
+          "repertoire_b": 129480,
+          "shared": 79946,
+          "jaccard": 0.37864335174151503
+        },
+        {
+          "sweep": 9,
+          "accepted": 26445024,
+          "repertoire_a": 161509,
+          "repertoire_b": 129287,
+          "shared": 79638,
+          "jaccard": 0.37714886483107435
+        },
+        {
+          "sweep": 10,
+          "accepted": 29417600,
+          "repertoire_a": 161418,
+          "repertoire_b": 129445,
+          "shared": 79656,
+          "jaccard": 0.3771465907853433
+        },
+        {
+          "sweep": 11,
+          "accepted": 32391393,
+          "repertoire_a": 161571,
+          "repertoire_b": 129535,
+          "shared": 79935,
+          "jaccard": 0.3785320901070696
+        },
+        {
+          "sweep": 12,
+          "accepted": 35364815,
+          "repertoire_a": 161840,
+          "repertoire_b": 129053,
+          "shared": 79736,
+          "jaccard": 0.37761476058098953
+        },
+        {
+          "sweep": 13,
+          "accepted": 38339618,
+          "repertoire_a": 161334,
+          "repertoire_b": 129708,
+          "shared": 79912,
+          "jaccard": 0.3784966608250841
+        },
+        {
+          "sweep": 14,
+          "accepted": 41310042,
+          "repertoire_a": 161532,
+          "repertoire_b": 129532,
+          "shared": 79950,
+          "jaccard": 0.3787053440321343
+        },
+        {
+          "sweep": 15,
+          "accepted": 44283376,
+          "repertoire_a": 161236,
+          "repertoire_b": 129421,
+          "shared": 79547,
+          "jaccard": 0.37680356212401117
+        },
+        {
+          "sweep": 16,
+          "accepted": 47253864,
+          "repertoire_a": 161537,
+          "repertoire_b": 129483,
+          "shared": 79840,
+          "jaccard": 0.3780661047447675
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 41.073973523045424,
+  "graph_sha256": "6c6f8dd075091a5e6df79b34268e9878057769b86410882568838deb63e3b94b",
+  "binary_sha256": "15111a2fe15f0de6559590cc2fd191abe2b7b579ae277bc93a31803c66ed875d",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "compile_flags": [
+    "-O3",
+    "-march=native",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra"
+  ],
+  "kernel_sha256": "f0341e34e07ec5785732ddcf08b65543cdbc151633d900ff0a83c08f6e2f3e8b"
+}

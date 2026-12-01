@@ -1,0 +1,74 @@
+{
+  "focal_groups": [
+    0,
+    3
+  ],
+  "focal_accounts": [
+    422524,
+    183866
+  ],
+  "eligible_actions": 6764928,
+  "binary_edges": 6763712,
+  "sharers": 631099,
+  "originals": 212305,
+  "actions_by_side": {
+    "0": 75254,
+    "1": 3995129,
+    "2": 2694545
+  },
+  "edges_by_side": {
+    "0": 75209,
+    "1": 3994245,
+    "2": 2694258
+  },
+  "repertoire_sizes": [
+    144274,
+    66831
+  ],
+  "overlap": 6273,
+  "union": 204832,
+  "jaccard": 0.030625097640993595,
+  "fractions_shared": [
+    0.04347976766430542,
+    0.09386362616151188
+  ],
+  "binary_edges_to_shared_items": 3784270,
+  "audience_bands": [
+    {
+      "audience_band": "1",
+      "originals": 110085,
+      "in_a": 73544,
+      "in_b": 30600,
+      "shared": 0
+    },
+    {
+      "audience_band": "2\u20139",
+      "originals": 70853,
+      "in_a": 48127,
+      "in_b": 23022,
+      "shared": 1774
+    },
+    {
+      "audience_band": "10\u201399",
+      "originals": 24051,
+      "in_a": 17093,
+      "in_b": 9020,
+      "shared": 2116
+    },
+    {
+      "audience_band": "100+",
+      "originals": 7316,
+      "in_a": 5510,
+      "in_b": 4189,
+      "shared": 2383
+    }
+  ],
+  "seconds": 1.3049083529622294,
+  "duckdb": "1.5.6",
+  "threads": 4,
+  "discovery_sha256": "657ceaf3b2369f8524555ccf0b945865f769f479800207b04b5ad7f51e4781d6",
+  "accounts_sha256": "8fc97d044b492e7c81922219aa5d84a0171570d4bc671a0623c55e7392fa5e59",
+  "membership_sha256": "0f53ca34a1ed5b0a9142bb3679eeca3ea0be3932de20d439d20ce3e18c0ca679",
+  "graph_sha256": "6c6f8dd075091a5e6df79b34268e9878057769b86410882568838deb63e3b94b",
+  "extractor_sha256": "b5c2fdf94b8dd5d006483679d842d5755bcff668dc9f30f6d4c6bfcfcb94efbf"
+}
