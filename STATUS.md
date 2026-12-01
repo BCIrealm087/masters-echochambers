@@ -4,7 +4,13 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Post-M4 language roadmap assessment](docs/reports/m5-language-roadmap-assessment.md) | Complete. The next proposed task is the bounded text-coverage and attribution runbook. |
+| M5 · Text coverage and attribution | [Specify the October 16 pilot](docs/reports/m5-text-coverage-pilot-runbook.md) | Runbook complete. Pilot implementation and execution pending. |
+
+## M5 · Text coverage and attribution
+
+**Objective.** Establish whether the archive supports attributable Portuguese text and hashtag measurements for the frozen repost groups.
+
+**Runbook handoff, 2026-12-01.** Completed the [October 16 pilot specification](docs/reports/m5-text-coverage-pilot-runbook.md) with input, attribution, sampling, reconciliation and verification rules. Next implement and run the bounded audit. Completion of the pilot requires reconciled aggregate coverage, independent source checks and a decision on which channels to extend.
 
 ## M4 · Distinct-item circulation and prior contact
 
