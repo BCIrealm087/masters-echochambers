@@ -1,0 +1,104 @@
+"""Reconcile the October 16 action frame and measure source text coverage."""
+import argparse
+import json
+import os
+from pathlib import Path
+from time import perf_counter
+
+import duckdb
+import numpy as np
+
+from m2_repost_coverage import reconcile, rows
+from m3_holdout import verify_frozen
+from m3_reference_score import atomic_json, digest
+
+
+FRAME_SQL = """
+CREATE TEMP TABLE frame AS
+SELECT l.*, h.first_author AS source_author, c.resolution, f.group_id,
+       s.group_id AS source_group
+FROM ledger l LEFT JOIN coverage c USING (post_id)
+LEFT JOIN historical h ON c.target=h.target
+LEFT JOIN groups f ON l.sharer=f.account
+LEFT JOIN groups s ON h.first_author=s.account;
+"""
+
+REPOST_LEDGER_SQL = """
+SELECT post_id, sharer, target,
+       CASE WHEN resolution='unique author' THEN source_author END AS author,
+       day, membership, resolution
+FROM frame WHERE action_date='in window' AND action_type='confirmed repost'
+"""
+
+
+def reconcile_frame(db, corpus, discovery):
+    began = perf_counter()
+    reconcile(db, corpus, window_end="2022-10-17")
+    db.execute(FRAME_SQL)
+    db.execute("""
+        CREATE TEMP TABLE frozen AS
+        SELECT post_id, sharer, target, author, day, membership, resolution
+        FROM read_parquet(?) WHERE day=DATE '2022-10-16'
+    """, [str(discovery)])
+    mismatch = db.execute(f"""
+        WITH actual AS ({REPOST_LEDGER_SQL}), differences AS (
+            (SELECT * FROM actual EXCEPT ALL SELECT * FROM frozen)
+            UNION ALL
+            (SELECT * FROM frozen EXCEPT ALL SELECT * FROM actual)
+        )
+        SELECT count(*) FROM differences
+    """).fetchone()[0]
+    frozen = db.execute("SELECT count(*) FROM frozen").fetchone()[0]
+    if mismatch or frozen != 3_212_220:
+        raise ValueError(f"Frozen slice mismatch: {frozen} expected rows, {mismatch} differences")
+    eligible = db.execute("""
+        SELECT count(*) FROM frame WHERE resolution='unique author'
+          AND sharer<>source_author AND group_id IS NOT NULL
+    """).fetchone()[0]
+    counts = rows(db, """
+        SELECT action_date, action_type, membership, count(*) AS actions, sum(copies) AS copies,
+               count(*) FILTER (WHERE sharer IS NULL) AS unresolved_author,
+               count(*) FILTER (WHERE conflicting_times) AS conflicting_times,
+               count(*) FILTER (WHERE conflicting_sharers) AS conflicting_sharers,
+               count(*) FILTER (WHERE conflicting_targets) AS conflicting_targets
+        FROM frame GROUP BY ALL ORDER BY ALL
+    """)
+    input_flow = rows(db, """
+        SELECT count(*) AS stored_copies, count(*) FILTER (WHERE post_id IS NULL) AS invalid_ids,
+            count(*) FILTER (WHERE action_day IS NULL AND id_day IS NULL) AS no_usable_clock,
+            count(*) FILTER (WHERE in_window(action_day) OR in_window(id_day)) AS seed_copies,
+            count(*) FILTER (WHERE (in_window(action_day) OR in_window(id_day))
+                AND partition <> '2022_10_16') AS seed_copies_outside_partition
+        FROM candidate_copies
+    """)[0]
+    return dict(frozen_actions=frozen, m3_graph_eligible=eligible, frame=counts, input_flow=input_flow,
+                seconds=perf_counter() - began)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("corpus", "discovery", "accounts", "labels", "work"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--threads", type=int, default=4)
+    args = parser.parse_args()
+    os.umask(0o077)
+    args.work.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if args.work.stat().st_mode & 0o077:
+        raise ValueError("Work directory must be private")
+    verify_frozen(args.discovery, args.accounts, args.labels)
+    with duckdb.connect(config={"threads": args.threads, "memory_limit": "8GB",
+                                "temp_directory": str(args.work / "spill")}) as db:
+        db.register("groups", {"account": np.load(args.accounts), "group_id": np.load(args.labels)})
+        result = reconcile_frame(db, args.corpus, args.discovery)
+        result.update(duckdb=duckdb.__version__, threads=args.threads,
+                      inputs={name: digest(getattr(args, name))
+                              for name in ("discovery", "accounts", "labels")})
+        atomic_json(args.work / "frame-summary.json", result)
+        temporary = args.work / "frame.tmp"
+        db.execute("COPY frame TO ? (FORMAT PARQUET)", [str(temporary)])
+        temporary.replace(args.work / "frame.parquet")
+        print(json.dumps(result), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Specify the October 16 pilot](docs/reports/m5-text-coverage-pilot-runbook.md) | Runbook complete. Pilot implementation and execution pending. |
+| M5 · Text coverage and attribution | [Implement and run the October 16 pilot](docs/reports/m5-text-coverage-pilot-runbook.md) | Action-frame reconciliation started. Text lookup and independent source verification pending. |
 
 ## M5 · Text coverage and attribution
 
