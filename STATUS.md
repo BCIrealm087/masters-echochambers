@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Prepare the criticism annotation packets](docs/reports/m5-annotation-packet-handoff.md) | Private packets verified. Two independent Portuguese readers and their judgments are pending. |
+| M5 · Text coverage and attribution | [Review the criticism codebook after calibration](docs/reports/m5-codebook-critica.md) | Draft v0.2 prepared from both readers’ feedback. Confirmation before independent annotation pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -25,6 +25,8 @@ Last updated 2026-12-01.
 **Packet preparation start, 2026-12-01.** Build private routine, calibration and challenge packets with a separate crosswalk. Complete after reconciling the sample counts, checking body and context retrieval and verifying the blinding fields.
 
 **Packet handoff, 2026-12-01.** Verified the [private packet build](docs/reports/m5-annotation-packet-handoff.md#verified-handoff). It contains 24 calibration items and 246 independent items, including 210 routine and 36 challenge items. The next task is calibration and independent double annotation.
+
+**Calibration revision, 2026-12-01.** Consolidated both readers’ feedback in [codebook v0.2](docs/reports/m5-codebook-critica.md). Recorded the reported original independent agreement of 89.58%. The proposed blank-field convention remains open for joint confirmation before the independent packet is annotated.
 
 ## M4 · Distinct-item circulation and prior contact
 
