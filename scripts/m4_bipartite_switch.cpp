@@ -68,7 +68,7 @@ struct Counters {
 };
 
 int main(int argc, char** argv) {
-    if (argc != 4) return 2;
+    if (argc != 4 && (argc != 5 || std::string(argv[4]) != "bands")) return 2;
     const auto sweeps = std::stoull(argv[1]);
     const auto seed = std::stoull(argv[2]);
     const std::string start = argv[3];
@@ -128,7 +128,17 @@ int main(int argc, char** argv) {
             }
         }
         std::cout << sweep << ' ' << accepted << ' ' << counts.totals[1] << ' '
-                  << counts.totals[2] << ' ' << counts.totals[0] << '\n' << std::flush;
+                  << counts.totals[2] << ' ' << counts.totals[0];
+        if (argc == 5) {
+            std::array<Word, 4> bands{};
+            for (Index post = 0; post < originals; ++post) {
+                if (!counts.viewers[post][1] || !counts.viewers[post][2]) continue;
+                const auto degree = degrees[post];
+                ++bands[(degree >= 2) + (degree >= 10) + (degree >= 100)];
+            }
+            for (auto count : bands) std::cout << ' ' << count;
+        }
+        std::cout << '\n' << std::flush;
     }
     Counters check(originals);
     std::vector<Index> final_degrees(originals);

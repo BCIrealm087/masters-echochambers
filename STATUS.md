@@ -20,6 +20,8 @@ Last updated 2026-12-01.
 
 **Item-overlap checkpoint, 2026-12-01.** Measured [6,273 shared originals](docs/reports/m4-item-overlap.md) across the two largest frozen-group repertoires. Validated the simple bipartite switch reference on an exhaustive fixture. Both host pilot traces approached about 79,800 shared items in 41 seconds. Finish the reference diagnostics and archive an interpretation or feasibility limit.
 
+**Overlap diagnostics launch, 2026-12-01.** Started four 64-sweep [discovery reference chains](docs/reports/m4-item-overlap.md#longer-reference-diagnostics) to measure between-chain agreement, Monte Carlo precision and overlap by item audience size. Completion requires reviewing the checked chains and assessing the date or query restrictions before interpreting the reference.
+
 ## M3 · Within-corpus repost pilot
 
 **Objective.** Measure excess internal reposting in frozen account groups and test whether groups improve prediction beyond prior sharer–author ties.
