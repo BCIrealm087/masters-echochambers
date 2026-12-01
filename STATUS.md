@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Validate the distinct-original overlap reference](docs/reports/m4-item-overlap.md) | Pooled reference reviewed. Date-restricted pilot verified and diagnostic chains running. |
+| M4 · Distinct-item circulation and prior contact | [Distinct-original overlap discovery validation](docs/reports/m4-item-overlap.md) | Complete for the pooled and date-restricted references. Any confirmatory comparison requires a separately registered interval. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -25,6 +25,8 @@ Last updated 2026-12-01.
 **Overlap diagnostic review, 2026-12-01.** Verified all four 64-sweep chains and [reviewed pooled reference precision and overlap by audience size](docs/reports/m4-item-overlap.md#discovery-reference-diagnostic-review). The pooled reference averaged 79,821 shared originals against 6,273 observed. The 2–9 sharer band accounts for 64% of the gap. Assess a date- or query-restricted reference before closing the discovery validation.
 
 **Date-restricted comparison start, 2026-12-01.** Preserve account activity and item audiences within São Paulo action dates. Complete after reproducing the observed union and checking agreement and precision for the restricted reference, or documenting a feasibility limit.
+
+**Item-overlap discovery handoff, 2026-12-01.** Verified the [date-restricted comparison](docs/reports/m4-item-overlap.md#date-restricted-result-2026-12-01). It averaged 79,737 shared originals against 6,273 observed, retaining over 99.8% of the pooled absolute gap. This completes the planned restricted discovery comparison. Query-specific sensitivity and untouched confirmation remain open.
 
 ## M3 · Within-corpus repost pilot
 

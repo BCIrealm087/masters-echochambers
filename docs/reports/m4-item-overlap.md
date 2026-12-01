@@ -84,3 +84,18 @@ OPENBLAS_NUM_THREADS=1 python3 scripts/m4_overlap_by_day.py \
   runs/local/m3-discovery/leiden-weighted/0.5-3.npy \
   runs/local/m4-item-overlap/observed.json "$work/switch" "$work/diagnostics.json"
 ```
+
+### Date-restricted result, 2026-12-01
+
+Fixing the margins by date lowered the reference mean by 84 originals. The observed repertoires still shared approximately 73,464 fewer originals than this reference mean. Over 99.8% of the pooled absolute gap remained. An independent SQL aggregation by date and original verified the three observed daily shared counts of 3,283, 2,009 and 1,811. Of the 6,273 originals shared in the three-day union, 6,138 appeared in both groups on at least one common date and 135 qualified through sharing on different dates.
+
+| Metric | Observed | Date-restricted mean | Pooled mean | Date-restricted split R-hat | Approx. ESS | Monte Carlo SE of restricted mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared originals | 6,273 | 79,737.1 | 79,820.7 | 1.0099 | 150 | 8.7 originals |
+| Jaccard | 3.063% | 37.761% | 37.800% | 1.0134 | 144 | 0.0043 percentage points |
+
+The four restricted chain means ranged from 79,720 to 79,756. Retained sweeps 17–64 ranged from 79,411 to 80,002 shared originals. As for the pooled review, these diagnostics support precision for the reference mean and do not calibrate a tail probability. The 2–9 observed-sharer band still accounted for about 63% of the gap. The restricted reference can generate overlap for some originals with one observed pooled sharer, because independently assigned daily audiences can include different accounts on different dates.
+
+The four workers completed 1.73 billion proposals in 168.6 seconds wall time, including 1.2 seconds for graph export and input verification. End-to-end throughput was 10.3 million proposals per second across all workers, with about 45% accepted. Each chain took 166.9–167.5 seconds. This uses the same switch and degree checks as the pooled run, plus mask output, daily score verification and three-day union aggregation. [Four-chain traces and diagnostic summary](m4-item-overlap-day-diagnostics.json)
+
+This discovery result supports limited circulation of the same original posts across the two frozen groups relative to both tested degree-preserving references. The date comparison addresses differences represented by daily account activity and item audience margins. Collection-query effects, within-day opportunities and confirmation in a separately registered interval remain open.
