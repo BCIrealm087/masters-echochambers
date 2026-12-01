@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Discovery text coverage](docs/reports/m5-text-coverage-discovery.md) | Complete. Next define the bounded Portuguese codebook and sampling design. |
+| M5 · Text coverage and attribution | [Design the criticism annotation pilot](docs/reports/m5-criticism-annotation-pilot.md) | Draft codebook and pilot design complete. Private packet preparation and independent annotation pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -19,6 +19,8 @@ Last updated 2026-12-01.
 **Discovery coverage extension start, 2026-12-01.** Recompute coverage for October 16–18 in one scan to obtain disjoint daily and deduplicated pooled totals. Complete after verifying the frozen action frame and independent packet, comparing missingness across dates and groups and recording a feasibility decision.
 
 **Discovery coverage handoff, 2026-12-01.** Completed and independently checked the [October 16–18 coverage audit](docs/reports/m5-text-coverage-discovery.md). Repost body-and-writer coverage was 99.36% in group 0 and 97.19% in group 3. Combined quote/reply coverage and context roles limit that channel. The next task is to design the bounded Portuguese codebook and sample, with context and source-concentration checks.
+
+**Annotation design handoff, 2026-12-01.** Drafted the [Portuguese criticism codebook](docs/reports/m5-codebook-critica.md) and [bounded pilot design](docs/reports/m5-criticism-annotation-pilot.md), including probability frames, a separate challenge sample, blinded double annotation and reliability criteria. The next task is to prepare the private packets and arrange the independent judgments.
 
 ## M4 · Distinct-item circulation and prior contact
 
