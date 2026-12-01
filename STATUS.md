@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Execute the later-window item-overlap evaluation](docs/reports/m4-item-overlap-evaluation-protocol.md) | Observed holdout overlap verified. Both restricted references running. |
+| M4 · Distinct-item circulation and prior contact | [Later-window item-overlap evaluation](docs/reports/m4-item-overlap-holdout.md) | Complete. The shortfall replicated under both registered references. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -33,6 +33,8 @@ Last updated 2026-12-01.
 **Evaluation execution start, 2026-12-01.** Run the frozen date and date-by-query comparisons. Complete after reconciling the nine coverage cells and archiving diagnostics and interpretation or a feasibility limit.
 
 **Evaluation launch checkpoint, 2026-12-01.** Reconciled all nine coverage cells, independently verified 5,467 shared originals and launched both registered references. Chain diagnostics remain pending. [Evaluation report](docs/reports/m4-item-overlap-holdout.md)
+
+**M4 holdout handoff, 2026-12-01.** Completed the [later-window comparison and sensitivity](docs/reports/m4-item-overlap-holdout.md#reference-results). The groups shared 5,467 originals against means of 60,170 with date fixed and 59,700 with date and query fixed. All eight chains passed the integrity checks and each comparison passed the registered diagnostics. The M4 circulation task is complete.
 
 ## M3 · Within-corpus repost pilot
 
