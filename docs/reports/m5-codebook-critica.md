@@ -1,6 +1,6 @@
 # Manual breve de anotação de críticas a Lula e Bolsonaro
 
-**M5 · Versão 0.2 proposta para revisão dos voluntários · 2026-12-01**
+**M5 · Versão 0.2 oficial para a etapa independente · 2026-12-01**
 
 O objetivo é identificar avaliações negativas dirigidas a Luiz Inácio Lula da Silva ou Jair Bolsonaro na contribuição de quem escreveu a mensagem focal. A crítica pode tratar de conduta, caráter, competência, política pública ou responsabilidade por um acontecimento. A unidade é a **mensagem focal × candidato**. Registre um resultado para Lula e outro para Bolsonaro. [Taxonomia de origem](m1-political-language-taxonomy.md)
 
@@ -45,7 +45,7 @@ Leia o corpo focal primeiro. Em uma resposta ou em um comentário de citação, 
 | `incerteza` | Em **Indeterminado**, registre o menor trecho que produz a dúvida, quando houver, e explique o motivo. Exemplos incluem referente ambíguo, voz incerta, ironia, mídia indisponível ou trecho possivelmente incompleto. Reticências também podem ser pontuação expressiva. |
 | `tempo_segundos` | Registre por item apenas o tempo ativo efetivamente medido, incluindo a leitura do texto e do contexto e o preenchimento dos campos. Se não houver medição confiável, deixe o campo vazio e informe a limitação à coordenação. |
 
-Preserve a chave do item, o texto focal e o texto de contexto tal como aparecem no arquivo. Se o contexto vier vazio, mantenha-o vazio. A convenção proposta para esta versão é deixar evidências e incerteza vazias quando o campo não se aplicar. Reserve `não se aplica` para `fala_atribuida`. Campos obrigatórios vazios indicam que ainda falta anotação. Evite usar travessão como marcador.
+Preserve a chave do item, o texto focal e o texto de contexto tal como aparecem no arquivo. Se o contexto vier vazio, mantenha-o vazio. Deixe os campos de evidência e incerteza vazios quando não se aplicarem. Reserve `não se aplica` para `fala_atribuida`. Campos obrigatórios vazios indicam que ainda falta anotação. Evite usar travessão como marcador.
 
 Um registro sem corpo recuperável pertence ao fluxo de cobertura. Não preencha um rótulo textual quando o corpo não foi apresentado. Uma crítica factual ou uma alegação falsa pode receber o mesmo rótulo textual de crítica. Este manual mede avaliação expressa.
 
@@ -76,4 +76,4 @@ Exemplos inventados para mostrar fronteiras de decisão.
 
 A concordância independente original informada pela coordenação foi de **89,58%**. Preserve as respostas originais e as estimativas de tempo registradas na calibração. Exclua tempos estimados da análise quantitativa de duração. As decisões discutidas depois da leitura independente orientam esta revisão. A concordância da etapa principal será calculada com as respostas independentes dessa etapa.
 
-Antes de iniciar a etapa principal, confirmem a convenção de campos vazios e a redação das regras. Depois, usem a mesma versão do manual e preencham cópias separadas do pacote, sem consultar as respostas da outra pessoa. [Plano do piloto](m5-criticism-annotation-pilot.md)
+Os dois voluntários confirmaram a versão 0.2 após a calibração. Na etapa principal, usem esta versão e preencham cópias separadas do pacote, sem consultar as respostas da outra pessoa. [Plano do piloto](m5-criticism-annotation-pilot.md)

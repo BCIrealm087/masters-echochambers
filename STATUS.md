@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Review the criticism codebook after calibration](docs/reports/m5-codebook-critica.md) | Draft v0.2 prepared from both readers’ feedback. Confirmation before independent annotation pending. |
+| M5 · Text coverage and attribution | [Independent criticism annotation](docs/reports/m5-codebook-critica.md) | Both readers approved codebook v0.2. Independent judgments pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -27,6 +27,8 @@ Last updated 2026-12-01.
 **Packet handoff, 2026-12-01.** Verified the [private packet build](docs/reports/m5-annotation-packet-handoff.md#verified-handoff). It contains 24 calibration items and 246 independent items, including 210 routine and 36 challenge items. The next task is calibration and independent double annotation.
 
 **Calibration revision, 2026-12-01.** Consolidated both readers’ feedback in [codebook v0.2](docs/reports/m5-codebook-critica.md). Recorded the reported original independent agreement of 89.58%. The proposed blank-field convention remains open for joint confirmation before the independent packet is annotated.
+
+**Codebook freeze, 2026-12-01.** Both volunteers confirmed [version 0.2](docs/reports/m5-codebook-critica.md), including the blank-field convention. The private reader kit now contains the official manual. The reported independent calibration agreement remains 89.58%. Next collect the two independent annotations.
 
 ## M4 · Distinct-item circulation and prior contact
 
