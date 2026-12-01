@@ -81,7 +81,9 @@ def measure(db, corpus, frame):
         CREATE TEMP TABLE channels AS
         WITH units AS (
             SELECT f.*, CASE WHEN action_type='confirmed repost' THEN target ELSE post_id END AS text_id,
-                   coalesce(group_id::VARCHAR,'unassigned') AS actor_group,
+                   CASE WHEN group_id IN (0,3) THEN group_id::VARCHAR
+                        WHEN group_id IS NULL THEN 'unassigned'
+                        ELSE 'other assigned' END AS actor_group,
                    CASE WHEN action_type='confirmed repost' THEN source_author ELSE sharer END AS expected_writer
             FROM frame f WHERE action_date='in window'
               AND action_type IN ('confirmed repost','tweeted','replied_to','quoted','quoted, replied_to')
@@ -115,6 +117,10 @@ def measure(db, corpus, frame):
         SELECT *, CASE WHEN attribution <> 'attributed' THEN attribution ELSE text_state END AS disposition
         FROM status;
     """)
+    return summarize(db)
+
+
+def summarize(db):
     coverage = rows(db, """
         SELECT actor_group, day::VARCHAR AS date, membership, action_type,
                grouping(membership)=1 AS pooled_query, grouping(actor_group)=1 AS pooled_group,
@@ -139,7 +145,10 @@ def measure(db, corpus, frame):
             ('hashtags',coalesce(tag_state,'no source')),
             ('context',context_state), ('language', CASE WHEN languages>1 THEN 'conflict'
               ELSE coalesce(lang,'missing') END), ('media',media::VARCHAR), ('links',links::VARCHAR),
-            ('copy recovery',recovered_from_copy::VARCHAR), ('source group',source_group::VARCHAR)
+            ('copy recovery',recovered_from_copy::VARCHAR),
+            ('source group',CASE WHEN source_group IN (0,3) THEN source_group::VARCHAR
+                WHEN source_author IS NULL THEN 'unresolved'
+                WHEN source_group IS NULL THEN 'outside partition' ELSE 'other assigned' END)
         ) AS labels(field,state) GROUP BY ALL ORDER BY ALL
     """)
     audience = rows(db, """
@@ -164,6 +173,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus", type=Path)
     parser.add_argument("work", type=Path)
+    parser.add_argument("--summarize-only", action="store_true",
+                        help="Regenerate aggregate tables from the saved private channel evidence")
     args = parser.parse_args()
     os.umask(0o077)
     if args.work.stat().st_mode & 0o077:
@@ -173,10 +184,22 @@ def main():
     with duckdb.connect(config={"threads": 4, "memory_limit": "8GB",
                                 "temp_directory": str(args.work / "spill")}) as db:
         db.execute("SET TimeZone='UTC'")
-        result = measure(db, args.corpus, frame)
-        temp = args.work / "channel-evidence.tmp"
-        db.execute("COPY channels TO ? (FORMAT PARQUET)", [str(temp)])
-        temp.replace(args.work / "channel-evidence.parquet")
+        evidence = args.work / "channel-evidence.parquet"
+        if args.summarize_only:
+            db.read_parquet(str(evidence)).create_view("saved_evidence")
+            db.execute("""
+                CREATE VIEW channels AS SELECT * REPLACE
+                    (CASE WHEN group_id IN (0,3) THEN group_id::VARCHAR
+                          WHEN group_id IS NULL THEN 'unassigned'
+                          ELSE 'other assigned' END AS actor_group)
+                FROM saved_evidence
+            """)
+            result = summarize(db)
+        else:
+            result = measure(db, args.corpus, frame)
+            temp = args.work / "channel-evidence.tmp"
+            db.execute("COPY channels TO ? (FORMAT PARQUET)", [str(temp)])
+            temp.replace(evidence)
     result.update(seconds=perf_counter()-began, threads=4, duckdb=duckdb.__version__,
                   frame_sha256=digest(frame))
     atomic_json(args.work / "text-summary.json", result)

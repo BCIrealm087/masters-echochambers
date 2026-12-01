@@ -4,13 +4,17 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Implement and run the October 16 pilot](docs/reports/m5-text-coverage-pilot-runbook.md) | Action-frame reconciliation started. Text lookup and independent source verification pending. |
+| M5 · Text coverage and attribution | [October 16 text coverage pilot](docs/reports/m5-text-coverage-pilot.md) | Complete. Extend coverage across the remaining discovery days. |
 
 ## M5 · Text coverage and attribution
 
 **Objective.** Establish whether the archive supports attributable Portuguese text and hashtag measurements for the frozen repost groups.
 
 **Runbook handoff, 2026-12-01.** Completed the [October 16 pilot specification](docs/reports/m5-text-coverage-pilot-runbook.md) with input, attribution, sampling, reconciliation and verification rules. Next implement and run the bounded audit. Completion of the pilot requires reconciled aggregate coverage, independent source checks and a decision on which channels to extend.
+
+**Pilot frame checkpoint, 2026-12-01.** The October 16 actions reconciled to all 3,212,220 frozen repost records. Archived [counts and runtime](docs/reports/m5-text-coverage-pilot.md#reconciled-action-frame). Text coverage and source checks are running in detached tmux.
+
+**Pilot handoff, 2026-12-01.** [Completed text coverage and independent verification](docs/reports/m5-text-coverage-pilot.md). Recoverable attributed bodies covered 98.17% of repost events and 97.53%–99.70% across standalone, reply and simple quote channels. All 126 sampled actions agreed on the fields checked. Extend the audit to the remaining discovery dates and retain unresolved combined quote/reply roles as a separate limitation.
 
 ## M4 · Distinct-item circulation and prior contact
 

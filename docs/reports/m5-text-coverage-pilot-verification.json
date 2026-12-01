@@ -1,0 +1,19 @@
+{
+  "packet_rows": 140,
+  "distinct_actions": 126,
+  "requested_ids": 205,
+  "classes": {
+    "combined roles unresolved": 5,
+    "conflicting body": 5,
+    "conflicting tags": 5,
+    "context record absent": 5,
+    "duplicate copies": 5,
+    "outside focal groups": 5,
+    "possible truncation": 5,
+    "routine": 100,
+    "source absent": 5
+  },
+  "discrepancies": {},
+  "seconds": 45.554520419973414,
+  "pyarrow": "25.0.1"
+}
