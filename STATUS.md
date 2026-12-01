@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Validate the distinct-original overlap reference](docs/reports/m4-item-overlap.md) | Discovery overlap measured and pooled reference diagnostics reviewed. Restricted comparison feasibility pending. |
+| M4 · Distinct-item circulation and prior contact | [Validate the distinct-original overlap reference](docs/reports/m4-item-overlap.md) | Pooled reference reviewed. Date-restricted pilot verified and diagnostic chains running. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -23,6 +23,8 @@ Last updated 2026-12-01.
 **Overlap diagnostics launch, 2026-12-01.** Started four 64-sweep [discovery reference chains](docs/reports/m4-item-overlap.md#longer-reference-diagnostics) to measure between-chain agreement, Monte Carlo precision and overlap by item audience size. Completion requires reviewing the checked chains and assessing the date or query restrictions before interpreting the reference.
 
 **Overlap diagnostic review, 2026-12-01.** Verified all four 64-sweep chains and [reviewed pooled reference precision and overlap by audience size](docs/reports/m4-item-overlap.md#discovery-reference-diagnostic-review). The pooled reference averaged 79,821 shared originals against 6,273 observed. The 2–9 sharer band accounts for 64% of the gap. Assess a date- or query-restricted reference before closing the discovery validation.
+
+**Date-restricted comparison start, 2026-12-01.** Preserve account activity and item audiences within São Paulo action dates. Complete after reproducing the observed union and checking agreement and precision for the restricted reference, or documenting a feasibility limit.
 
 ## M3 · Within-corpus repost pilot
 

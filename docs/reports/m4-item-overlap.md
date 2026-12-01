@@ -62,3 +62,25 @@ The precision estimates use 24 nonoverlapping eight-sweep batch means across the
 Originals with 2–9 sharers account for about 64% of the absolute shortfall. Even the 100+ band has much less observed sharing across focal groups than the pooled reference. Under this reference, observed group repertoires share about 73,548 fewer originals on average. The pooled model permits reallocations across days and collection queries, and the group membership was learned in the same discovery window. The next sensitivity is to establish a feasible restricted reference and determine how much of the gap survives that comparison.
 
 Reproduce this review with `python3 scripts/m4_review_overlap.py runs/local/m4-item-overlap/reference-diagnostics.json`. The [aggregate diagnostic evidence](m4-item-overlap-diagnostics.json) records fingerprints, seeds and the review settings.
+
+## Date-restricted comparison
+
+The daily reference asks how much of the overlap gap remains when each account's number of distinct originals and each original's number of distinct sharers are fixed separately for each São Paulo action date. Each daily graph is simple and has its own independently seeded uniform switch chain. Their product is the reference for the three-day statistic. All days share an original-ID index. At each sweep, take each group's union across dates and intersect those unions. This counts an item once even if each group shared it on a different day. It permits the same account–item pair to appear on several dates and preserves each day's binary margins. Audience-band labels use the observed pooled number of distinct sharers.
+
+The [date-restricted runner](../../scripts/m4_overlap_by_day.py) checks the pooled observed link count, the observed pooled repertoire counts and band totals, and the agreement between the kernel and reconstructed daily counts at every sweep. The kernel's exhaustive 15-state fixture passed with the updated executable. The date restriction captures differences in observed daily activity and item audiences. Collection context and within-day availability remain outside this reference.
+
+The two-start pilot ran four sweeps per day and finished in 15.3 seconds wall time, including 1.6 seconds to verify inputs and export 6,764,570 day-specific links. The daily graphs contained 3,194,015, 1,929,456 and 1,641,099 links. The largest graph and the two smaller graphs all ran in the pilot. The observed-start union exactly reproduced the pooled observed counts. A separate two-day fixture recovered a shared original from groups appearing on different dates. The two pilot chains ended at 79,747 and 79,562 shared originals. The four-chain launch uses four single-threaded workers on the 16-CPU host, with one date processed at a time per worker and temporary masks on the separate scratch filesystem. The pilot projects about four minutes at 64 sweeps per date, subject to contention. Each verified three-day chain is saved atomically for reuse. [Pilot aggregates and fingerprints](m4-item-overlap-day-pilot.json)
+
+Reproduce the run from the repository root with DuckDB 1.5.6 and the existing M3 Python dependencies. The host build used GCC 11.4.0.
+
+```bash
+work=runs/local/m4-item-overlap/by-day
+g++ -O3 -march=native -std=c++17 -Wall -Wextra \
+  scripts/m4_bipartite_switch.cpp -o "$work/switch"
+python3 scripts/m4_check_switch.py "$work/switch"
+OPENBLAS_NUM_THREADS=1 python3 scripts/m4_overlap_by_day.py \
+  runs/local/m3-discovery/discovery.parquet \
+  runs/local/m3-discovery/leiden-weighted/accounts.npy \
+  runs/local/m3-discovery/leiden-weighted/0.5-3.npy \
+  runs/local/m4-item-overlap/observed.json "$work/switch" "$work/diagnostics.json"
+```

@@ -3,6 +3,7 @@
 #include <array>
 #include <cstdint>
 #include <iostream>
+#include <fstream>
 #include <numeric>
 #include <queue>
 #include <random>
@@ -68,7 +69,14 @@ struct Counters {
 };
 
 int main(int argc, char** argv) {
-    if (argc != 4 && (argc != 5 || std::string(argv[4]) != "bands")) return 2;
+    const std::string mode = argc >= 5 ? argv[4] : "";
+    const bool save_masks = argc == 6 && mode == "masks";
+    if (argc != 4 && !(argc == 5 && mode == "bands") && !save_masks) return 2;
+    std::ofstream masks;
+    if (save_masks) {
+        masks.open(argv[5], std::ios::binary);
+        if (!masks) return 2;
+    }
     const auto sweeps = std::stoull(argv[1]);
     const auto seed = std::stoull(argv[2]);
     const std::string start = argv[3];
@@ -102,6 +110,7 @@ int main(int argc, char** argv) {
     std::uniform_int_distribution<Index> choose(0, static_cast<Index>(edges-1));
     std::uniform_int_distribution<int> lazy(0, 1);
     Word accepted = 0;
+    std::vector<char> mask(save_masks ? originals : 0);
     for (Word sweep = 0; sweep <= sweeps; ++sweep) {
         if (sweep > 0) {
             for (Word step = 0; step < edges; ++step) {
@@ -129,7 +138,7 @@ int main(int argc, char** argv) {
         }
         std::cout << sweep << ' ' << accepted << ' ' << counts.totals[1] << ' '
                   << counts.totals[2] << ' ' << counts.totals[0];
-        if (argc == 5) {
+        if (mode == "bands") {
             std::array<Word, 4> bands{};
             for (Index post = 0; post < originals; ++post) {
                 if (!counts.viewers[post][1] || !counts.viewers[post][2]) continue;
@@ -138,7 +147,16 @@ int main(int argc, char** argv) {
             }
             for (auto count : bands) std::cout << ' ' << count;
         }
+        if (save_masks) {
+            for (Index post = 0; post < originals; ++post)
+                mask[post] = (counts.viewers[post][1] != 0) + 2 * (counts.viewers[post][2] != 0);
+            if (!masks.write(mask.data(), mask.size())) return 5;
+        }
         std::cout << '\n' << std::flush;
+    }
+    if (save_masks) {
+        masks.close();
+        if (!masks) return 5;
     }
     Counters check(originals);
     std::vector<Index> final_degrees(originals);
@@ -147,5 +165,5 @@ int main(int argc, char** argv) {
         ++final_degrees[items[e]];
         check.update(items[e], sides[e], 1);
     }
-    if (degrees != final_degrees || check.totals != counts.totals) return 4;
+    if (degrees != final_degrees || check.viewers != counts.viewers || check.totals != counts.totals) return 4;
 }
