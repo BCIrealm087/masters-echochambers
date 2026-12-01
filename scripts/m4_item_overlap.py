@@ -7,12 +7,30 @@ from time import perf_counter
 import duckdb
 import numpy as np
 
-from m3_holdout import verify_frozen
+from m3_holdout import REPORTS, verify_frozen
 from m3_reference_score import atomic_json, digest
 
 
-def export(ledger, accounts_path, labels_path, output):
-    verify_frozen(ledger, accounts_path, labels_path)
+def verify_inputs(ledger, accounts, labels, holdout):
+    if not holdout:
+        verify_frozen(ledger, accounts, labels)
+        return None
+    discovery = REPORTS / "m3-discovery-freeze.json"
+    freeze = json.loads((REPORTS / "m3-evaluation-freeze.json").read_text())
+    primary = json.loads(discovery.read_text())["grids"]["leiden-weighted"]
+    for path, expected in (
+        (ledger, freeze["holdout_ledger_sha256"]),
+        (discovery, freeze["discovery_freeze_sha256"]),
+        (accounts, primary["accounts_sha256"]),
+        (labels, primary["partition_sha256"]),
+    ):
+        if digest(path) != expected:
+            raise ValueError(f"Frozen input fingerprint mismatch: {path}")
+    return freeze
+
+
+def export(ledger, accounts_path, labels_path, output, holdout=False):
+    freeze = verify_inputs(ledger, accounts_path, labels_path, holdout)
     output.mkdir(mode=0o700, parents=True, exist_ok=True)
     began = perf_counter()
     accounts, labels = np.load(accounts_path), np.load(labels_path)
@@ -28,10 +46,19 @@ def export(ledger, accounts_path, labels_path, output):
                     "side": np.where(labels == focal_a, 1, np.where(labels == focal_b, 2, 0))})
         db.execute("""
             CREATE TEMP TABLE eligible AS
-            SELECT e.sharer, e.target, m.side
+            SELECT e.day, e.membership, e.sharer, e.target, m.side
             FROM read_parquet(?) e JOIN membership m ON e.sharer = m.account
             WHERE e.author <> e.sharer AND e.target IS NOT NULL AND e.membership <> 'unknown'
         """, [str(ledger)])
+        margins = []
+        if freeze:
+            margins = db.execute("""
+                SELECT day::VARCHAR, membership, count(*) FROM eligible GROUP BY 1, 2 ORDER BY 1, 2
+            """).fetchall()
+            expected = [(row["day"], row["context"], row["eligible"])
+                        for row in freeze["primary_margins"]]
+            if margins != sorted(expected) or (focal_a, focal_b) != (0, 3):
+                raise ValueError("Holdout coverage or focal groups disagree with the freeze")
         db.execute("""
             CREATE TEMP TABLE binary_edges AS
             SELECT sharer, target, side, count(*) AS actions
@@ -91,6 +118,8 @@ def export(ledger, accounts_path, labels_path, output):
                    discovery_sha256=digest(ledger), accounts_sha256=ids_hash,
                    membership_sha256=membership_hash, graph_sha256=digest(path),
                    extractor_sha256=digest(Path(__file__)))
+    if freeze:
+        summary["eligible_by_day_query"] = margins
     atomic_json(output/"observed.json", summary)
     return summary
 
@@ -99,6 +128,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("ledger", "accounts", "labels", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--holdout", action="store_true")
     args = parser.parse_args()
-    result = export(args.ledger, args.accounts, args.labels, args.output)
+    result = export(args.ledger, args.accounts, args.labels, args.output, args.holdout)
     print(json.dumps(result,indent=2,allow_nan=False))

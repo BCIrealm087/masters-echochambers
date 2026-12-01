@@ -1,0 +1,121 @@
+{
+  "focal_groups": [
+    0,
+    3
+  ],
+  "focal_accounts": [
+    422524,
+    183866
+  ],
+  "eligible_actions": 4770214,
+  "binary_edges": 4769185,
+  "sharers": 320729,
+  "originals": 160262,
+  "actions_by_side": {
+    "0": 27373,
+    "1": 2553253,
+    "2": 2189588
+  },
+  "edges_by_side": {
+    "0": 27352,
+    "1": 2552590,
+    "2": 2189243
+  },
+  "repertoire_sizes": [
+    104200,
+    59285
+  ],
+  "overlap": 5467,
+  "union": 158018,
+  "jaccard": 0.03459732435545318,
+  "fractions_shared": [
+    0.05246641074856046,
+    0.09221556886227544
+  ],
+  "binary_edges_to_shared_items": 2920077,
+  "audience_bands": [
+    {
+      "audience_band": "1",
+      "originals": 84513,
+      "in_a": 54478,
+      "in_b": 28106,
+      "shared": 0
+    },
+    {
+      "audience_band": "2\u20139",
+      "originals": 53117,
+      "in_a": 33996,
+      "in_b": 20321,
+      "shared": 1507
+    },
+    {
+      "audience_band": "10\u201399",
+      "originals": 17260,
+      "in_a": 11676,
+      "in_b": 7373,
+      "shared": 1797
+    },
+    {
+      "audience_band": "100+",
+      "originals": 5372,
+      "in_a": 4050,
+      "in_b": 3485,
+      "shared": 2163
+    }
+  ],
+  "seconds": 1.1567050209851004,
+  "duckdb": "1.5.6",
+  "threads": 4,
+  "discovery_sha256": "1863b0d0d87d586033c98b15c6af291bf9aeed25df0b3d45388f4424d5d03828",
+  "accounts_sha256": "8fc97d044b492e7c81922219aa5d84a0171570d4bc671a0623c55e7392fa5e59",
+  "membership_sha256": "0f53ca34a1ed5b0a9142bb3679eeca3ea0be3932de20d439d20ce3e18c0ca679",
+  "graph_sha256": "802cc26b9d38ab45f0f6daecd591d8671ad87342827a9bc503712efd8961e985",
+  "extractor_sha256": "91c3af6743f50b40bebbd2d36a05bf19781aad272e7a0271cd2b74a0d361fc91",
+  "eligible_by_day_query": [
+    [
+      "2022-10-19",
+      "Bolsonaro only",
+      644295
+    ],
+    [
+      "2022-10-19",
+      "Lula only",
+      690402
+    ],
+    [
+      "2022-10-19",
+      "both",
+      224458
+    ],
+    [
+      "2022-10-20",
+      "Bolsonaro only",
+      926742
+    ],
+    [
+      "2022-10-20",
+      "Lula only",
+      515370
+    ],
+    [
+      "2022-10-20",
+      "both",
+      205619
+    ],
+    [
+      "2022-10-21",
+      "Bolsonaro only",
+      914652
+    ],
+    [
+      "2022-10-21",
+      "Lula only",
+      437734
+    ],
+    [
+      "2022-10-21",
+      "both",
+      210942
+    ]
+  ]
+}

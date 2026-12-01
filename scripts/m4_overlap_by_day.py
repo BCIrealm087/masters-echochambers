@@ -10,22 +10,26 @@ from time import perf_counter
 import duckdb
 import numpy as np
 
-from m3_holdout import verify_frozen
+from m4_item_overlap import verify_inputs
 from m3_reference_score import atomic_json, digest
 from m4_review_overlap import review
 
 
-def export(ledger, accounts, labels, observed, tmp):
-    verify_frozen(ledger, accounts, labels)
+def export(ledger, accounts, labels, observed, tmp, holdout, by_query):
+    freeze = verify_inputs(ledger, accounts, labels, holdout)
+    if freeze and (observed["discovery_sha256"] != freeze["holdout_ledger_sha256"]
+                   or observed["focal_groups"] != [0, 3]):
+        raise ValueError("Observed graph does not match the registered holdout")
+    context = "e.membership" if by_query else "'all'"
     a, b = observed["focal_groups"]
     groups = np.load(labels)
     with duckdb.connect(config={"threads": 4, "memory_limit": "6GB",
                                 "temp_directory": str(tmp)}) as db:
         db.register("membership", {"account": np.load(accounts),
                     "side": np.where(groups == a, 1, np.where(groups == b, 2, 0))})
-        db.execute("""
+        db.execute(f"""
             CREATE TEMP TABLE edges AS
-            SELECT DISTINCT day, sharer, target, side
+            SELECT DISTINCT day, {context} AS context, sharer, target, side
             FROM read_parquet(?) e JOIN membership m ON e.sharer = m.account
             WHERE e.author <> e.sharer AND e.target IS NOT NULL AND e.membership <> 'unknown'
         """, [str(ledger)])
@@ -38,20 +42,35 @@ def export(ledger, accounts, labels, observed, tmp):
             raise ValueError("Pooled link count does not reconcile")
         audience = db.execute("SELECT audience FROM originals ORDER BY dst").fetchnumpy()["audience"]
         days = []
-        for (day,) in db.execute("SELECT DISTINCT day FROM edges ORDER BY day").fetchall():
+        strata = db.execute("SELECT DISTINCT day, context FROM edges ORDER BY day, context").fetchall()
+        if freeze:
+            expected = {(row["day"], row["context"] if by_query else "all")
+                        for row in freeze["primary_margins"]}
+            if {(str(day), query) for day, query in strata} != expected:
+                raise ValueError("Reference strata disagree with the freeze")
+        for index, (day, query) in enumerate(strata):
             cols = db.execute("""
                 SELECT (dense_rank() OVER (ORDER BY sharer)-1)::UINTEGER AS src,
                        dst, side::UINTEGER AS side
-                FROM edges JOIN originals USING (target) WHERE day = ?
+                FROM edges JOIN originals USING (target) WHERE day = ? AND context = ?
                 ORDER BY sharer, dst
-            """, [day]).fetchnumpy()
-            path = tmp / f"{day}.bin"
+            """, [day, query]).fetchnumpy()
+            path = tmp / f"{index}.bin"
             with path.open("wb") as stream:
                 np.asarray([len(cols["src"]), int(cols["src"][-1])+1, len(audience)],
                            dtype="<u8").tofile(stream)
                 for col in ("src", "dst", "side"):
                     cols[col].astype("<u4", copy=False).tofile(stream)
-            days.append(dict(day=str(day), links=len(cols["src"]), graph_sha256=digest(path)))
+            stratum = dict(day=str(day), links=len(cols["src"]), graph_sha256=digest(path))
+            if holdout:
+                counts = db.execute("""
+                    SELECT count(*) FILTER (WHERE a), count(*) FILTER (WHERE b),
+                           count(*) FILTER (WHERE a AND b)
+                    FROM (SELECT bool_or(side=1) AS a, bool_or(side=2) AS b
+                          FROM edges WHERE day = ? AND context = ? GROUP BY target)
+                """, [day, query]).fetchone()
+                stratum.update(context=query, observed_counts=list(counts))
+            days.append(stratum)
     bands = np.searchsorted([2, 10, 100], audience, side="right")
     return days, bands
 
@@ -61,14 +80,17 @@ def run(args):
     began = perf_counter()
     with TemporaryDirectory(prefix="m4-overlap-day-", dir="/tmp") as directory:
         tmp = Path(directory)
-        days, bands = export(args.ledger, args.accounts, args.labels, observed, tmp)
+        days, bands = export(args.ledger, args.accounts, args.labels, observed, tmp,
+                             args.holdout, args.by_query)
         export_seconds = perf_counter() - began
         identity = dict(graph_sha256=observed["graph_sha256"], binary_sha256=digest(args.binary),
                         strata=days, sweeps=args.sweeps)
 
+        seed_base = 2026120400 if args.by_query else 2026120300 if args.holdout else 2026120200
+
         def chain(index):
             start = "observed" if index % 2 == 0 else "greedy"
-            seeds = [2026120200 + 10 * index + j for j in range(len(days))]
+            seeds = [seed_base + 10 * index + j for j in range(len(days))]
             settings = dict(**identity, start=start, seeds=seeds)
             checkpoint = args.output.parent / f"{args.output.stem}-chain-{index}.json"
             if checkpoint.exists():
@@ -79,9 +101,9 @@ def run(args):
             masks = np.zeros((args.sweeps+1, len(bands)), dtype=np.uint8)
             accepted = np.zeros(args.sweeps+1, dtype=np.int64)
             daily = []
-            for day, seed in zip(days, seeds):
+            for stratum_index, (day, seed) in enumerate(zip(days, seeds)):
                 mask_file = tmp / f"masks-{index}.bin"
-                with (tmp / (day["day"] + ".bin")).open("rb") as graph:
+                with (tmp / f"{stratum_index}.bin").open("rb") as graph:
                     proc = subprocess.run([str(args.binary.resolve()), str(args.sweeps),
                                            str(seed), start, "masks", str(mask_file)],
                                           stdin=graph, capture_output=True, text=True, check=True)
@@ -92,6 +114,8 @@ def run(args):
                 if (np.any(layer > 3) or not np.array_equal(trace[:, 2:], counts)
                         or not np.array_equal(trace[:, 0], np.arange(args.sweeps+1))):
                     raise ValueError("Daily mask scores disagree with kernel")
+                if args.holdout and start == "observed" and counts[0].tolist() != day["observed_counts"]:
+                    raise ValueError("Observed stratum score disagrees with independent aggregation")
                 masks |= layer
                 accepted += trace[:, 1]
                 daily.append(dict(day=day["day"], accepted=int(trace[-1, 1]),
@@ -109,6 +133,7 @@ def run(args):
             result = dict(settings=settings, trace=rows, daily=daily,
                           elapsed_seconds=perf_counter()-clock)
             atomic_json(checkpoint, result)
+            print(f"Verified {start} chain {index}", flush=True)
             return result
 
         with ThreadPoolExecutor(max_workers=min(4, args.chains)) as workers:
@@ -128,4 +153,9 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--sweeps", type=int, default=64)
     parser.add_argument("--chains", type=int, choices=range(1, 5), default=4)
-    run(parser.parse_args())
+    parser.add_argument("--holdout", action="store_true")
+    parser.add_argument("--by-query", action="store_true")
+    args = parser.parse_args()
+    if args.by_query and not args.holdout:
+        parser.error("--by-query requires --holdout")
+    run(args)

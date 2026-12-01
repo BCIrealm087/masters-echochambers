@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Register the later-window item-overlap evaluation](docs/reports/m4-item-overlap-evaluation-protocol.md) | Protocol registered for 19–21 October. M4 outcome scoring pending. |
+| M4 · Distinct-item circulation and prior contact | [Execute the later-window item-overlap evaluation](docs/reports/m4-item-overlap-evaluation-protocol.md) | Observed holdout overlap verified. Both restricted references running. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -29,6 +29,10 @@ Last updated 2026-12-01.
 **Item-overlap discovery handoff, 2026-12-01.** Verified the [date-restricted comparison](docs/reports/m4-item-overlap.md#date-restricted-result-2026-12-01). It averaged 79,737 shared originals against 6,273 observed, retaining over 99.8% of the pooled absolute gap. This completes the planned restricted discovery comparison. Query-specific sensitivity and untouched confirmation remain open.
 
 **Item-overlap evaluation registration, 2026-12-01.** Verified the frozen later-window inputs and reviewed prior M3 use. Registered the [evaluation protocol](docs/reports/m4-item-overlap-evaluation-protocol.md) before calculating the M4 overlap outcome. Registration is complete. The next task is to execute the frozen comparison and archive the diagnostics and interpretation or feasibility limit.
+
+**Evaluation execution start, 2026-12-01.** Run the frozen date and date-by-query comparisons. Complete after reconciling the nine coverage cells and archiving diagnostics and interpretation or a feasibility limit.
+
+**Evaluation launch checkpoint, 2026-12-01.** Reconciled all nine coverage cells, independently verified 5,467 shared originals and launched both registered references. Chain diagnostics remain pending. [Evaluation report](docs/reports/m4-item-overlap-holdout.md)
 
 ## M3 · Within-corpus repost pilot
 
