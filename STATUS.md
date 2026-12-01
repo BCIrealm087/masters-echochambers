@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Distinct-original overlap discovery validation](docs/reports/m4-item-overlap.md) | Complete for the pooled and date-restricted references. Any confirmatory comparison requires a separately registered interval. |
+| M4 · Distinct-item circulation and prior contact | [Register the later-window item-overlap evaluation](docs/reports/m4-item-overlap-evaluation-protocol.md) | Protocol registered for 19–21 October. M4 outcome scoring pending. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -27,6 +27,8 @@ Last updated 2026-12-01.
 **Date-restricted comparison start, 2026-12-01.** Preserve account activity and item audiences within São Paulo action dates. Complete after reproducing the observed union and checking agreement and precision for the restricted reference, or documenting a feasibility limit.
 
 **Item-overlap discovery handoff, 2026-12-01.** Verified the [date-restricted comparison](docs/reports/m4-item-overlap.md#date-restricted-result-2026-12-01). It averaged 79,737 shared originals against 6,273 observed, retaining over 99.8% of the pooled absolute gap. This completes the planned restricted discovery comparison. Query-specific sensitivity and untouched confirmation remain open.
+
+**Item-overlap evaluation registration, 2026-12-01.** Verified the frozen later-window inputs and reviewed prior M3 use. Registered the [evaluation protocol](docs/reports/m4-item-overlap-evaluation-protocol.md) before calculating the M4 overlap outcome. Registration is complete. The next task is to execute the frozen comparison and archive the diagnostics and interpretation or feasibility limit.
 
 ## M3 · Within-corpus repost pilot
 
