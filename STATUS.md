@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Later-window item-overlap evaluation](docs/reports/m4-item-overlap-holdout.md) | Complete. The shortfall replicated under both registered references. |
+| M4 · Distinct-item circulation and prior contact | [Post-M4 language roadmap assessment](docs/reports/m5-language-roadmap-assessment.md) | Complete. The next proposed task is the bounded text-coverage and attribution runbook. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -35,6 +35,8 @@ Last updated 2026-12-01.
 **Evaluation launch checkpoint, 2026-12-01.** Reconciled all nine coverage cells, independently verified 5,467 shared originals and launched both registered references. Chain diagnostics remain pending. [Evaluation report](docs/reports/m4-item-overlap-holdout.md)
 
 **M4 holdout handoff, 2026-12-01.** Completed the [later-window comparison and sensitivity](docs/reports/m4-item-overlap-holdout.md#reference-results). The groups shared 5,467 originals against means of 60,170 with date fixed and 59,700 with date and query fixed. All eight chains passed the integrity checks and each comparison passed the registered diagnostics. The M4 circulation task is complete.
+
+**Post-M4 roadmap assessment, 2026-12-01.** Reviewed the language-study plans against M3 and M4 and archived the [readiness assessment and recommended sequence](docs/reports/m5-language-roadmap-assessment.md). The assessment is complete. The next proposed task is the bounded text-coverage and attribution runbook. Text extraction and annotation remain pending.
 
 ## M3 · Within-corpus repost pilot
 
