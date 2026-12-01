@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M4 · Distinct-item circulation and prior contact | [Validate the distinct-original overlap reference](docs/reports/m4-item-overlap.md) | Discovery overlap measured. Bounded reference pilot complete. Longer diagnostics and restricted comparisons pending. |
+| M4 · Distinct-item circulation and prior contact | [Validate the distinct-original overlap reference](docs/reports/m4-item-overlap.md) | Discovery overlap measured and pooled reference diagnostics reviewed. Restricted comparison feasibility pending. |
 
 ## M4 · Distinct-item circulation and prior contact
 
@@ -21,6 +21,8 @@ Last updated 2026-12-01.
 **Item-overlap checkpoint, 2026-12-01.** Measured [6,273 shared originals](docs/reports/m4-item-overlap.md) across the two largest frozen-group repertoires. Validated the simple bipartite switch reference on an exhaustive fixture. Both host pilot traces approached about 79,800 shared items in 41 seconds. Finish the reference diagnostics and archive an interpretation or feasibility limit.
 
 **Overlap diagnostics launch, 2026-12-01.** Started four 64-sweep [discovery reference chains](docs/reports/m4-item-overlap.md#longer-reference-diagnostics) to measure between-chain agreement, Monte Carlo precision and overlap by item audience size. Completion requires reviewing the checked chains and assessing the date or query restrictions before interpreting the reference.
+
+**Overlap diagnostic review, 2026-12-01.** Verified all four 64-sweep chains and [reviewed pooled reference precision and overlap by audience size](docs/reports/m4-item-overlap.md#discovery-reference-diagnostic-review). The pooled reference averaged 79,821 shared originals against 6,273 observed. The 2–9 sharer band accounts for 64% of the gap. Assess a date- or query-restricted reference before closing the discovery validation.
 
 ## M3 · Within-corpus repost pilot
 

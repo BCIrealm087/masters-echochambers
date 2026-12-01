@@ -40,3 +40,25 @@ Both 16-sweep chains finished with their degree and counter checks intact in **4
 ## Longer reference diagnostics
 
 Launched four independent, single-threaded 64-sweep chains on the same discovery graph on 2026-12-01. Two start at the observed graph and two at the greedy realization. The [diagnostic runner](../../scripts/m4_overlap_diagnostics.py) uses distinct seeds, verifies the graph fingerprint, records shared counts by the observed audience bands, and saves each verified chain atomically for reuse. The compiled kernel again passed the exhaustive fixture. The review will use sweeps 17–64 to check agreement and estimate Monte Carlo precision, with the full trajectories retained for assessing the initial transient. The four chains use four of the host's 16 available CPUs and private scratch on `/tmp`, where 34 GiB was available at launch. The pilot timing projects roughly three minutes, subject to contention. The detached run writes `diagnostics.exit` and `diagnostics.log` under `runs/local/m4-item-overlap`. Date or query restrictions remain a separate sensitivity check within this task.
+
+## Discovery reference diagnostic review
+
+All four chains completed and passed the runner's integrity checks in 176.5 seconds wall time on four single-threaded workers. Across sweeps 17–64, the four chain means for shared originals ranged from 79,780 to 79,853. The observed-start means were 79,832 and 79,853, and the greedy-start means were 79,818 and 79,780. The pooled mean was 79,821 and the retained draws ranged from 79,417 to 80,190. Jaccard averaged 37.800% and ranged from 37.609% to 37.972%.
+
+| Metric | Observed | Reference mean | Classical split R-hat | Approx. ESS | Monte Carlo SE of mean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shared originals | 6,273 | 79,820.7 | 1.0102 | 126 | 11.0 originals |
+| Jaccard | 3.063% | 37.800% | 1.0099 | 130 | 0.0051 percentage points |
+
+The precision estimates use 24 nonoverlapping eight-sweep batch means across the four chains. Approximate effective sample size divides draw variance by squared Monte Carlo standard error and is capped at the 192 retained draws. These diagnostics describe agreement and precision for the measured statistics and support a discovery comparison against the pooled reference. The retained range describes the sampled trajectories. It provides no calibrated tail probability.
+
+| Distinct observed sharers per original | Observed shared | Reference mean shared | Difference |
+| --- | ---: | ---: | ---: |
+| 1 | 0 | 0 | 0 |
+| 2–9 | 1,774 | 48,480.7 | 46,706.7 |
+| 10–99 | 2,116 | 24,024.1 | 21,908.1 |
+| 100+ | 2,383 | 7,316.0 | 4,933.0 |
+
+Originals with 2–9 sharers account for about 64% of the absolute shortfall. Even the 100+ band has much less observed sharing across focal groups than the pooled reference. Under this reference, observed group repertoires share about 73,548 fewer originals on average. The pooled model permits reallocations across days and collection queries, and the group membership was learned in the same discovery window. The next sensitivity is to establish a feasible restricted reference and determine how much of the gap survives that comparison.
+
+Reproduce this review with `python3 scripts/m4_review_overlap.py runs/local/m4-item-overlap/reference-diagnostics.json`. The [aggregate diagnostic evidence](m4-item-overlap-diagnostics.json) records fingerprints, seeds and the review settings.
