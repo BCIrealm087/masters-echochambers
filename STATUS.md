@@ -4,7 +4,7 @@ Last updated 2026-12-01.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [October 16 text coverage pilot](docs/reports/m5-text-coverage-pilot.md) | Complete. Extend coverage across the remaining discovery days. |
+| M5 · Text coverage and attribution | [Extend discovery text coverage](docs/reports/m5-text-coverage-discovery.md) | Full discovery audit in progress. |
 
 ## M5 · Text coverage and attribution
 
@@ -15,6 +15,8 @@ Last updated 2026-12-01.
 **Pilot frame checkpoint, 2026-12-01.** The October 16 actions reconciled to all 3,212,220 frozen repost records. Archived [counts and runtime](docs/reports/m5-text-coverage-pilot.md#reconciled-action-frame). Text coverage and source checks are running in detached tmux.
 
 **Pilot handoff, 2026-12-01.** [Completed text coverage and independent verification](docs/reports/m5-text-coverage-pilot.md). Recoverable attributed bodies covered 98.17% of repost events and 97.53%–99.70% across standalone, reply and simple quote channels. All 126 sampled actions agreed on the fields checked. Extend the audit to the remaining discovery dates and retain unresolved combined quote/reply roles as a separate limitation.
+
+**Discovery coverage extension start, 2026-12-01.** Recompute coverage for October 16–18 in one scan to obtain disjoint daily and deduplicated pooled totals. Complete after verifying the frozen action frame and independent packet, comparing missingness across dates and groups and recording a feasibility decision.
 
 ## M4 · Distinct-item circulation and prior contact
 

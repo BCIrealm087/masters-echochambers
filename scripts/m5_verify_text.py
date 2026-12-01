@@ -33,18 +33,18 @@ def packet(db, work):
             FROM channels
         ), distinct_units AS (
             SELECT * FROM candidates QUALIFY row_number() OVER
-              (PARTITION BY actor_group,action_type,unit_id ORDER BY shuffle)=1
+              (PARTITION BY day,actor_group,action_type,unit_id ORDER BY shuffle)=1
         ), ranked AS (
             SELECT *, row_number() OVER
-              (PARTITION BY actor_group,action_type,membership ORDER BY shuffle) AS query_rank
+              (PARTITION BY day,actor_group,action_type,membership ORDER BY shuffle) AS query_rank
             FROM distinct_units
         ), routine AS (
             SELECT post_id, 'routine' AS sample FROM ranked
             WHERE actor_group IN ('0','3') QUALIFY row_number() OVER
-              (PARTITION BY actor_group,action_type ORDER BY (query_rank=1) DESC, shuffle)<=10
+              (PARTITION BY day,actor_group,action_type ORDER BY (query_rank=1) DESC, shuffle)<=10
         ), outside AS (
             SELECT post_id, 'outside focal groups' AS sample FROM ranked WHERE actor_group NOT IN ('0','3')
-            QUALIFY row_number() OVER (PARTITION BY action_type ORDER BY shuffle)=1
+            QUALIFY row_number() OVER (PARTITION BY day,action_type ORDER BY shuffle)=1
         ), issues AS (
             SELECT post_id, issue AS sample FROM candidates CROSS JOIN LATERAL (VALUES
               (CASE WHEN copies>1 THEN 'duplicate copies' END),
@@ -55,11 +55,11 @@ def packet(db, work):
               (CASE WHEN tag_state IN ('inconsistent or unparsed','conflicting tags') THEN tag_state END),
               (CASE WHEN resolution='conflicting authors' THEN resolution END)
             ) AS issue_list(issue) WHERE issue IS NOT NULL
-            QUALIFY row_number() OVER (PARTITION BY issue ORDER BY shuffle)<=5
+            QUALIFY row_number() OVER (PARTITION BY day,issue ORDER BY shuffle)<=5
         ), chosen AS (
             SELECT * FROM routine UNION ALL SELECT * FROM outside UNION ALL SELECT * FROM issues
         )
-        SELECT c.post_id, c.text_id, c.context_id, c.sharer, c.writer, c.action_type, c.membership,
+        SELECT c.day::VARCHAR AS date, c.post_id, c.text_id, c.context_id, c.sharer, c.writer, c.action_type, c.membership,
                c.text_state, c.body_digest, c.attribution, c.languages, c.lang,
                c.tag_state, c.context_state, c.actor_group, chosen.sample
         FROM chosen JOIN candidates c USING(post_id) ORDER BY chosen.sample,c.post_id
@@ -149,6 +149,7 @@ def verify(work, corpus):
            if row[key] is not None}
     raw = retrieve(corpus, ids)
     issues = Counter()
+    dates = Counter()
     differences = []
     checked = set()
     for row in sample:
@@ -157,6 +158,7 @@ def verify(work, corpus):
         if post_id in checked:
             continue
         checked.add(post_id)
+        dates[row["date"]] += 1
         action = [(folder, r) for folder, r in raw[post_id] if folder in CONTEXTS]
         source = [r for _, r in raw[row["text_id"]]]
         contexts = {folder.rsplit("_", 1)[-1] for folder, _ in action}
@@ -165,7 +167,7 @@ def verify(work, corpus):
         authors = {int(r["author_id"]) for _,r in action if r["author_id"] and r["author_id"].isdigit()}
         kind = "retweeted" if row["action_type"]=="confirmed repost" else row["action_type"]
         types = {r["type"] for _,r in action if r["type"]}
-        start = int(datetime(2022,10,16,3,tzinfo=timezone.utc).timestamp())
+        start = int(datetime.fromisoformat(row["date"] + "T03:00:00+00:00").timestamp())
         stamps = set()
         for _, record in action:
             if record["created_at"]:
@@ -204,7 +206,7 @@ def verify(work, corpus):
                 differences.append({"post_id":post_id, "check":check})
     atomic_json(work/"verification-private.json", differences)
     output = dict(packet_rows=len(sample), distinct_actions=len(checked), requested_ids=len(ids),
-                  classes=dict(issues), discrepancies=dict(Counter(d["check"] for d in differences)),
+                  classes=dict(issues), distinct_by_date=dict(dates), discrepancies=dict(Counter(d["check"] for d in differences)),
                   seconds=perf_counter()-began, pyarrow=pa.__version__)
     atomic_json(work/"verification.json", output)
     print(json.dumps(output), flush=True)

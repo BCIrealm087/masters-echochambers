@@ -131,16 +131,17 @@ def summarize(db):
                count(*) FILTER (WHERE disposition='available body') AS attributable_available_body,
                count(DISTINCT text_id) FILTER (WHERE disposition='available body') AS available_text_ids
         FROM channels GROUP BY GROUPING SETS
-          ((actor_group,day,membership,action_type),(actor_group,day,action_type),(day,action_type))
+          ((actor_group,day,membership,action_type),(actor_group,day,action_type),(day,action_type),
+           (actor_group,membership,action_type),(actor_group,action_type),(action_type))
         ORDER BY ALL
     """)
     details = rows(db, """
-        SELECT actor_group, membership, action_type, disposition, attribution, count(*) AS actions,
+        SELECT actor_group, day::VARCHAR AS date, membership, action_type, disposition, attribution, count(*) AS actions,
                count(DISTINCT text_id) AS distinct_text_ids
         FROM channels GROUP BY ALL ORDER BY ALL
     """)
     diagnostics = rows(db, """
-        SELECT action_type, actor_group, membership, field, state, count(*) AS actions
+        SELECT day::VARCHAR AS date, action_type, actor_group, membership, field, state, count(*) AS actions
         FROM channels CROSS JOIN LATERAL (VALUES
             ('hashtags',coalesce(tag_state,'no source')),
             ('context',context_state), ('language', CASE WHEN languages>1 THEN 'conflict'

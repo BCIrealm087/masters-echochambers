@@ -1,4 +1,4 @@
-"""Reconcile the October 16 action frame and measure source text coverage."""
+"""Reconcile the pilot or full discovery action frame for source text coverage."""
 import argparse
 import json
 import os
@@ -31,15 +31,15 @@ FROM frame WHERE action_date='in window' AND action_type='confirmed repost'
 """
 
 
-def reconcile_frame(db, corpus, discovery):
+def reconcile_frame(db, corpus, discovery, window_end):
     began = perf_counter()
-    reconcile(db, corpus, window_end="2022-10-17")
+    reconcile(db, corpus, window_end=window_end)
     db.execute(FRAME_SQL)
     db.execute("""
         CREATE TEMP TABLE frozen AS
         SELECT post_id, sharer, target, author, day, membership, resolution
-        FROM read_parquet(?) WHERE day=DATE '2022-10-16'
-    """, [str(discovery)])
+        FROM read_parquet(?) WHERE day>=DATE '2022-10-16' AND day<?::DATE
+    """, [str(discovery), window_end])
     mismatch = db.execute(f"""
         WITH actual AS ({REPOST_LEDGER_SQL}), differences AS (
             (SELECT * FROM actual EXCEPT ALL SELECT * FROM frozen)
@@ -49,14 +49,15 @@ def reconcile_frame(db, corpus, discovery):
         SELECT count(*) FROM differences
     """).fetchone()[0]
     frozen = db.execute("SELECT count(*) FROM frozen").fetchone()[0]
-    if mismatch or frozen != 3_212_220:
+    expected = 3_212_220 if window_end == "2022-10-17" else 6_800_676
+    if mismatch or frozen != expected:
         raise ValueError(f"Frozen slice mismatch: {frozen} expected rows, {mismatch} differences")
     eligible = db.execute("""
         SELECT count(*) FROM frame WHERE resolution='unique author'
           AND sharer<>source_author AND group_id IS NOT NULL
     """).fetchone()[0]
     counts = rows(db, """
-        SELECT action_date, action_type, membership, count(*) AS actions, sum(copies) AS copies,
+        SELECT day::VARCHAR AS date, action_date, action_type, membership, count(*) AS actions, sum(copies) AS copies,
                count(*) FILTER (WHERE sharer IS NULL) AS unresolved_author,
                count(*) FILTER (WHERE conflicting_times) AS conflicting_times,
                count(*) FILTER (WHERE conflicting_sharers) AS conflicting_sharers,
@@ -68,10 +69,10 @@ def reconcile_frame(db, corpus, discovery):
             count(*) FILTER (WHERE action_day IS NULL AND id_day IS NULL) AS no_usable_clock,
             count(*) FILTER (WHERE in_window(action_day) OR in_window(id_day)) AS seed_copies,
             count(*) FILTER (WHERE (in_window(action_day) OR in_window(id_day))
-                AND partition <> '2022_10_16') AS seed_copies_outside_partition
+                AND partition <> strftime(coalesce(action_day, id_day), '%Y_%m_%d')) AS seed_copies_outside_partition
         FROM candidate_copies
     """)[0]
-    return dict(frozen_actions=frozen, m3_graph_eligible=eligible, frame=counts, input_flow=input_flow,
+    return dict(window=["2022-10-16", window_end], frozen_actions=frozen, m3_graph_eligible=eligible, frame=counts, input_flow=input_flow,
                 seconds=perf_counter() - began)
 
 
@@ -80,6 +81,7 @@ def main():
     for name in ("corpus", "discovery", "accounts", "labels", "work"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--end", choices=["2022-10-17", "2022-10-19"], default="2022-10-17")
     args = parser.parse_args()
     os.umask(0o077)
     args.work.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -89,7 +91,7 @@ def main():
     with duckdb.connect(config={"threads": args.threads, "memory_limit": "8GB",
                                 "temp_directory": str(args.work / "spill")}) as db:
         db.register("groups", {"account": np.load(args.accounts), "group_id": np.load(args.labels)})
-        result = reconcile_frame(db, args.corpus, args.discovery)
+        result = reconcile_frame(db, args.corpus, args.discovery, args.end)
         result.update(duckdb=duckdb.__version__, threads=args.threads,
                       inputs={name: digest(getattr(args, name))
                               for name in ("discovery", "accounts", "labels")})
