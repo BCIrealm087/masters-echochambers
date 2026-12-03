@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-12-01.
+Last updated 2026-12-03.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Independent criticism annotation](docs/reports/m5-codebook-critica.md) | Both readers approved codebook v0.2. Independent judgments pending. |
+| M5 · Text coverage and attribution | [Independent criticism annotation](docs/reports/m5-codebook-critica.md) | Both submissions archived privately. Reader B’s TSV needs correction before agreement scoring. |
 
 ## M5 · Text coverage and attribution
 
@@ -31,6 +31,8 @@ Last updated 2026-12-01.
 **Codebook freeze, 2026-12-01.** Both volunteers confirmed [version 0.2](docs/reports/m5-codebook-critica.md), including the blank-field convention. The private reader kit now contains the official manual. The reported independent calibration agreement remains 89.58%. Next collect the two independent annotations.
 
 **Calibration archive checkpoint.** Saved the revised calibration TSV in private project storage. It contains all 24 original item keys, unchanged focal and context fields, and 48 populated candidate labels. It is recorded as a revised copy. The two original independent submissions are needed to verify the reported 89.58% calibration agreement.
+
+**Independent annotation intake, 2026-12-03.** Archived both emailed TSVs unchanged in private storage. Reader A’s file matched all 246 item keys and source fields and supplied 492 recognized labels. Reader B’s file had 245 matching keys, 239 rows with extra fields, and one row with a missing field. Apparent label and source-field mismatches are confounded by malformed rows. Hold agreement scoring until a corrected independent export is available. Preserve both original submissions.
 
 ## M4 · Distinct-item circulation and prior contact
 
