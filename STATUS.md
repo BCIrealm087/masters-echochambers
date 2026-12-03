@@ -4,7 +4,7 @@ Last updated 2026-12-03.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Review criticism annotation reliability](docs/reports/m5-annotation-reliability.md) | Both exports verified and agreement scored. Disagreement review pending. |
+| M5 · Text coverage and attribution | [Review criticism annotation reliability](docs/reports/m5-annotation-reliability.md) | Private disagreement worksheets ready. Reader explanations and adjudication pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -35,6 +35,8 @@ Last updated 2026-12-03.
 **Independent annotation intake, 2026-12-03.** Archived both emailed TSVs unchanged in private storage. Reader A’s file matched all 246 item keys and source fields and supplied 492 recognized labels. Reader B’s file had 245 matching keys, 239 rows with extra fields, and one row with a missing field. Apparent label and source-field mismatches are confounded by malformed rows. Hold agreement scoring until a corrected independent export is available. Preserve both original submissions.
 
 **Independent annotation checkpoint, 2026-12-03.** Accepted B’s corrected export and scored both readers on the 246-item packet. Authored criticism passed the numerical agreement gates for both candidates. Amplified criticism missed the positive-agreement threshold. [Reliability report](docs/reports/m5-annotation-reliability.md). Next review disagreement evidence before finalizing the main-study scope.
+
+**Disagreement worksheet handoff, 2026-12-03.** Prepared two private worksheet views covering 72 candidate-level disagreements across 67 items, including 27 amplified cases and 15 Lula reply cases. The reader view hides previous judgments. The coordinator view retains both judgments and provides separate adjudication fields. The next step is independent explanations followed by discussion.
 
 ## M4 · Distinct-item circulation and prior contact
 
