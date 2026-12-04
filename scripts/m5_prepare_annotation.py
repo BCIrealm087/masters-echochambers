@@ -20,14 +20,26 @@ AUTHORED = "action_type IN ('tweeted','replied_to','quoted')"
 VISIBLE = "attribution='attributed' AND text_state IN ('available body','possible truncation')"
 
 
-def sample(db, evidence):
+def sample(db, evidence, prior_ids=(), seed=SEED):
     db.read_parquet(str(evidence)).create_view("evidence")
+    db.execute("CREATE TEMP TABLE prior_ids (text_id UBIGINT)")
+    if prior_ids:
+        db.executemany("INSERT INTO prior_ids VALUES (?)", [(key,) for key in prior_ids])
+    db.execute("""
+        CREATE TEMP TABLE prior_bodies AS
+        SELECT DISTINCT body_digest FROM evidence JOIN prior_ids USING (text_id)
+        WHERE body_digest IS NOT NULL
+    """)
     db.execute(f"""
         CREATE TEMP TABLE authored AS SELECT * FROM evidence
         WHERE actor_group IN ('0','3') AND {AUTHORED}
-          AND disposition='available body';
+          AND disposition='available body'
+          AND text_id NOT IN (SELECT text_id FROM prior_ids)
+          AND body_digest NOT IN (SELECT body_digest FROM prior_bodies);
         CREATE TEMP TABLE amplified AS
-        SELECT text_id, min(post_id) FILTER (WHERE disposition='available body') AS representative,
+        SELECT text_id, min(post_id) FILTER (WHERE disposition='available body'
+                   AND text_id NOT IN (SELECT text_id FROM prior_ids)
+                   AND body_digest NOT IN (SELECT body_digest FROM prior_bodies)) AS representative,
                CASE WHEN bool_or(group_id=0) AND bool_or(group_id=3) THEN 'shared'
                     WHEN bool_or(group_id=0) THEN '0 only' ELSE '3 only' END AS sharing,
                CASE WHEN count(DISTINCT sharer)<10 THEN '1–9'
@@ -44,19 +56,19 @@ def sample(db, evidence):
         ), ranked AS (
             SELECT *,count(*) OVER (PARTITION BY actor_group) AS authors,
                 row_number() OVER (PARTITION BY actor_group ORDER BY
-                  sha256('{SEED}:writer:' || sharer),sharer) AS rank FROM authors
+                  sha256('{seed}:writer:' || sharer),sharer) AS rank FROM authors
         )
         SELECT a.post_id,a.text_id,a.actor_group,a.action_type,a.membership,a.day::VARCHAR AS date,
                a.sharer, ranked.authors, ranked.posts,
                least(authors,60)::DOUBLE/authors/posts AS inclusion_probability
         FROM authored a JOIN ranked USING (actor_group,sharer)
         WHERE ranked.rank<=60 QUALIFY row_number() OVER (PARTITION BY a.sharer
-          ORDER BY sha256('{SEED}:post:' || a.post_id), a.post_id)=1;
+          ORDER BY sha256('{seed}:post:' || a.post_id), a.post_id)=1;
         CREATE TEMP TABLE routine_amplified AS
         SELECT *,count(*) OVER (PARTITION BY sharing,band) AS originals
         FROM amplified WHERE representative IS NOT NULL
         QUALIFY row_number() OVER (PARTITION BY sharing,band
-          ORDER BY sha256('{SEED}:original:' || text_id),text_id)<=10;
+          ORDER BY sha256('{seed}:original:' || text_id),text_id)<=10;
         CREATE TEMP TABLE routine_ids AS
         SELECT text_id FROM routine_authored UNION SELECT text_id FROM routine_amplified;
     """)
@@ -68,7 +80,7 @@ def sample(db, evidence):
         FROM evidence WHERE post_id IN (SELECT post_id FROM routine_authored
               UNION SELECT representative FROM routine_amplified) ORDER BY post_id
     """)
-    pool = rows(db, f"""
+    pool = [] if prior_ids else rows(db, f"""
         WITH cases AS (
             SELECT post_id,text_id,context_id,context_state,body_digest,writer,
                    action_type, actor_group, disposition,
@@ -79,7 +91,7 @@ def sample(db, evidence):
             SELECT * FROM cases QUALIFY row_number() OVER (PARTITION BY text_id ORDER BY post_id)=1
         ), ranked AS (
             SELECT *,row_number() OVER (PARTITION BY role,action_type ORDER BY
-              sha256('{SEED}:development:' || text_id),post_id) AS position FROM distinct_cases
+              sha256('{seed}:development:' || text_id),post_id) AS position FROM distinct_cases
         ), classes AS (
             SELECT ranked.*, issue FROM ranked LEFT JOIN amplified USING(text_id)
             CROSS JOIN LATERAL (VALUES
@@ -90,7 +102,7 @@ def sample(db, evidence):
               (CASE WHEN action_type<>'quoted, replied_to' THEN 'screening' END)
             ) AS item(issue) WHERE issue IS NOT NULL
             QUALIFY row_number() OVER (PARTITION BY issue,role,action_type ORDER BY
-              sha256('{SEED}:pool:' || text_id),post_id)<=CASE WHEN issue='screening' THEN 80 ELSE 30 END
+              sha256('{seed}:pool:' || text_id),post_id)<=CASE WHEN issue='screening' THEN 80 ELSE 30 END
         )
         SELECT * FROM classes ORDER BY issue,position,text_id
     """)
@@ -188,7 +200,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("corpus","coverage","work"):
         parser.add_argument(name,type=Path)
+    parser.add_argument("--prior-packet", type=Path)
     args = parser.parse_args()
+    prior_ids = set()
+    if args.prior_packet:
+        prior_ids = set(json.loads((args.prior_packet/"crosswalk.json").read_text())["keys"].values())
+        if not prior_ids:
+            raise ValueError("Prior packet crosswalk has no items")
+    seed = "20261204-recheck" if prior_ids else SEED
     os.umask(0o077)
     args.work.mkdir(mode=0o700)
     evidence = args.coverage/"channel-evidence.parquet"
@@ -197,18 +216,21 @@ def main():
         raise ValueError("Expected the checked three-day discovery frame")
     with duckdb.connect(config={"threads":4, "memory_limit":"8GB",
                                 "temp_directory":str(args.work/"spill")}) as db:
-        authored, amplified, routine, pool, frame, losses = sample(db,evidence)
+        authored, amplified, routine, pool, frame, losses = sample(db,evidence,prior_ids,seed)
     ids = {r[key] for r in routine+pool for key in ("text_id","context_id") if r[key] is not None}
     raw = retrieve(args.corpus,ids)
     attach(routine+pool,raw)
     routine_by_id = {r["text_id"]:r for r in routine}
     calibration, challenge = development(pool,set(routine_by_id))
+    if prior_ids & routine_by_id.keys():
+        raise ValueError("Prior focal item in fresh sample")
     independent = list(routine_by_id.values())+[r for items in challenge.values() for r in items]
     all_items = calibration+independent
     key_for = {r["text_id"]:os.urandom(9).hex() for r in all_items}
     if len(key_for)!=len(all_items) or len(set(key_for.values()))!=len(all_items):
         raise ValueError("Duplicate item or packet key")
-    write_packet(args.work/"calibracao.tsv",calibration,key_for)
+    if calibration:
+        write_packet(args.work/"calibracao.tsv",calibration,key_for)
     write_packet(args.work/"independente.tsv",independent,key_for)
     for records in (authored,amplified):
         for row in records:
@@ -228,16 +250,22 @@ def main():
     routine_bodies = [sha256(r["body"].strip().casefold().encode()).hexdigest() for r in routine_by_id.values()]
     codebook = Path(__file__).resolve().parents[1]/"docs/reports/m5-codebook-critica.md"
     (args.work/"manual.md").write_text(codebook.read_text(), encoding="utf-8")
+    if prior_ids:
+        clarifications = codebook.with_name("m5-codebook-recheck-addendum.md")
+        (args.work/"adendo.md").write_text(clarifications.read_text(), encoding="utf-8")
+    start_note = ("Leia manual.md e adendo.md antes de preencher independente.tsv.\n" if prior_ids else
+                  "Leia manual.md e trabalhe primeiro com calibracao.tsv. Após a calibração, "
+                  "registre a versão revisada do manual antes de distribuir independente.tsv.\n")
     (args.work/"LEIA-ME.txt").write_text(
-        "Leia manual.md e trabalhe primeiro com calibracao.tsv. Após a calibração, "
-        "registre a versão revisada do manual antes de distribuir independente.tsv.\n"
+        start_note +
         "Cada pessoa deve trabalhar em sua própria cópia e preencher os campos para ambos "
         "os candidatos. Preserve o texto e a chave do item. Importe todas as colunas como "
         "texto simples, sem interpretar fórmulas. Registre o tempo ativo em segundos.\n"
         "Entregue a cópia preenchida separadamente. Mantenha os materiais em armazenamento "
         "privado. crosswalk.json contém metadados reservados à coordenação.\n",
         encoding="utf-8")
-    atomic_json(args.work/"manifest.json",dict(seed=SEED,codebook_sha256=digest(codebook),
+    atomic_json(args.work/"manifest.json",dict(seed=seed,excluded_prior_focal_ids=len(prior_ids),
+        addendum_sha256=digest(clarifications) if prior_ids else None,codebook_sha256=digest(codebook),
         coverage_evidence_sha256=digest(evidence),inputs=summary["inputs"],authored=len(authored),
         amplified=len(amplified),routine_unique=len(routine_by_id),routine_exact_repeats=len(routine_bodies)-len(set(routine_bodies)),
         near_duplicate_pairs=len(near),calibration=len(calibration),challenge={name:len(items) for name,items in challenge.items()},
