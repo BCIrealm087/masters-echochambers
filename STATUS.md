@@ -4,7 +4,7 @@ Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Audit later-window authored-text coverage](docs/reports/m5-later-window-coverage.md) | Complete. October 19–21 supports proceeding to the primary authored-study protocol. |
+| M5 · Text coverage and attribution | [Freeze the authored criticism main-study protocol](docs/reports/m5-authored-criticism-main-protocol.md) | Protocol frozen. Next build and verify the private evaluation packet. |
 
 ## M5 · Text coverage and attribution
 
@@ -51,6 +51,8 @@ Last updated 2026-12-04.
 **Authored main-study readiness assessment, 2026-12-04.** Reviewed the documented direction, reliability evidence, later-window history and current coverage code. The [assessment](docs/reports/m5-authored-study-readiness.md) identifies an outcome-blind coverage runbook and frame decision as the next prerequisites to freezing the main-study protocol. No later-window language outcomes were opened in this review.
 
 **Later-window coverage handoff, 2026-12-04.** The [outcome-blind audit](docs/reports/m5-later-window-coverage.md#results-and-decision) reconciled the frozen action ledger, verified 393 sampled actions and found 105,781 and 64,498 qualifying writers in the two focal groups. Advance October 19–21 as the candidate authored evaluation window. Freeze the main-study estimand, sample size, context, duplicate-text and missingness rules before drawing an annotation sample.
+
+**Authored main-study protocol handoff, 2026-12-04.** Froze the [October 19–21 protocol](docs/reports/m5-authored-criticism-main-protocol.md) before sampling or opening outcomes. The primary design draws 300 writers per focal group and one post per writer, with independent double coding, missingness bounds, and context and duplicate-text sensitivities. Packet construction is next.
 
 ## M4 · Distinct-item circulation and prior contact
 
