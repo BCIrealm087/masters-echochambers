@@ -4,7 +4,7 @@ Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Fresh annotation reliability check](docs/reports/m5-annotation-recheck.md#final-recheck-after-corrected-export) | Complete. Next design the primary authored criticism study and secondary amplified comparison. |
+| M5 · Text coverage and attribution | [Authored main-study readiness assessment](docs/reports/m5-authored-study-readiness.md) | Complete. Next specify the outcome-blind later-window coverage audit. |
 
 ## M5 · Text coverage and attribution
 
@@ -47,6 +47,8 @@ Last updated 2026-12-04.
 **Reliability recheck intake, 2026-12-04.** Both originals archived privately. A passed validation. B had extra fields on 171 rows and one changed focal text. Unique rating pairs allowed [provisional scoring](docs/reports/m5-annotation-recheck.md#returned-submissions-and-provisional-results) on 209 unchanged items. All four comparisons passed the point gates. A corrected B export is pending for final disposition.
 
 **Reliability recheck handoff, 2026-12-04.** B’s corrected TSV passed strict validation. All four comparisons passed the registered point gates using all 210 items. The [final report](docs/reports/m5-annotation-recheck.md#final-recheck-after-corrected-export) advances authored criticism as primary and retains amplification as secondary pending more precise reliability evidence.
+
+**Authored main-study readiness assessment, 2026-12-04.** Reviewed the documented direction, reliability evidence, later-window history and current coverage code. The [assessment](docs/reports/m5-authored-study-readiness.md) identifies an outcome-blind coverage runbook and frame decision as the next prerequisites to freezing the main-study protocol. No later-window language outcomes were opened in this review.
 
 ## M4 · Distinct-item circulation and prior contact
 
