@@ -4,7 +4,7 @@ Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Prepare the fresh annotation reliability check](docs/reports/m5-annotation-recheck.md) | Clarifications and 210-item fresh reader packet verified. Independent judgments pending. |
+| M5 · Text coverage and attribution | [Prepare the fresh annotation reliability check](docs/reports/m5-annotation-recheck.md) | Both recheck submissions archived. Provisional label scoring complete. Corrected reader B export pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -43,6 +43,8 @@ Last updated 2026-12-04.
 **Reliability recheck start, 2026-12-04.** Drafted the [Portuguese clarifications](docs/reports/m5-codebook-recheck-addendum.md) and fixed the fresh-draw plan. Complete preparation after checking rebuilt coverage and verifying a private packet with no prior focal items or exact source-body reuse. Independent reader judgments follow.
 
 **Reliability recheck packet handoff, 2026-12-04.** Rebuilt coverage matched the archive. The [verified private packet](docs/reports/m5-annotation-recheck.md#verified-packet-handoff) contains 210 fresh focal items without prior ID or exact displayed-body reuse. Collect two independent annotations under manual 0.2 and the addendum.
+
+**Reliability recheck intake, 2026-12-04.** Both originals archived privately. A passed validation. B had extra fields on 171 rows and one changed focal text. Unique rating pairs allowed [provisional scoring](docs/reports/m5-annotation-recheck.md#returned-submissions-and-provisional-results) on 209 unchanged items. All four comparisons passed the point gates. A corrected B export is pending for final disposition.
 
 ## M4 · Distinct-item circulation and prior contact
 

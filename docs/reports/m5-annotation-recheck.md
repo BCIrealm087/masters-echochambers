@@ -29,3 +29,16 @@ The rebuilt action frame and all archived text coverage, attrition, diagnostics 
 The new packet contains **210 focal items**, 120 authored posts and 90 amplified originals. It fills all planned allocations. The draw excluded all 270 prior focal IDs. The normalized displayed bodies had no exact match to the original reader packets. One candidate near-duplicate pair within the new packet is flagged privately for the agreement analysis. The focal-body and context checks ran through the packet builder. The [aggregate manifest](m5-annotation-recheck-manifest.json) records the inputs, fixed instructions and realized sample counts.
 
 The private reader ZIP contains the manual, the addendum, instructions and the worksheet. Each reader receives a separate copy to complete independently. The crosswalk and original worksheets stay in private coordinator storage. Independent responses are required before any new reliability estimate.
+
+## Returned submissions and provisional results
+
+Both original attachments were stored privately. A's export matched all 210 items and gave 420 recognized labels. B's export contained all 210 item keys, with extra fields on 171 rows and a changed focal text on one amplified item. The independent comparison excludes that item for both candidates. For each of the remaining 209 rows, every admissible alignment that removed only empty fields and restored valid target and rating positions yielded a single candidate-label pair. The provisional calculation uses those pairs and leaves the free-text annotation fields unverified. B's original TSV and A's submission were preserved byte for byte. [Label recovery and scoring script](../../scripts/m5_score_malformed_recheck.py)
+
+| Frame | Candidate | Items | Criticism by either reader | Four-way exact | Alpha | Positive agreement (95% interval) | Negative agreement |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Authored | Lula | 120 | 40 | 85.0% | 0.785 | 90.1% (80.8–96.6%) | 95.4% |
+| Authored | Bolsonaro | 120 | 43 | 85.0% | 0.783 | 90.4% (82.5–97.0%) | 95.3% |
+| Amplified | Lula | 89 | 23 | 85.4% | 0.786 | 83.3% (66.7–94.7%) | 95.2% |
+| Amplified | Bolsonaro | 89 | 29 | 88.8% | 0.832 | 87.0% (75.0–95.7%) | 95.2% |
+
+All four comparisons provisionally pass the point criteria. The amplified positive-agreement intervals extend below 80% for both candidates. The fresh packet differs from the first pilot, so the comparison provides a new check of agreement under the clarified rules. The effect of the clarification itself remains unestimated. Require a corrected export from B with the original focal text and the judgment independently confirmed for that item. Review the verified evidence fields before closing the recheck and deciding the main-study scope. [Provisional aggregate results](m5-annotation-recheck-provisional.json)
