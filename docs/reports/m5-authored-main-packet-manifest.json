@@ -1,0 +1,423 @@
+{
+  "seed": "20261204-m5-authored-main-v1",
+  "input_sha256": {
+    "channel-evidence.parquet": "53412ac990c6f6db438e3342e49f3636502a632aafa53575f72a76791259352a",
+    "m3-discovery-freeze.json": "6842e82d34ad66cdb623531347f64f7f0b167be965f0689a4453080e034310ce",
+    "m5-later-window-writers.json": "f6bf0e0e9ac0135a892e1d07712fcddea82ebe53a2f9d43628bf67c4c5eb7728",
+    "m5-codebook-critica.md": "0fd7e0bca502307f4cb54e6ade296c99f07bbfdc14d9afb621207a0c2970a3d8",
+    "m5-codebook-recheck-addendum.md": "76f6e8c59c346606abbe313e2b3b78c496cc05aab1996311310eb9cd998d8d5e"
+  },
+  "protocol_sha256": "ba829af3bd451c59a4e37abbea28505b191131bd1bdc252666ba2dadd3311a8d",
+  "development_evidence_sha256": "7e918b81a841d5e36d18511cd6cdd09b4c364a6516d92e99aa1a4d6ea8936250",
+  "writer_frame": [
+    {
+      "actor_group": "0",
+      "writers": 105781,
+      "posts": 647117,
+      "context_writers": 102874,
+      "context_posts": 614825,
+      "duplicate_free_writers": 105087,
+      "duplicate_free_posts": 631852
+    },
+    {
+      "actor_group": "3",
+      "writers": 64498,
+      "posts": 400518,
+      "context_writers": 63546,
+      "context_posts": 383929,
+      "duplicate_free_writers": 64255,
+      "duplicate_free_posts": 398205
+    }
+  ],
+  "sample_counts": [
+    [
+      "0",
+      "2022-10-19",
+      "quoted",
+      "Bolsonaro only",
+      4
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "quoted",
+      "Lula only",
+      11
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "quoted",
+      "both",
+      1
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "replied_to",
+      "Bolsonaro only",
+      21
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "replied_to",
+      "Lula only",
+      26
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "replied_to",
+      "both",
+      4
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "tweeted",
+      "Bolsonaro only",
+      9
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "tweeted",
+      "Lula only",
+      13
+    ],
+    [
+      "0",
+      "2022-10-19",
+      "tweeted",
+      "both",
+      2
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "quoted",
+      "Bolsonaro only",
+      13
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "quoted",
+      "Lula only",
+      6
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "quoted",
+      "both",
+      2
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "replied_to",
+      "Bolsonaro only",
+      27
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "replied_to",
+      "Lula only",
+      23
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "replied_to",
+      "both",
+      8
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "tweeted",
+      "Bolsonaro only",
+      21
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "tweeted",
+      "Lula only",
+      13
+    ],
+    [
+      "0",
+      "2022-10-20",
+      "tweeted",
+      "both",
+      4
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "quoted",
+      "Bolsonaro only",
+      8
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "quoted",
+      "Lula only",
+      3
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "quoted",
+      "both",
+      1
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "replied_to",
+      "Bolsonaro only",
+      24
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "replied_to",
+      "Lula only",
+      20
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "replied_to",
+      "both",
+      5
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "tweeted",
+      "Bolsonaro only",
+      15
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "tweeted",
+      "Lula only",
+      12
+    ],
+    [
+      "0",
+      "2022-10-21",
+      "tweeted",
+      "both",
+      4
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "quoted",
+      "Bolsonaro only",
+      7
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "quoted",
+      "Lula only",
+      6
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "replied_to",
+      "Bolsonaro only",
+      22
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "replied_to",
+      "Lula only",
+      32
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "replied_to",
+      "both",
+      9
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "tweeted",
+      "Bolsonaro only",
+      6
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "tweeted",
+      "Lula only",
+      12
+    ],
+    [
+      "3",
+      "2022-10-19",
+      "tweeted",
+      "both",
+      2
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "quoted",
+      "Bolsonaro only",
+      2
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "quoted",
+      "Lula only",
+      6
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "quoted",
+      "both",
+      1
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "replied_to",
+      "Bolsonaro only",
+      30
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "replied_to",
+      "Lula only",
+      34
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "replied_to",
+      "both",
+      9
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "tweeted",
+      "Bolsonaro only",
+      15
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "tweeted",
+      "Lula only",
+      12
+    ],
+    [
+      "3",
+      "2022-10-20",
+      "tweeted",
+      "both",
+      4
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "quoted",
+      "Bolsonaro only",
+      4
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "quoted",
+      "Lula only",
+      2
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "replied_to",
+      "Bolsonaro only",
+      37
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "replied_to",
+      "Lula only",
+      26
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "replied_to",
+      "both",
+      3
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "tweeted",
+      "Bolsonaro only",
+      14
+    ],
+    [
+      "3",
+      "2022-10-21",
+      "tweeted",
+      "Lula only",
+      5
+    ]
+  ],
+  "batches": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "repeat_digest_clusters": 6,
+  "verified_focal_posts": 600,
+  "raw_record_ids_requested": 1003,
+  "sample_sensitivities": {
+    "0": {
+      "context_ok": 283,
+      "duplicate_free": 294
+    },
+    "3": {
+      "context_ok": 291,
+      "duplicate_free": 299
+    }
+  },
+  "batch_sha256": {
+    "independente_lote_01.tsv": "d1a3f92c83c27800f791aeec560ac88b2bd8a44f2b38dcceaba7960f6eab30a0",
+    "independente_lote_02.tsv": "f3de1b047fe1ea4758afbaf0924262c3d1bcfcac84bcf29dbdb7696c9e9ef6a9",
+    "independente_lote_03.tsv": "df554cd1d945d986422c4432f875e2e88795c31ff8ee5473c3242c465f9e6286",
+    "independente_lote_04.tsv": "2099b9e30fc866f3380a85cf15f4ddce9fe5117a24ab9b93ca702a166fdf4fdc",
+    "independente_lote_05.tsv": "d6120d32566a410ce37b55cc06871af9dd6c3acee1a03b24d8c46c1d5cfadaf6",
+    "independente_lote_06.tsv": "8b80a68ac9846323686e858330f339034bf00f1b84f071d8b70216593112841b",
+    "manual.md": "0fd7e0bca502307f4cb54e6ade296c99f07bbfdc14d9afb621207a0c2970a3d8",
+    "adendo.md": "76f6e8c59c346606abbe313e2b3b78c496cc05aab1996311310eb9cd998d8d5e",
+    "LEIA-ME.txt": "e59475f5cbdc0048648ce5400115eb2322b997ee943d38be70f0da8bb16ced1b"
+  }
+}
