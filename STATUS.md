@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-12-03.
+Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Review criticism annotation reliability](docs/reports/m5-annotation-reliability.md) | Private disagreement worksheets ready. Reader explanations and adjudication pending. |
+| M5 · Text coverage and attribution | [Focused disagreement review](docs/reports/m5-focused-disagreement-review.md) | Both worksheets verified. Prepare targeted clarifications and a fresh reliability check. |
 
 ## M5 · Text coverage and attribution
 
@@ -37,6 +37,8 @@ Last updated 2026-12-03.
 **Independent annotation checkpoint, 2026-12-03.** Accepted B’s corrected export and scored both readers on the 246-item packet. Authored criticism passed the numerical agreement gates for both candidates. Amplified criticism missed the positive-agreement threshold. [Reliability report](docs/reports/m5-annotation-reliability.md). Next review disagreement evidence before finalizing the main-study scope.
 
 **Disagreement worksheet handoff, 2026-12-03.** Prepared two private worksheet views covering 72 candidate-level disagreements across 67 items, including 27 amplified cases and 15 Lula reply cases. The reader view hides previous judgments. The coordinator view retains both judgments and provides separate adjudication fields. The next step is independent explanations followed by discussion.
+
+**Focused review intake, 2026-12-04.** Archived both returned worksheets privately and verified all 72 cases and agreement between their final decision fields. The [aggregate review](docs/reports/m5-focused-disagreement-review.md) records 18 documented written convergences and 54 arbitrations without subsequent confirmation from B. The original independent reliability estimates govern the next design decision.
 
 ## M4 · Distinct-item circulation and prior contact
 
