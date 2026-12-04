@@ -1,0 +1,19 @@
+# Outcome-blind coverage audit for later authored criticism
+
+**M5 · Coverage protocol · 2026-12-04**
+
+Assess whether October 19–21 can support a writer-first comparison of authored criticism between frozen groups 0 and 3. The audit uses no criticism labels and exports aggregate counts. It selects no annotation sample. [Readiness assessment](m5-authored-study-readiness.md)
+
+## Execution and decision rule
+
+Use October 19 through October 21 inclusive in São Paulo action time. Reconcile and deduplicate the four M2 collection contexts, verify the frozen M3 partition and later repost ledger, and compare the reconstructed repost slice row for row as a provenance cross-check. Apply the verified M5 retrieval and attribution rules. Independently verify a private packet against raw archive records, releasing only diagnostics. Retain standalone posts, replies and simple quote comments in the authored frame. Group by the verified writer and report assigned writers in groups 0 and 3 separately, with other assigned and unassigned accounting. The eligible-body rule uses the existing conservative definition. The context sensitivity requires a recovered earlier record with a writer and body for replies and quotes, and retains standalone posts. This structural rule measures available context rather than human codability.
+
+For each group, count observed writers with zero, one and multiple qualifying posts, once pooled and again by channel, query and date. Report the corresponding counts and post totals with the context requirement. The zero count starts from writers with a valid account in the captured authored frame, rather than all accounts in the frozen partition. Use the development evidence to count exact focal IDs and exact body matches, including previously displayed context IDs when recoverable, and use mechanically normalized text to flag recurring templates. Do not infer common topic or stance from such matches. [Discovery measurement](m5-text-coverage-discovery.md)
+
+Advance a candidate window if the frozen inputs and action counts reconcile, the independent packet checks pass in the proposed channels, both focal groups retain enough distinct writers for a feasible writer-first draw, and prior-use review identifies no known use of the language outcomes to select the codebook. Describe any prior-use uncertainty and channel-specific limits. The main-study protocol will set the precision target, reader budget, sample size, handling of indeterminate and missing cases, and treatment of matching text before the sample is drawn. A large coverage frame alone cannot determine attainable precision.
+
+## Prior-use check
+
+The archived project record documents October 19–21 outcome use for M3 reposting and author prediction and M4 exact-original overlap. M5's development coverage, calibration, first reliability sample and recheck used October 16–18 action frames. The two private packet inventories contained 480 distinct focal IDs and 192 distinct displayed context IDs. Their encoded publication dates put none in October 19–21. The archived development rules identify the examples as illustrative and the focused review used the first M5 packet. No inspected record identified later-window criticism annotation that informed those rules. This audit covers the records available in the repository and private packet crosswalks. It cannot establish what readers may have seen outside the project.
+
+The mechanical overlap checks compare exact IDs and exact attributed body digests against discovery coverage. A separate comparison against the displayed development packets normalizes case and whitespace and maps URLs and handles to the same placeholders. That screen detects exact matches under this normalization. Looser paraphrases, edits and shared topics require a different comparison.

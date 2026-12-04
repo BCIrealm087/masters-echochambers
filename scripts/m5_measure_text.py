@@ -11,9 +11,21 @@ from m2_repost_coverage import rows
 from m3_reference_score import atomic_json, digest
 
 
+TEMPLATE_MACRO = r"""
+CREATE MACRO template_text(value) AS trim(regexp_replace(
+    regexp_replace(regexp_replace(
+        regexp_replace(regexp_replace(lower(value), 'https?://\S+', '[link]', 'g'),
+                       '@lulaoficial\b', '[lula]', 'g'),
+        '@jairbolsonaro\b', '[jair bolsonaro]', 'g'),
+        '@[a-z0-9_]+', '[perfil]', 'g'),
+    '[[:space:]]+', ' ', 'g'))
+"""
+
+
 def measure(db, corpus, frame):
     db.read_parquet(str(frame)).create_view("frame")
     db.read_parquet(str(corpus / "tweets" / "*" / "*.parquet"), filename=True).create_view("corpus")
+    db.execute(TEMPLATE_MACRO)
     db.execute("""
         CREATE TEMP TABLE requests AS
         SELECT post_id AS id FROM frame WHERE action_date='in window'
@@ -64,6 +76,7 @@ def measure(db, corpus, frame):
             FROM source GROUP BY id
         )
         SELECT * EXCLUDE (body), CASE WHEN body_versions=1 THEN sha256(body) END AS body_digest,
+            CASE WHEN body_versions=1 THEN sha256(template_text(body)) END AS template_digest,
             CASE
             WHEN body_versions>1 THEN 'conflicting body'
             WHEN null_copies=copies THEN 'null body'
@@ -90,7 +103,7 @@ def measure(db, corpus, frame):
         ), status AS (
             SELECT u.*, p.writer, p.text_state, p.tag_state, p.lang, p.languages,
                    p.body_copies<p.copies AND p.body_versions=1 AS recovered_from_copy,
-                   p.media, p.links, p.body_digest, p.parent AS context_id,
+                   p.media, p.links, p.body_digest, p.template_digest, p.parent AS context_id,
                    CASE WHEN text_id IS NULL THEN 'source ID unavailable'
                         WHEN p.id IS NULL THEN 'source absent'
                         WHEN p.writers<>1 OR expected_writer IS NULL THEN 'writer unresolved'

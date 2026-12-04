@@ -4,7 +4,7 @@ Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Authored main-study readiness assessment](docs/reports/m5-authored-study-readiness.md) | Complete. Next specify the outcome-blind later-window coverage audit. |
+| M5 · Text coverage and attribution | [Audit later-window authored-text coverage](docs/reports/m5-later-window-coverage.md) | Outcome-blind audit started. Writer coverage, provenance and verification pending. |
 
 ## M5 · Text coverage and attribution
 
