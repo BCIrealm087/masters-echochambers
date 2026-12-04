@@ -21,3 +21,11 @@ python3 scripts/m5_prepare_annotation.py /data/dados/twitter/corpus \
 ```
 
 The launch uses four DuckDB threads and an 8 GiB memory limit. The comparable full discovery run took 166 seconds for action reconciliation and 105 seconds for text coverage. The original packet build took 52 seconds. The rebuild and packet checks run in detached tmux on socket `m5-recheck`. Logs and exit markers are in `/tmp/m5-recheck-evidence`.
+
+## Verified packet handoff
+
+The rebuilt action frame and all archived text coverage, attrition, diagnostics and audience tables matched. Frame reconciliation took 222.4 seconds and peaked at 7.9 GiB RSS. Text measurement took 158.0 seconds and peaked at 8.4 GiB RSS. Packet preparation took 29.7 seconds and peaked at 1.1 GiB RSS. The stages ran sequentially. The cause of the difference from the earlier run times was not measured.
+
+The new packet contains **210 focal items**, 120 authored posts and 90 amplified originals. It fills all planned allocations. The draw excluded all 270 prior focal IDs. The normalized displayed bodies had no exact match to the original reader packets. One candidate near-duplicate pair within the new packet is flagged privately for the agreement analysis. The focal-body and context checks ran through the packet builder. The [aggregate manifest](m5-annotation-recheck-manifest.json) records the inputs, fixed instructions and realized sample counts.
+
+The private reader ZIP contains the manual, the addendum, instructions and the worksheet. Each reader receives a separate copy to complete independently. The crosswalk and original worksheets stay in private coordinator storage. Independent responses are required before any new reliability estimate.

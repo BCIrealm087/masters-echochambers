@@ -4,7 +4,7 @@ Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Prepare the fresh annotation reliability check](docs/reports/m5-annotation-recheck.md) | Clarifications drafted. Rebuilding the private discovery evidence for a fresh draw. |
+| M5 · Text coverage and attribution | [Prepare the fresh annotation reliability check](docs/reports/m5-annotation-recheck.md) | Clarifications and 210-item fresh reader packet verified. Independent judgments pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -41,6 +41,8 @@ Last updated 2026-12-04.
 **Focused review intake, 2026-12-04.** Archived both returned worksheets privately and verified all 72 cases and agreement between their final decision fields. The [aggregate review](docs/reports/m5-focused-disagreement-review.md) records 18 documented written convergences and 54 arbitrations without subsequent confirmation from B. The original independent reliability estimates govern the next design decision.
 
 **Reliability recheck start, 2026-12-04.** Drafted the [Portuguese clarifications](docs/reports/m5-codebook-recheck-addendum.md) and fixed the fresh-draw plan. Complete preparation after checking rebuilt coverage and verifying a private packet with no prior focal items or exact source-body reuse. Independent reader judgments follow.
+
+**Reliability recheck packet handoff, 2026-12-04.** Rebuilt coverage matched the archive. The [verified private packet](docs/reports/m5-annotation-recheck.md#verified-packet-handoff) contains 210 fresh focal items without prior ID or exact displayed-body reuse. Collect two independent annotations under manual 0.2 and the addendum.
 
 ## M4 · Distinct-item circulation and prior contact
 
