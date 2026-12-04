@@ -1,0 +1,25 @@
+{
+  "packet_rows": 421,
+  "distinct_actions": 393,
+  "requested_ids": 650,
+  "classes": {
+    "combined roles unresolved": 15,
+    "conflicting body": 15,
+    "conflicting tags": 15,
+    "context record absent": 15,
+    "duplicate copies": 15,
+    "inconsistent or unparsed": 1,
+    "outside focal groups": 15,
+    "possible truncation": 15,
+    "routine": 300,
+    "source absent": 15
+  },
+  "distinct_by_date": {
+    "2022-10-19": 132,
+    "2022-10-20": 127,
+    "2022-10-21": 134
+  },
+  "discrepancies": {},
+  "seconds": 41.30195993799134,
+  "pyarrow": "25.0.1"
+}

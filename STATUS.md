@@ -4,7 +4,7 @@ Last updated 2026-12-04.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Audit later-window authored-text coverage](docs/reports/m5-later-window-coverage.md) | Outcome-blind audit started. Writer coverage, provenance and verification pending. |
+| M5 · Text coverage and attribution | [Audit later-window authored-text coverage](docs/reports/m5-later-window-coverage.md) | Complete. October 19–21 supports proceeding to the primary authored-study protocol. |
 
 ## M5 · Text coverage and attribution
 
@@ -49,6 +49,8 @@ Last updated 2026-12-04.
 **Reliability recheck handoff, 2026-12-04.** B’s corrected TSV passed strict validation. All four comparisons passed the registered point gates using all 210 items. The [final report](docs/reports/m5-annotation-recheck.md#final-recheck-after-corrected-export) advances authored criticism as primary and retains amplification as secondary pending more precise reliability evidence.
 
 **Authored main-study readiness assessment, 2026-12-04.** Reviewed the documented direction, reliability evidence, later-window history and current coverage code. The [assessment](docs/reports/m5-authored-study-readiness.md) identifies an outcome-blind coverage runbook and frame decision as the next prerequisites to freezing the main-study protocol. No later-window language outcomes were opened in this review.
+
+**Later-window coverage handoff, 2026-12-04.** The [outcome-blind audit](docs/reports/m5-later-window-coverage.md#results-and-decision) reconciled the frozen action ledger, verified 393 sampled actions and found 105,781 and 64,498 qualifying writers in the two focal groups. Advance October 19–21 as the candidate authored evaluation window. Freeze the main-study estimand, sample size, context, duplicate-text and missingness rules before drawing an annotation sample.
 
 ## M4 · Distinct-item circulation and prior contact
 
