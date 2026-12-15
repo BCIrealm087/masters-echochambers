@@ -4,7 +4,7 @@ Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Authored main-study results](docs/reports/m5-authored-main-results.md) | Complete. Lula contrast estimated after joint adjudication. Bolsonaro results reported by reader. |
+| M5 · Text coverage and attribution | [Design the amplified criticism study](docs/reports/m5-amplified-criticism-design.md) | Draft complete. Next audit source coverage, prior use and the reliability sampling frame. |
 
 ## M5 · Text coverage and attribution
 
@@ -59,6 +59,8 @@ Last updated 2026-12-15.
 **Authored main-study annotation intake, 2026-12-15.** Archived all 12 submissions privately and verified 600 items per reader. [Independent agreement](docs/reports/m5-authored-main-reliability.md) passed the point gates for Lula. Bolsonaro positive agreement fell below 80%. A private worksheet covers all 115 disagreements. Next record confirmed adjudication before estimating the Lula group contrast and report Bolsonaro by reader under the protocol.
 
 **Authored main-study handoff, 2026-12-15.** Archived both adjudication returns privately and verified all 49 joint Lula decisions. The [main-study report](docs/reports/m5-authored-main-results.md) records a group 0 minus group 3 Lula contrast of −32.0 percentage points among determinate posts. The missing-label bounds and registered sensitivities preserve the direction. Bolsonaro estimates are reader-specific under the reliability rule. The authored study is complete. The amplified criticism comparison remains a separate task.
+
+**Amplified criticism design handoff, 2026-12-15.** Drafted the [secondary amplification design](docs/reports/m5-amplified-criticism-design.md), with distinct-original and repost-event estimands and a proposed fresh amplified reliability sample. Complete the source-frame audit before freezing allocations or drawing items.
 
 ## M4 · Distinct-item circulation and prior contact
 
