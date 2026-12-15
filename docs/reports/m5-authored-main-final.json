@@ -1,0 +1,1097 @@
+{
+  "writer_frame": [
+    {
+      "actor_group": "0",
+      "writers": 105781,
+      "posts": 647117,
+      "context_writers": 102874,
+      "context_posts": 614825,
+      "duplicate_free_writers": 105087,
+      "duplicate_free_posts": 631852
+    },
+    {
+      "actor_group": "3",
+      "writers": 64498,
+      "posts": 400518,
+      "context_writers": 63546,
+      "context_posts": 383929,
+      "duplicate_free_writers": 64255,
+      "duplicate_free_posts": 398205
+    }
+  ],
+  "targeted_descriptive": {
+    "joint_lula": {
+      "0": {
+        "criticism": 8,
+        "targeted": 146,
+        "rate": 0.0547945205479452
+      },
+      "3": {
+        "criticism": 100,
+        "targeted": 157,
+        "rate": 0.6369426751592356
+      }
+    },
+    "A_lula": {
+      "0": {
+        "criticism": 6,
+        "targeted": 144,
+        "rate": 0.041666666666666664
+      },
+      "3": {
+        "criticism": 98,
+        "targeted": 153,
+        "rate": 0.6405228758169934
+      }
+    },
+    "B_lula": {
+      "0": {
+        "criticism": 11,
+        "targeted": 149,
+        "rate": 0.0738255033557047
+      },
+      "3": {
+        "criticism": 103,
+        "targeted": 165,
+        "rate": 0.6242424242424243
+      }
+    },
+    "A_bolsonaro": {
+      "0": {
+        "criticism": 68,
+        "targeted": 149,
+        "rate": 0.4563758389261745
+      },
+      "3": {
+        "criticism": 3,
+        "targeted": 146,
+        "rate": 0.02054794520547945
+      }
+    },
+    "B_bolsonaro": {
+      "0": {
+        "criticism": 98,
+        "targeted": 161,
+        "rate": 0.6086956521739131
+      },
+      "3": {
+        "criticism": 7,
+        "targeted": 145,
+        "rate": 0.04827586206896552
+      }
+    }
+  },
+  "disagreements": 49,
+  "confirmed_decisions": {
+    "Indeterminado": 16,
+    "Crítica própria": 15,
+    "Alvo ausente": 3,
+    "Alvo presente, sem crítica própria": 15
+  },
+  "unconfirmed": 0,
+  "estimates": {
+    "primary": {
+      "joint_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.02711864406779661,
+            "lower": 0.02666666666666667,
+            "upper": 0.043333333333333335,
+            "unknown": 0.016666666666666666,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          },
+          "3": {
+            "determinate": 0.3472222222222222,
+            "lower": 0.3333333333333333,
+            "upper": 0.37333333333333335,
+            "unknown": 0.04,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          }
+        },
+        "contrast": {
+          "determinate": -0.3201035781544256,
+          "lower": -0.3466666666666667,
+          "upper": -0.29
+        },
+        "sample_sizes": [
+          300,
+          300
+        ],
+        "weight_range": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.38594289565459194,
+            -0.2540454237588491
+          ],
+          "lower": [
+            -0.41333333333333333,
+            -0.28
+          ],
+          "upper": [
+            -0.3566666666666667,
+            -0.22333333333333336
+          ]
+        }
+      },
+      "A_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.02054794520547945,
+            "lower": 0.02,
+            "upper": 0.04666666666666667,
+            "unknown": 0.02666666666666667,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          },
+          "3": {
+            "determinate": 0.34507042253521125,
+            "lower": 0.32666666666666666,
+            "upper": 0.38,
+            "unknown": 0.05333333333333334,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          }
+        },
+        "contrast": {
+          "determinate": -0.32452247732973183,
+          "lower": -0.36,
+          "upper": -0.27999999999999997
+        },
+        "sample_sizes": [
+          300,
+          300
+        ],
+        "weight_range": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.3897654557178909,
+            -0.25934077767374275
+          ],
+          "lower": [
+            -0.42333333333333334,
+            -0.29333333333333333
+          ],
+          "upper": [
+            -0.3466666666666667,
+            -0.21333333333333335
+          ]
+        }
+      },
+      "B_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.03691275167785235,
+            "lower": 0.03666666666666667,
+            "upper": 0.043333333333333335,
+            "unknown": 0.006666666666666667,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          },
+          "3": {
+            "determinate": 0.34448160535117056,
+            "lower": 0.3433333333333333,
+            "upper": 0.3466666666666667,
+            "unknown": 0.0033333333333333335,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          }
+        },
+        "contrast": {
+          "determinate": -0.3075688536733182,
+          "lower": -0.31,
+          "upper": -0.3
+        },
+        "sample_sizes": [
+          300,
+          300
+        ],
+        "weight_range": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.374424574658015,
+            -0.2431210878169588
+          ],
+          "lower": [
+            -0.3766666666666667,
+            -0.24666666666666665
+          ],
+          "upper": [
+            -0.36666666666666664,
+            -0.23333333333333334
+          ]
+        }
+      },
+      "A_bolsonaro": {
+        "groups": {
+          "0": {
+            "determinate": 0.24285714285714285,
+            "lower": 0.22666666666666666,
+            "upper": 0.29333333333333333,
+            "unknown": 0.06666666666666667,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          },
+          "3": {
+            "determinate": 0.010101010101010102,
+            "lower": 0.01,
+            "upper": 0.02,
+            "unknown": 0.01,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          }
+        },
+        "contrast": {
+          "determinate": 0.23275613275613274,
+          "lower": 0.20666666666666667,
+          "upper": 0.2833333333333333
+        },
+        "sample_sizes": [
+          300,
+          300
+        ],
+        "weight_range": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            0.17582318276330994,
+            0.29239641169658775
+          ],
+          "lower": [
+            0.15,
+            0.26333333333333336
+          ],
+          "upper": [
+            0.22333333333333336,
+            0.3433333333333333
+          ]
+        }
+      },
+      "B_bolsonaro": {
+        "groups": {
+          "0": {
+            "determinate": 0.32996632996632996,
+            "lower": 0.32666666666666666,
+            "upper": 0.33666666666666667,
+            "unknown": 0.01,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          },
+          "3": {
+            "determinate": 0.023411371237458192,
+            "lower": 0.023333333333333334,
+            "upper": 0.02666666666666667,
+            "unknown": 0.0033333333333333335,
+            "weight_sum": 300.0,
+            "effective_n": 300.0
+          }
+        },
+        "contrast": {
+          "determinate": 0.3065549587288718,
+          "lower": 0.3,
+          "upper": 0.31333333333333335
+        },
+        "sample_sizes": [
+          300,
+          300
+        ],
+        "weight_range": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            0.24300410307776016,
+            0.3713046265328874
+          ],
+          "lower": [
+            0.23666666666666666,
+            0.36337500000000245
+          ],
+          "upper": [
+            0.25,
+            0.3766666666666667
+          ]
+        }
+      }
+    },
+    "context": {
+      "joint_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.028545008621898994,
+            "lower": 0.02804386681543031,
+            "upper": 0.04560006422656792,
+            "unknown": 0.01755619741113761,
+            "weight_sum": 289.5463758062141,
+            "effective_n": 279.99223345053366
+          },
+          "3": {
+            "determinate": 0.35664684491445103,
+            "lower": 0.3424257783552549,
+            "upper": 0.38230014360474235,
+            "unknown": 0.03987436524948747,
+            "weight_sum": 301.20113527793467,
+            "effective_n": 285.86151742106847
+          }
+        },
+        "contrast": {
+          "determinate": -0.328101836292552,
+          "lower": -0.35425627678931204,
+          "upper": -0.29682571412868697
+        },
+        "sample_sizes": [
+          283,
+          291
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.39761829915409547,
+            -0.25968161464336864
+          ],
+          "lower": [
+            -0.4222007970258575,
+            -0.28659247073698413
+          ],
+          "upper": [
+            -0.36727660290336184,
+            -0.22818823008173617
+          ]
+        }
+      },
+      "A_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.021666551299671637,
+            "lower": 0.021136510456949937,
+            "upper": 0.04560006422656792,
+            "unknown": 0.02446355376961798,
+            "weight_sum": 289.5463758062141,
+            "effective_n": 279.99223345053366
+          },
+          "3": {
+            "determinate": 0.35499350925858236,
+            "lower": 0.33578569714123657,
+            "upper": 0.3898931994374392,
+            "unknown": 0.05410750229620263,
+            "weight_sum": 301.20113527793467,
+            "effective_n": 285.86151742106847
+          }
+        },
+        "contrast": {
+          "determinate": -0.3333269579589107,
+          "lower": -0.3687566889804893,
+          "upper": -0.29018563291466865
+        },
+        "sample_sizes": [
+          283,
+          291
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.40151154235150843,
+            -0.2649205968043
+          ],
+          "lower": [
+            -0.4357724417887769,
+            -0.29956385085965287
+          ],
+          "upper": [
+            -0.36034909343819,
+            -0.22179707834935533
+          ]
+        }
+      },
+      "B_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.039367562774044074,
+            "lower": 0.0390956369889989,
+            "upper": 0.046002993347479273,
+            "unknown": 0.006907356358480371,
+            "weight_sum": 289.5463758062141,
+            "effective_n": 279.99223345053366
+          },
+          "3": {
+            "determinate": 0.3517959871577668,
+            "lower": 0.3506280101950201,
+            "upper": 0.35394805080202923,
+            "unknown": 0.0033200406070091524,
+            "weight_sum": 301.20113527793467,
+            "effective_n": 285.86151742106847
+          }
+        },
+        "contrast": {
+          "determinate": -0.3124284243837227,
+          "lower": -0.3148524138130303,
+          "upper": -0.30462501684754084
+        },
+        "sample_sizes": [
+          283,
+          291
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.38043054480821104,
+            -0.2442260315933434
+          ],
+          "lower": [
+            -0.3832886822337296,
+            -0.24653860785802928
+          ],
+          "upper": [
+            -0.37275041813455745,
+            -0.23589645144519952
+          ]
+        }
+      },
+      "A_bolsonaro": {
+        "groups": {
+          "0": {
+            "determinate": 0.2519550103790601,
+            "lower": 0.23883798040687373,
+            "upper": 0.29089898110875356,
+            "unknown": 0.052061000701879835,
+            "weight_sum": 289.5463758062141,
+            "effective_n": 279.99223345053366
+          },
+          "3": {
+            "determinate": 0.010060323872355104,
+            "lower": 0.009960121821027457,
+            "upper": 0.019920243642054913,
+            "unknown": 0.009960121821027457,
+            "weight_sum": 301.20113527793467,
+            "effective_n": 285.86151742106847
+          }
+        },
+        "contrast": {
+          "determinate": 0.24189468650670498,
+          "lower": 0.21891773676481882,
+          "upper": 0.2809388592877261
+        },
+        "sample_sizes": [
+          283,
+          291
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            0.18287927059179532,
+            0.30361138786009106
+          ],
+          "lower": [
+            0.16067434483721096,
+            0.27887034389289184
+          ],
+          "upper": [
+            0.22047741015273206,
+            0.34346764965468896
+          ]
+        }
+      },
+      "B_bolsonaro": {
+        "groups": {
+          "0": {
+            "determinate": 0.3354427255319299,
+            "lower": 0.3342842143103754,
+            "upper": 0.3377378924896156,
+            "unknown": 0.0034536781792401856,
+            "weight_sum": 289.5463758062141,
+            "effective_n": 279.99223345053366
+          },
+          "3": {
+            "determinate": 0.02331769995979263,
+            "lower": 0.023240284249064064,
+            "upper": 0.02656032485607322,
+            "unknown": 0.0033200406070091524,
+            "weight_sum": 301.20113527793467,
+            "effective_n": 285.86151742106847
+          }
+        },
+        "contrast": {
+          "determinate": 0.3121250255721373,
+          "lower": 0.3077238894543022,
+          "upper": 0.31449760824055156
+        },
+        "sample_sizes": [
+          283,
+          291
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            0.2474780534140894,
+            0.3780365438293716
+          ],
+          "lower": [
+            0.2419779505931041,
+            0.3747448758303199
+          ],
+          "upper": [
+            0.24950455898509188,
+            0.38012345458387786
+          ]
+        }
+      }
+    },
+    "duplicate_free": {
+      "joint_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.02731377129030507,
+            "lower": 0.0268553212266105,
+            "upper": 0.043639896993242056,
+            "unknown": 0.01678457576663156,
+            "weight_sum": 297.89254548454,
+            "effective_n": 291.93025968587216
+          },
+          "3": {
+            "determinate": 0.3489305349331836,
+            "lower": 0.3349512693092955,
+            "upper": 0.3750144458569283,
+            "unknown": 0.04006317654763281,
+            "weight_sum": 299.526923076923,
+            "effective_n": 298.89292763692055
+          }
+        },
+        "contrast": {
+          "determinate": -0.32161676364287856,
+          "lower": -0.3481591246303178,
+          "upper": -0.2913113723160534
+        },
+        "sample_sizes": [
+          294,
+          299
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            1.25
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.3876229161860139,
+            -0.2552744743947919
+          ],
+          "lower": [
+            -0.4138297523719878,
+            -0.2825443929002515
+          ],
+          "upper": [
+            -0.35831198755735705,
+            -0.2251628631473927
+          ]
+        }
+      },
+      "A_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.02069732421015283,
+            "lower": 0.020141490919957872,
+            "upper": 0.04699681214656837,
+            "unknown": 0.0268553212266105,
+            "weight_sum": 297.89254548454,
+            "effective_n": 291.93025968587216
+          },
+          "3": {
+            "determinate": 0.34679924576420645,
+            "lower": 0.3282740732180234,
+            "upper": 0.38169164194820043,
+            "unknown": 0.053417568730177084,
+            "weight_sum": 299.526923076923,
+            "effective_n": 298.89292763692055
+          }
+        },
+        "contrast": {
+          "determinate": -0.3261019215540536,
+          "lower": -0.36155015102824256,
+          "upper": -0.281277261071455
+        },
+        "sample_sizes": [
+          294,
+          299
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            1.25
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.3912979210399585,
+            -0.26058340951506004
+          ],
+          "lower": [
+            -0.42633236040518274,
+            -0.29484345688617786
+          ],
+          "upper": [
+            -0.34763586313970574,
+            -0.2153123567114544
+          ]
+        }
+      },
+      "B_lula": {
+        "groups": {
+          "0": {
+            "determinate": 0.03785157879411729,
+            "lower": 0.03759744971725469,
+            "upper": 0.044311280023907315,
+            "unknown": 0.006713830306652625,
+            "weight_sum": 297.89254548454,
+            "effective_n": 291.93025968587216
+          },
+          "3": {
+            "determinate": 0.3461226277748432,
+            "lower": 0.3449670634462037,
+            "upper": 0.3483056614918398,
+            "unknown": 0.0033385980456360678,
+            "weight_sum": 299.526923076923,
+            "effective_n": 298.89292763692055
+          }
+        },
+        "contrast": {
+          "determinate": -0.30827104898072594,
+          "lower": -0.3107082117745851,
+          "upper": -0.3006557834222964
+        },
+        "sample_sizes": [
+          294,
+          299
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            1.25
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            -0.37475907316577983,
+            -0.24273386041876105
+          ],
+          "lower": [
+            -0.37793140812596765,
+            -0.24523915554612438
+          ],
+          "upper": [
+            -0.36709978475310895,
+            -0.2343489822320592
+          ]
+        }
+      },
+      "A_bolsonaro": {
+        "groups": {
+          "0": {
+            "determinate": 0.24692997748591117,
+            "lower": 0.23035151782125154,
+            "upper": 0.2974898208877778,
+            "unknown": 0.06713830306652624,
+            "weight_sum": 297.89254548454,
+            "effective_n": 291.93025968587216
+          },
+          "3": {
+            "determinate": 0.010117125179968094,
+            "lower": 0.010015794136908203,
+            "upper": 0.020031588273816407,
+            "unknown": 0.010015794136908203,
+            "weight_sum": 299.526923076923,
+            "effective_n": 298.89292763692055
+          }
+        },
+        "contrast": {
+          "determinate": 0.23681285230594307,
+          "lower": 0.21031992954743514,
+          "upper": 0.2874740267508696
+        },
+        "sample_sizes": [
+          294,
+          299
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            1.25
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            0.17866390778127844,
+            0.2966434364886935
+          ],
+          "lower": [
+            0.15364545232691187,
+            0.2680747496766434
+          ],
+          "upper": [
+            0.2279783399412776,
+            0.3492893388831431
+          ]
+        }
+      },
+      "B_bolsonaro": {
+        "groups": {
+          "0": {
+            "determinate": 0.33964392478585875,
+            "lower": 0.3362234572723122,
+            "upper": 0.3462942027322911,
+            "unknown": 0.010070745459978936,
+            "weight_sum": 297.89254548454,
+            "effective_n": 291.93025968587216
+          },
+          "3": {
+            "determinate": 0.024118427664042676,
+            "lower": 0.024037905928579687,
+            "upper": 0.027376503974215753,
+            "unknown": 0.0033385980456360678,
+            "weight_sum": 299.526923076923,
+            "effective_n": 298.89292763692055
+          }
+        },
+        "contrast": {
+          "determinate": 0.3155254971218161,
+          "lower": 0.3088469532980964,
+          "upper": 0.32225629680371143
+        },
+        "sample_sizes": [
+          294,
+          299
+        ],
+        "weight_range": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            1.25
+          ]
+        ],
+        "bootstrap_97_5": {
+          "determinate": [
+            0.24970328403214273,
+            0.3811891813911579
+          ],
+          "lower": [
+            0.2439121042269224,
+            0.37431808811657646
+          ],
+          "upper": [
+            0.2567253472109734,
+            0.38731563123143403
+          ]
+        }
+      }
+    }
+  },
+  "body_cluster_sensitivity": {
+    "repeated_clusters": 6,
+    "maximum_cluster": 3,
+    "bootstrap_97_5": {
+      "joint_lula": {
+        "determinate": [
+          -0.3872862180108757,
+          -0.2529484043605584
+        ],
+        "lower": [
+          -0.41390837759272614,
+          -0.2801842225195878
+        ],
+        "upper": [
+          -0.35797027488847954,
+          -0.22331326073357163
+        ]
+      },
+      "A_lula": {
+        "determinate": [
+          -0.39174609897419443,
+          -0.2577991046360993
+        ],
+        "lower": [
+          -0.4279771367259067,
+          -0.2943748975567789
+        ],
+        "upper": [
+          -0.3480150085244888,
+          -0.2128505183908358
+        ]
+      },
+      "B_lula": {
+        "determinate": [
+          -0.375946898924548,
+          -0.24105225379035025
+        ],
+        "lower": [
+          -0.37787570238001106,
+          -0.24304636793998252
+        ],
+        "upper": [
+          -0.36843111685754615,
+          -0.23282421080978252
+        ]
+      },
+      "A_bolsonaro": {
+        "determinate": [
+          0.17390495414470672,
+          0.29352794630745827
+        ],
+        "lower": [
+          0.14902221822904307,
+          0.26594337577743077
+        ],
+        "upper": [
+          0.22277891982759324,
+          0.34493608719601937
+        ]
+      },
+      "B_bolsonaro": {
+        "determinate": [
+          0.23838150062656643,
+          0.37184486331055
+        ],
+        "lower": [
+          0.23103209397522922,
+          0.3647699680535607
+        ],
+        "upper": [
+          0.24580411228744914,
+          0.37811125593849115
+        ]
+      }
+    }
+  },
+  "channel_label_counts": {
+    "tweeted": {
+      "joint_lula": {
+        "0": {
+          "Alvo ausente": 44,
+          "Alvo presente, sem crítica própria": 45,
+          "Crítica própria": 3,
+          "Indeterminado": 1
+        },
+        "3": {
+          "Alvo ausente": 38,
+          "Crítica própria": 19,
+          "Alvo presente, sem crítica própria": 9,
+          "Indeterminado": 4
+        }
+      },
+      "A_bolsonaro": {
+        "0": {
+          "Crítica própria": 16,
+          "Alvo ausente": 39,
+          "Alvo presente, sem crítica própria": 32,
+          "Indeterminado": 6
+        },
+        "3": {
+          "Alvo presente, sem crítica própria": 38,
+          "Alvo ausente": 30,
+          "Indeterminado": 2
+        }
+      },
+      "B_bolsonaro": {
+        "0": {
+          "Alvo presente, sem crítica própria": 24,
+          "Alvo ausente": 40,
+          "Crítica própria": 29
+        },
+        "3": {
+          "Alvo presente, sem crítica própria": 39,
+          "Alvo ausente": 30,
+          "Crítica própria": 1
+        }
+      }
+    },
+    "replied_to": {
+      "joint_lula": {
+        "0": {
+          "Alvo ausente": 79,
+          "Alvo presente, sem crítica própria": 72,
+          "Crítica própria": 4,
+          "Indeterminado": 3
+        },
+        "3": {
+          "Crítica própria": 70,
+          "Alvo ausente": 80,
+          "Indeterminado": 6,
+          "Alvo presente, sem crítica própria": 46
+        }
+      },
+      "A_bolsonaro": {
+        "0": {
+          "Crítica própria": 40,
+          "Alvo ausente": 70,
+          "Indeterminado": 12,
+          "Alvo presente, sem crítica própria": 36
+        },
+        "3": {
+          "Alvo ausente": 106,
+          "Alvo presente, sem crítica própria": 92,
+          "Crítica própria": 3,
+          "Indeterminado": 1
+        }
+      },
+      "B_bolsonaro": {
+        "0": {
+          "Crítica própria": 53,
+          "Alvo ausente": 73,
+          "Indeterminado": 3,
+          "Alvo presente, sem crítica própria": 29
+        },
+        "3": {
+          "Alvo ausente": 110,
+          "Alvo presente, sem crítica própria": 86,
+          "Crítica própria": 6
+        }
+      }
+    },
+    "quoted": {
+      "joint_lula": {
+        "0": {
+          "Alvo ausente": 26,
+          "Alvo presente, sem crítica própria": 21,
+          "Crítica própria": 1,
+          "Indeterminado": 1
+        },
+        "3": {
+          "Alvo ausente": 13,
+          "Crítica própria": 11,
+          "Indeterminado": 2,
+          "Alvo presente, sem crítica própria": 2
+        }
+      },
+      "A_bolsonaro": {
+        "0": {
+          "Crítica própria": 12,
+          "Indeterminado": 2,
+          "Alvo ausente": 22,
+          "Alvo presente, sem crítica própria": 13
+        },
+        "3": {
+          "Alvo presente, sem crítica própria": 13,
+          "Alvo ausente": 15
+        }
+      },
+      "B_bolsonaro": {
+        "0": {
+          "Alvo presente, sem crítica própria": 10,
+          "Crítica própria": 16,
+          "Alvo ausente": 23
+        },
+        "3": {
+          "Alvo presente, sem crítica própria": 13,
+          "Indeterminado": 1,
+          "Alvo ausente": 14
+        }
+      }
+    }
+  }
+}

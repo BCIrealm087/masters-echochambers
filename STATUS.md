@@ -4,7 +4,7 @@ Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Review authored main-study agreement](docs/reports/m5-authored-main-reliability.md) | All 12 batches verified and independent agreement scored. Adjudication pending. |
+| M5 · Text coverage and attribution | [Authored main-study results](docs/reports/m5-authored-main-results.md) | Complete. Lula contrast estimated after joint adjudication. Bolsonaro results reported by reader. |
 
 ## M5 · Text coverage and attribution
 
@@ -57,6 +57,8 @@ Last updated 2026-12-15.
 **Authored main-study packet handoff, 2026-12-04.** Verified the [private 600-item packet](docs/reports/m5-authored-main-packet.md#verified-handoff), with 300 writers per group and six blinded batches of 100. The shareable manifest records the pinned inputs and aggregate draw. Next distribute identical reader files independently and collect the two completed sets.
 
 **Authored main-study annotation intake, 2026-12-15.** Archived all 12 submissions privately and verified 600 items per reader. [Independent agreement](docs/reports/m5-authored-main-reliability.md) passed the point gates for Lula. Bolsonaro positive agreement fell below 80%. A private worksheet covers all 115 disagreements. Next record confirmed adjudication before estimating the Lula group contrast and report Bolsonaro by reader under the protocol.
+
+**Authored main-study handoff, 2026-12-15.** Archived both adjudication returns privately and verified all 49 joint Lula decisions. The [main-study report](docs/reports/m5-authored-main-results.md) records a group 0 minus group 3 Lula contrast of −32.0 percentage points among determinate posts. The missing-label bounds and registered sensitivities preserve the direction. Bolsonaro estimates are reader-specific under the reliability rule. The authored study is complete. The amplified criticism comparison remains a separate task.
 
 ## M4 · Distinct-item circulation and prior contact
 
