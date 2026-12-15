@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-12-04.
+Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Build the authored main-study packet](docs/reports/m5-authored-main-packet.md) | Complete. Six private batches verified. Independent annotation pending. |
+| M5 · Text coverage and attribution | [Review authored main-study agreement](docs/reports/m5-authored-main-reliability.md) | All 12 batches verified and independent agreement scored. Adjudication pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -55,6 +55,8 @@ Last updated 2026-12-04.
 **Authored main-study protocol handoff, 2026-12-04.** Froze the [October 19–21 protocol](docs/reports/m5-authored-criticism-main-protocol.md) before sampling or opening outcomes. The primary design draws 300 writers per focal group and one post per writer, with independent double coding, missingness bounds, and context and duplicate-text sensitivities. Packet construction is next.
 
 **Authored main-study packet handoff, 2026-12-04.** Verified the [private 600-item packet](docs/reports/m5-authored-main-packet.md#verified-handoff), with 300 writers per group and six blinded batches of 100. The shareable manifest records the pinned inputs and aggregate draw. Next distribute identical reader files independently and collect the two completed sets.
+
+**Authored main-study annotation intake, 2026-12-15.** Archived all 12 submissions privately and verified 600 items per reader. [Independent agreement](docs/reports/m5-authored-main-reliability.md) passed the point gates for Lula. Bolsonaro positive agreement fell below 80%. A private worksheet covers all 115 disagreements. Next record confirmed adjudication before estimating the Lula group contrast and report Bolsonaro by reader under the protocol.
 
 ## M4 · Distinct-item circulation and prior contact
 

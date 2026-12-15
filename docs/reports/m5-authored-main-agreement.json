@@ -1,0 +1,460 @@
+{
+  "posts": 600,
+  "labels_per_reader": 1200,
+  "label_order": [
+    "Alvo ausente",
+    "Alvo presente, sem crítica própria",
+    "Crítica própria",
+    "Indeterminado"
+  ],
+  "field_checks": {
+    "A": {
+      "missing_criticism_evidence": 0,
+      "missing_uncertainty": 0,
+      "timed_posts": 0
+    },
+    "B": {
+      "missing_criticism_evidence": 0,
+      "missing_uncertainty": 0,
+      "timed_posts": 0
+    }
+  },
+  "scores": {
+    "authored": {
+      "lula": {
+        "n": 600,
+        "exact": 0.9183333333333333,
+        "alpha": 0.8724819687146619,
+        "positive_union": 115,
+        "positive_union_all": 125,
+        "definite_pairs": 574,
+        "positive_agreement": 0.8942307692307693,
+        "negative_agreement": 0.9765957446808511,
+        "indeterminate_a": 24,
+        "indeterminate_b": 3,
+        "confusion": [
+          [
+            277,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            180,
+            12,
+            0
+          ],
+          [
+            2,
+            8,
+            93,
+            1
+          ],
+          [
+            3,
+            11,
+            9,
+            1
+          ]
+        ],
+        "clusters": 591,
+        "bootstrap_95": {
+          "alpha": [
+            0.8387942332896462,
+            0.9039017247130894
+          ],
+          "positive_agreement": [
+            0.8439306358381503,
+            0.9363636363636364
+          ],
+          "negative_agreement": [
+            0.9659714599341384,
+            0.9863588667366212
+          ]
+        }
+      },
+      "bolsonaro": {
+        "n": 600,
+        "exact": 0.89,
+        "alpha": 0.8242415762155103,
+        "positive_union": 105,
+        "positive_union_all": 112,
+        "definite_pairs": 576,
+        "positive_agreement": 0.757396449704142,
+        "negative_agreement": 0.9582909460834181,
+        "indeterminate_a": 23,
+        "indeterminate_b": 4,
+        "confusion": [
+          [
+            280,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            187,
+            34,
+            0
+          ],
+          [
+            0,
+            7,
+            64,
+            0
+          ],
+          [
+            7,
+            6,
+            7,
+            3
+          ]
+        ],
+        "clusters": 591,
+        "bootstrap_95": {
+          "alpha": [
+            0.7813870856006347,
+            0.8634185600468889
+          ],
+          "positive_agreement": [
+            0.6756756756756757,
+            0.8324324324324325
+          ],
+          "negative_agreement": [
+            0.942366026289181,
+            0.9723643807574207
+          ]
+        }
+      }
+    },
+    "tweeted": {
+      "lula": {
+        "n": 163,
+        "exact": 0.9141104294478528,
+        "alpha": 0.8611577309206311,
+        "positive_union": 25,
+        "positive_union_all": 28,
+        "definite_pairs": 155,
+        "positive_agreement": 0.8636363636363636,
+        "negative_agreement": 0.9774436090225563,
+        "indeterminate_a": 8,
+        "indeterminate_b": 0,
+        "confusion": [
+          [
+            82,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            48,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            19,
+            0
+          ],
+          [
+            1,
+            4,
+            3,
+            0
+          ]
+        ],
+        "clusters": 160,
+        "bootstrap_95": {
+          "alpha": [
+            0.7922417550486707,
+            0.9225231402125471
+          ],
+          "positive_agreement": [
+            0.7333333333333333,
+            0.9565217391304348
+          ],
+          "negative_agreement": [
+            0.9575289575289575,
+            0.9927007299270073
+          ]
+        }
+      },
+      "bolsonaro": {
+        "n": 163,
+        "exact": 0.8588957055214724,
+        "alpha": 0.7771517157081955,
+        "positive_union": 29,
+        "positive_union_all": 32,
+        "definite_pairs": 155,
+        "positive_agreement": 0.6511627906976745,
+        "negative_agreement": 0.9438202247191011,
+        "indeterminate_a": 8,
+        "indeterminate_b": 0,
+        "confusion": [
+          [
+            69,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            57,
+            13,
+            0
+          ],
+          [
+            0,
+            2,
+            14,
+            0
+          ],
+          [
+            1,
+            4,
+            3,
+            0
+          ]
+        ],
+        "clusters": 160,
+        "bootstrap_95": {
+          "alpha": [
+            0.6775136399064693,
+            0.867696014711011
+          ],
+          "positive_agreement": [
+            0.4444444444444444,
+            0.8205128205128205
+          ],
+          "negative_agreement": [
+            0.9042145593869731,
+            0.9750889679715302
+          ]
+        }
+      }
+    },
+    "replied_to": {
+      "lula": {
+        "n": 360,
+        "exact": 0.9194444444444444,
+        "alpha": 0.876408490359139,
+        "positive_union": 79,
+        "positive_union_all": 84,
+        "definite_pairs": 347,
+        "positive_agreement": 0.8951048951048951,
+        "negative_agreement": 0.9727767695099818,
+        "indeterminate_a": 12,
+        "indeterminate_b": 2,
+        "confusion": [
+          [
+            157,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            109,
+            7,
+            0
+          ],
+          [
+            1,
+            7,
+            64,
+            1
+          ],
+          [
+            2,
+            5,
+            4,
+            1
+          ]
+        ],
+        "clusters": 354,
+        "bootstrap_95": {
+          "alpha": [
+            0.8328896207308939,
+            0.9173471898044534
+          ],
+          "positive_agreement": [
+            0.8376068376068376,
+            0.9452054794520548
+          ],
+          "negative_agreement": [
+            0.9577464788732394,
+            0.9857651245551602
+          ]
+        }
+      },
+      "bolsonaro": {
+        "n": 360,
+        "exact": 0.9138888888888889,
+        "alpha": 0.8606109877739908,
+        "positive_union": 58,
+        "positive_union_all": 61,
+        "definite_pairs": 347,
+        "positive_agreement": 0.8282828282828283,
+        "negative_agreement": 0.9714285714285714,
+        "indeterminate_a": 13,
+        "indeterminate_b": 3,
+        "confusion": [
+          [
+            175,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            110,
+            15,
+            0
+          ],
+          [
+            0,
+            2,
+            41,
+            0
+          ],
+          [
+            5,
+            2,
+            3,
+            3
+          ]
+        ],
+        "clusters": 354,
+        "bootstrap_95": {
+          "alpha": [
+            0.8104632936157172,
+            0.9062811878205088
+          ],
+          "positive_agreement": [
+            0.7378640776699029,
+            0.9047619047619048
+          ],
+          "negative_agreement": [
+            0.9565217391304348,
+            0.9850249584026622
+          ]
+        }
+      }
+    },
+    "quoted": {
+      "lula": {
+        "n": 77,
+        "exact": 0.922077922077922,
+        "alpha": 0.8757276296196019,
+        "positive_union": 11,
+        "positive_union_all": 13,
+        "definite_pairs": 72,
+        "positive_agreement": 0.9523809523809523,
+        "negative_agreement": 0.991869918699187,
+        "indeterminate_a": 4,
+        "indeterminate_b": 1,
+        "confusion": [
+          [
+            38,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            23,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            0
+          ]
+        ],
+        "clusters": 77,
+        "bootstrap_95": {
+          "alpha": [
+            0.7784068466096115,
+            0.9580764488286067
+          ],
+          "positive_agreement": [
+            0.8235294117647058,
+            1.0
+          ],
+          "negative_agreement": [
+            0.9734513274336283,
+            1.0
+          ]
+        }
+      },
+      "bolsonaro": {
+        "n": 77,
+        "exact": 0.8441558441558441,
+        "alpha": 0.7559484248305197,
+        "positive_union": 18,
+        "positive_union_all": 19,
+        "definite_pairs": 74,
+        "positive_agreement": 0.6666666666666666,
+        "negative_agreement": 0.9256198347107438,
+        "indeterminate_a": 2,
+        "indeterminate_b": 1,
+        "confusion": [
+          [
+            36,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            20,
+            6,
+            0
+          ],
+          [
+            0,
+            3,
+            9,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "clusters": 77,
+        "bootstrap_95": {
+          "alpha": [
+            0.6266268980477224,
+            0.8704853273137697
+          ],
+          "positive_agreement": [
+            0.42105263157894735,
+            0.8484848484848485
+          ],
+          "negative_agreement": [
+            0.8709677419354839,
+            0.96875
+          ]
+        }
+      }
+    }
+  },
+  "disagreements_by_candidate": {
+    "bolsonaro": 66,
+    "lula": 49
+  }
+}
