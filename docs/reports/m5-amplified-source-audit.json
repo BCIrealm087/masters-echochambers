@@ -1,0 +1,1122 @@
+{
+  "prior_inventory": {
+    "focal_ids": 1080,
+    "linked_displayed_context_ids": 568,
+    "raw_focal_digests": 1071,
+    "distinct_displayed_context_bodies": 560
+  },
+  "windows": {
+    "discovery": {
+      "eligible_assigned_events": 6764928,
+      "cells": [
+        {
+          "sharing": "0 only",
+          "band": "100+",
+          "originals": 3127,
+          "available": 3103,
+          "fresh": 3069,
+          "prior_focal_available": 21,
+          "prior_context_available": 7,
+          "prior_exact_available": 21,
+          "prior_template_available": 34,
+          "events_0": 1070892,
+          "events_3": 0,
+          "available_events_0": 1065138,
+          "available_events_3": 0,
+          "fresh_events_0": 1051104,
+          "fresh_events_3": 0
+        },
+        {
+          "sharing": "0 only",
+          "band": "10\u201399",
+          "originals": 14977,
+          "available": 14879,
+          "fresh": 14823,
+          "prior_focal_available": 23,
+          "prior_context_available": 4,
+          "prior_exact_available": 25,
+          "prior_template_available": 56,
+          "events_0": 424926,
+          "events_3": 0,
+          "available_events_0": 421977,
+          "available_events_3": 0,
+          "fresh_events_0": 420600,
+          "fresh_events_3": 0
+        },
+        {
+          "sharing": "0 only",
+          "band": "1\u20139",
+          "originals": 119897,
+          "available": 118682,
+          "fresh": 117753,
+          "prior_focal_available": 47,
+          "prior_context_available": 6,
+          "prior_exact_available": 89,
+          "prior_template_available": 929,
+          "events_0": 235847,
+          "events_3": 0,
+          "available_events_0": 233618,
+          "available_events_3": 0,
+          "fresh_events_0": 231978,
+          "fresh_events_3": 0
+        },
+        {
+          "sharing": "3 only",
+          "band": "100+",
+          "originals": 1806,
+          "available": 1780,
+          "fresh": 1745,
+          "prior_focal_available": 23,
+          "prior_context_available": 9,
+          "prior_exact_available": 23,
+          "prior_template_available": 35,
+          "events_0": 0,
+          "events_3": 922073,
+          "available_events_0": 0,
+          "available_events_3": 906177,
+          "fresh_events_0": 0,
+          "fresh_events_3": 885159
+        },
+        {
+          "sharing": "3 only",
+          "band": "10\u201399",
+          "originals": 6904,
+          "available": 6809,
+          "fresh": 6771,
+          "prior_focal_available": 24,
+          "prior_context_available": 2,
+          "prior_exact_available": 24,
+          "prior_template_available": 38,
+          "events_0": 0,
+          "events_3": 191972,
+          "available_events_0": 0,
+          "available_events_3": 189199,
+          "fresh_events_0": 0,
+          "fresh_events_3": 188100
+        },
+        {
+          "sharing": "3 only",
+          "band": "1\u20139",
+          "originals": 51848,
+          "available": 51062,
+          "fresh": 50928,
+          "prior_focal_available": 38,
+          "prior_context_available": 3,
+          "prior_exact_available": 43,
+          "prior_template_available": 134,
+          "events_0": 0,
+          "events_3": 107529,
+          "available_events_0": 0,
+          "available_events_3": 105977,
+          "fresh_events_0": 0,
+          "fresh_events_3": 105711
+        },
+        {
+          "sharing": "shared",
+          "band": "100+",
+          "originals": 2383,
+          "available": 2366,
+          "fresh": 2269,
+          "prior_focal_available": 22,
+          "prior_context_available": 71,
+          "prior_exact_available": 22,
+          "prior_template_available": 97,
+          "events_0": 2215327,
+          "events_3": 1443721,
+          "available_events_0": 2208494,
+          "available_events_3": 1401233,
+          "fresh_events_0": 2031319,
+          "fresh_events_3": 1255231
+        },
+        {
+          "sharing": "shared",
+          "band": "10\u201399",
+          "originals": 2116,
+          "available": 2092,
+          "fresh": 2065,
+          "prior_focal_available": 20,
+          "prior_context_available": 4,
+          "prior_exact_available": 20,
+          "prior_template_available": 27,
+          "events_0": 43967,
+          "events_3": 25719,
+          "available_events_0": 43599,
+          "available_events_3": 25450,
+          "fresh_events_0": 42890,
+          "fresh_events_3": 25272
+        },
+        {
+          "sharing": "shared",
+          "band": "1\u20139",
+          "originals": 1774,
+          "available": 1752,
+          "fresh": 1725,
+          "prior_focal_available": 21,
+          "prior_context_available": 3,
+          "prior_exact_available": 21,
+          "prior_template_available": 27,
+          "events_0": 4170,
+          "events_3": 3531,
+          "available_events_0": 4132,
+          "available_events_3": 3497,
+          "fresh_events_0": 4079,
+          "fresh_events_3": 3423
+        }
+      ],
+      "concentration": {
+        "0": [
+          {
+            "frame": "available",
+            "originals": 142874,
+            "events": 3976958,
+            "largest_original_events": 31865,
+            "top_five_events": 125155,
+            "top_25_events": 370151,
+            "top_one_percent_events": 2604938,
+            "event_weight_equivalent_originals": 1191.7909333560847
+          },
+          {
+            "frame": "fresh",
+            "originals": 141704,
+            "events": 3781970,
+            "largest_original_events": 31865,
+            "top_five_events": 106363,
+            "top_25_events": 331077,
+            "top_one_percent_events": 2438897,
+            "event_weight_equivalent_originals": 1280.220861892187
+          },
+          {
+            "frame": "full",
+            "originals": 144274,
+            "events": 3995129,
+            "largest_original_events": 31865,
+            "top_five_events": 125155,
+            "top_25_events": 370151,
+            "top_one_percent_events": 2617025,
+            "event_weight_equivalent_originals": 1200.3483528140966
+          },
+          {
+            "frame": "unavailable",
+            "originals": 1400,
+            "events": 18171,
+            "largest_original_events": 4667,
+            "top_five_events": 7779,
+            "top_25_events": 11999,
+            "top_one_percent_events": 10132,
+            "event_weight_equivalent_originals": 12.664262228683764
+          }
+        ],
+        "3": [
+          {
+            "frame": "available",
+            "originals": 65861,
+            "events": 2631533,
+            "largest_original_events": 19453,
+            "top_five_events": 78710,
+            "top_25_events": 256439,
+            "top_one_percent_events": 1695077,
+            "event_weight_equivalent_originals": 910.2565635219262
+          },
+          {
+            "frame": "fresh",
+            "originals": 65503,
+            "events": 2462896,
+            "largest_original_events": 19453,
+            "top_five_events": 77006,
+            "top_25_events": 235425,
+            "top_one_percent_events": 1573068,
+            "event_weight_equivalent_originals": 920.5103191111749
+          },
+          {
+            "frame": "full",
+            "originals": 66831,
+            "events": 2694545,
+            "largest_original_events": 19453,
+            "top_five_events": 79886,
+            "top_25_events": 268738,
+            "top_one_percent_events": 1743887,
+            "event_weight_equivalent_originals": 902.8601829709867
+          },
+          {
+            "frame": "unavailable",
+            "originals": 970,
+            "events": 63012,
+            "largest_original_events": 14805,
+            "top_five_events": 38593,
+            "top_25_events": 56317,
+            "top_one_percent_events": 48582,
+            "event_weight_equivalent_originals": 9.147828174688245
+          }
+        ]
+      },
+      "source_diagnostics": [
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 183,
+          "originals": 40
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "conflicting body",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 16,
+          "originals": 5
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 117687,
+          "originals": 14870
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "source type unresolved",
+          "events": 843,
+          "originals": 18
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "available body",
+          "events": 1578,
+          "originals": 370
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "possible truncation",
+          "events": 8,
+          "originals": 3
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "source type unresolved",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 326,
+          "originals": 73
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 1560,
+          "originals": 646
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "possible truncation",
+          "events": 6,
+          "originals": 5
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 147566,
+          "originals": 35951
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "possible truncation",
+          "events": 1965,
+          "originals": 545
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "available body",
+          "events": 3708042,
+          "originals": 90919
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "conflicting body",
+          "events": 4752,
+          "originals": 12
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "possible truncation",
+          "events": 10589,
+          "originals": 812
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "source time unresolved",
+          "events": 6,
+          "originals": 3
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 116,
+          "originals": 39
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "possible truncation",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 9,
+          "originals": 6
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 48935,
+          "originals": 6711
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "conflicting body",
+          "events": 231,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "possible truncation",
+          "events": 5,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "source type unresolved",
+          "events": 369,
+          "originals": 21
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "available body",
+          "events": 961,
+          "originals": 239
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "possible truncation",
+          "events": 2,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "source type unresolved",
+          "events": 6,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 226,
+          "originals": 38
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 1515,
+          "originals": 565
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "possible truncation",
+          "events": 54,
+          "originals": 12
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 88794,
+          "originals": 19914
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "conflicting body",
+          "events": 13,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "possible truncation",
+          "events": 4212,
+          "originals": 466
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "available body",
+          "events": 2490977,
+          "originals": 38349
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "conflicting body",
+          "events": 16106,
+          "originals": 12
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "possible truncation",
+          "events": 41984,
+          "originals": 447
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "source time unresolved",
+          "events": 29,
+          "originals": 1
+        }
+      ]
+    },
+    "later": {
+      "eligible_assigned_events": 4770214,
+      "cells": [
+        {
+          "sharing": "0 only",
+          "band": "100+",
+          "originals": 1887,
+          "available": 1881,
+          "fresh": 1840,
+          "prior_focal_available": 2,
+          "prior_context_available": 16,
+          "prior_exact_available": 14,
+          "prior_template_available": 41,
+          "events_0": 589173,
+          "events_3": 0,
+          "available_events_0": 586448,
+          "available_events_3": 0,
+          "fresh_events_0": 569082,
+          "fresh_events_3": 0
+        },
+        {
+          "sharing": "0 only",
+          "band": "10\u201399",
+          "originals": 9879,
+          "available": 9831,
+          "fresh": 9505,
+          "prior_focal_available": 7,
+          "prior_context_available": 19,
+          "prior_exact_available": 75,
+          "prior_template_available": 326,
+          "events_0": 278028,
+          "events_3": 0,
+          "available_events_0": 276722,
+          "available_events_3": 0,
+          "fresh_events_0": 269436,
+          "fresh_events_3": 0
+        },
+        {
+          "sharing": "0 only",
+          "band": "1\u20139",
+          "originals": 86967,
+          "available": 86299,
+          "fresh": 76654,
+          "prior_focal_available": 23,
+          "prior_context_available": 20,
+          "prior_exact_available": 2055,
+          "prior_template_available": 9645,
+          "events_0": 168867,
+          "events_3": 0,
+          "available_events_0": 167636,
+          "available_events_3": 0,
+          "fresh_events_0": 152301,
+          "fresh_events_3": 0
+        },
+        {
+          "sharing": "3 only",
+          "band": "100+",
+          "originals": 1322,
+          "available": 1304,
+          "fresh": 1283,
+          "prior_focal_available": 3,
+          "prior_context_available": 7,
+          "prior_exact_available": 10,
+          "prior_template_available": 21,
+          "events_0": 0,
+          "events_3": 558604,
+          "available_events_0": 0,
+          "available_events_3": 550413,
+          "fresh_events_0": 0,
+          "fresh_events_3": 536311
+        },
+        {
+          "sharing": "3 only",
+          "band": "10\u201399",
+          "originals": 5576,
+          "available": 5512,
+          "fresh": 5442,
+          "prior_focal_available": 6,
+          "prior_context_available": 11,
+          "prior_exact_available": 32,
+          "prior_template_available": 70,
+          "events_0": 0,
+          "events_3": 150243,
+          "available_events_0": 0,
+          "available_events_3": 148206,
+          "fresh_events_0": 0,
+          "fresh_events_3": 146441
+        },
+        {
+          "sharing": "3 only",
+          "band": "1\u20139",
+          "originals": 46920,
+          "available": 46297,
+          "fresh": 45741,
+          "prior_focal_available": 52,
+          "prior_context_available": 18,
+          "prior_exact_available": 191,
+          "prior_template_available": 556,
+          "events_0": 0,
+          "events_3": 96115,
+          "available_events_0": 0,
+          "available_events_3": 94955,
+          "fresh_events_0": 0,
+          "fresh_events_3": 93706
+        },
+        {
+          "sharing": "shared",
+          "band": "100+",
+          "originals": 2163,
+          "available": 2144,
+          "fresh": 2025,
+          "prior_focal_available": 3,
+          "prior_context_available": 103,
+          "prior_exact_available": 7,
+          "prior_template_available": 119,
+          "events_0": 1480761,
+          "events_3": 1355440,
+          "available_events_0": 1456742,
+          "available_events_3": 1339393,
+          "fresh_events_0": 1290069,
+          "fresh_events_3": 1216747
+        },
+        {
+          "sharing": "shared",
+          "band": "10\u201399",
+          "originals": 1797,
+          "available": 1786,
+          "fresh": 1760,
+          "prior_focal_available": 2,
+          "prior_context_available": 12,
+          "prior_exact_available": 4,
+          "prior_template_available": 26,
+          "events_0": 33031,
+          "events_3": 26064,
+          "available_events_0": 32921,
+          "available_events_3": 25998,
+          "fresh_events_0": 32434,
+          "fresh_events_3": 25578
+        },
+        {
+          "sharing": "shared",
+          "band": "1\u20139",
+          "originals": 1507,
+          "available": 1495,
+          "fresh": 1479,
+          "prior_focal_available": 1,
+          "prior_context_available": 2,
+          "prior_exact_available": 2,
+          "prior_template_available": 16,
+          "events_0": 3393,
+          "events_3": 3122,
+          "available_events_0": 3360,
+          "available_events_3": 3107,
+          "fresh_events_0": 3317,
+          "fresh_events_3": 3089
+        }
+      ],
+      "concentration": {
+        "0": [
+          {
+            "frame": "available",
+            "originals": 103436,
+            "events": 2523829,
+            "largest_original_events": 19576,
+            "top_five_events": 77344,
+            "top_25_events": 235885,
+            "top_one_percent_events": 1609413,
+            "event_weight_equivalent_originals": 1111.951588530079
+          },
+          {
+            "frame": "fresh",
+            "originals": 93263,
+            "events": 2316639,
+            "largest_original_events": 19576,
+            "top_five_events": 74961,
+            "top_25_events": 226289,
+            "top_one_percent_events": 1421049,
+            "event_weight_equivalent_originals": 1089.262248747786
+          },
+          {
+            "frame": "full",
+            "originals": 104200,
+            "events": 2553253,
+            "largest_original_events": 19576,
+            "top_five_events": 77344,
+            "top_25_events": 237120,
+            "top_one_percent_events": 1633082,
+            "event_weight_equivalent_originals": 1117.0277487763196
+          },
+          {
+            "frame": "unavailable",
+            "originals": 764,
+            "events": 29424,
+            "largest_original_events": 8049,
+            "top_five_events": 19125,
+            "top_25_events": 27292,
+            "top_one_percent_events": 22678,
+            "event_weight_equivalent_originals": 8.038344058283515
+          }
+        ],
+        "3": [
+          {
+            "frame": "available",
+            "originals": 58538,
+            "events": 2162072,
+            "largest_original_events": 17753,
+            "top_five_events": 73255,
+            "top_25_events": 231079,
+            "top_one_percent_events": 1408844,
+            "event_weight_equivalent_originals": 797.8853971011393
+          },
+          {
+            "frame": "fresh",
+            "originals": 57730,
+            "events": 2021872,
+            "largest_original_events": 17753,
+            "top_five_events": 73255,
+            "top_25_events": 221983,
+            "top_one_percent_events": 1307749,
+            "event_weight_equivalent_originals": 780.25657441818
+          },
+          {
+            "frame": "full",
+            "originals": 59285,
+            "events": 2189588,
+            "largest_original_events": 17753,
+            "top_five_events": 73255,
+            "top_25_events": 231529,
+            "top_one_percent_events": 1427728,
+            "event_weight_equivalent_originals": 807.7395550760979
+          },
+          {
+            "frame": "unavailable",
+            "originals": 747,
+            "events": 27516,
+            "largest_original_events": 7011,
+            "top_five_events": 16199,
+            "top_25_events": 24052,
+            "top_one_percent_events": 19735,
+            "event_weight_equivalent_originals": 9.862677005246615
+          }
+        ]
+      },
+      "source_diagnostics": [
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 1401,
+          "originals": 272
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "conflicting body",
+          "events": 65,
+          "originals": 6
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 12,
+          "originals": 8
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context record absent",
+          "disposition": "source type unresolved",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 106987,
+          "originals": 14363
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "conflicting body",
+          "events": 157,
+          "originals": 2
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "source type unresolved",
+          "events": 463,
+          "originals": 18
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "available body",
+          "events": 1121,
+          "originals": 378
+        },
+        {
+          "actor_group": "0",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "possible truncation",
+          "events": 2,
+          "originals": 1
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 3324,
+          "originals": 590
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context incomplete",
+          "disposition": "possible truncation",
+          "events": 4,
+          "originals": 3
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 1435,
+          "originals": 496
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "possible truncation",
+          "events": 4,
+          "originals": 4
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 151636,
+          "originals": 35785
+        },
+        {
+          "actor_group": "0",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "possible truncation",
+          "events": 646,
+          "originals": 335
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "available body",
+          "events": 2257913,
+          "originals": 51544
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "conflicting body",
+          "events": 20968,
+          "originals": 18
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "possible truncation",
+          "events": 7109,
+          "originals": 374
+        },
+        {
+          "actor_group": "0",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "source time unresolved",
+          "events": 5,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 100,
+          "originals": 49
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "conflicting body",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context incomplete",
+          "disposition": "possible truncation",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 58298,
+          "originals": 6264
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "conflicting body",
+          "events": 86,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted",
+          "context_state": "context with writer and body",
+          "disposition": "source type unresolved",
+          "events": 13,
+          "originals": 8
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "available body",
+          "events": 605,
+          "originals": 210
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "possible truncation",
+          "events": 3,
+          "originals": 3
+        },
+        {
+          "actor_group": "3",
+          "source_type": "quoted, replied_to",
+          "context_state": "combined roles unresolved",
+          "disposition": "source type unresolved",
+          "events": 1,
+          "originals": 1
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context incomplete",
+          "disposition": "available body",
+          "events": 471,
+          "originals": 109
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context incomplete",
+          "disposition": "possible truncation",
+          "events": 2,
+          "originals": 2
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "available body",
+          "events": 878,
+          "originals": 325
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context record absent",
+          "disposition": "possible truncation",
+          "events": 34,
+          "originals": 8
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "available body",
+          "events": 82372,
+          "originals": 17652
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "conflicting body",
+          "events": 49,
+          "originals": 4
+        },
+        {
+          "actor_group": "3",
+          "source_type": "replied_to",
+          "context_state": "context with writer and body",
+          "disposition": "possible truncation",
+          "events": 1105,
+          "originals": 393
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "available body",
+          "events": 2019347,
+          "originals": 33928
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "conflicting body",
+          "events": 10939,
+          "originals": 19
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "possible truncation",
+          "events": 15266,
+          "originals": 303
+        },
+        {
+          "actor_group": "3",
+          "source_type": "tweeted",
+          "context_state": "standalone",
+          "disposition": "source time unresolved",
+          "events": 16,
+          "originals": 2
+        }
+      ]
+    }
+  },
+  "evidence_sha256": {
+    "discovery": "cd95efa48d12f334ce9c6be0d8847e0518aac3be1646ace946f78d010909e861",
+    "later": "98b7ebe11a7fb3219d9b4ab6a2470ec8f0d4b0441ab4254db8e60bafbd4a0559"
+  }
+}

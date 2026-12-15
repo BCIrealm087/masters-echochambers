@@ -4,7 +4,7 @@ Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Audit the amplified criticism source frames](docs/reports/m5-amplified-source-audit.md) | Rebuilding the verified discovery and later coverage evidence. |
+| M5 · Text coverage and attribution | [Audit the amplified criticism source frames](docs/reports/m5-amplified-source-audit.md) | Complete. All nine discovery cells support the planned fresh reliability draw. |
 
 ## M5 · Text coverage and attribution
 
@@ -61,6 +61,8 @@ Last updated 2026-12-15.
 **Authored main-study handoff, 2026-12-15.** Archived both adjudication returns privately and verified all 49 joint Lula decisions. The [main-study report](docs/reports/m5-authored-main-results.md) records a group 0 minus group 3 Lula contrast of −32.0 percentage points among determinate posts. The missing-label bounds and registered sensitivities preserve the direction. Bolsonaro estimates are reader-specific under the reliability rule. The authored study is complete. The amplified criticism comparison remains a separate task.
 
 **Amplified criticism design handoff, 2026-12-15.** Drafted the [secondary amplification design](docs/reports/m5-amplified-criticism-design.md), with distinct-original and repost-event estimands and a proposed fresh amplified reliability sample. Complete the source-frame audit before freezing allocations or drawing items.
+
+**Amplified source audit handoff, 2026-12-15.** Rebuilt both private evidence windows from the relocated corpus and verified the frozen counts. The [source audit](docs/reports/m5-amplified-source-audit.md#findings-and-decision) supports the planned 270-original discovery reliability packet and records unequal prior-use exclusions and concentrated event weights. Next freeze and build the independent reliability packet.
 
 ## M4 · Distinct-item circulation and prior contact
 
