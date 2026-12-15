@@ -4,7 +4,7 @@ Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Audit the amplified criticism source frames](docs/reports/m5-amplified-source-audit.md) | Complete. All nine discovery cells support the planned fresh reliability draw. |
+| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | Draw rules frozen. Private packet construction pending. |
 
 ## M5 · Text coverage and attribution
 
