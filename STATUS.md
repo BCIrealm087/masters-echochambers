@@ -4,7 +4,7 @@ Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Design the amplified criticism study](docs/reports/m5-amplified-criticism-design.md) | Draft complete. Next audit source coverage, prior use and the reliability sampling frame. |
+| M5 · Text coverage and attribution | [Audit the amplified criticism source frames](docs/reports/m5-amplified-source-audit.md) | Rebuilding the verified discovery and later coverage evidence. |
 
 ## M5 · Text coverage and attribution
 

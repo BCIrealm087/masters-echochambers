@@ -101,7 +101,7 @@ def measure(db, corpus, frame):
             FROM frame f WHERE action_date='in window'
               AND action_type IN ('confirmed repost','tweeted','replied_to','quoted','quoted, replied_to')
         ), status AS (
-            SELECT u.*, p.writer, p.text_state, p.tag_state, p.lang, p.languages,
+            SELECT u.*, p.writer, p.kind AS text_kind, p.text_state, p.tag_state, p.lang, p.languages,
                    p.body_copies<p.copies AND p.body_versions=1 AS recovered_from_copy,
                    p.media, p.links, p.body_digest, p.template_digest, p.parent AS context_id,
                    CASE WHEN text_id IS NULL THEN 'source ID unavailable'
