@@ -1,0 +1,86 @@
+{
+  "seed": "20261215-m5-amplified-reliability-v1",
+  "protocol_sha256": "c22585f1b5cbc72f3b7f2074ed3f27fdc570b0b8209eabd89d8bb6efe289b4d6",
+  "pinned_sha256": {
+    "m5-amplified-source-audit.json": "26f928ad1e6ca36691aa37f2342f79c88f4b6ca28aad4674391ab4cbe3b75ee3",
+    "m5-codebook-critica.md": "0fd7e0bca502307f4cb54e6ade296c99f07bbfdc14d9afb621207a0c2970a3d8",
+    "m5-codebook-recheck-addendum.md": "76f6e8c59c346606abbe313e2b3b78c496cc05aab1996311310eb9cd998d8d5e"
+  },
+  "evidence_sha256": {
+    "discovery": "cd95efa48d12f334ce9c6be0d8847e0518aac3be1646ace946f78d010909e861",
+    "later": "98b7ebe11a7fb3219d9b4ab6a2470ec8f0d4b0441ab4254db8e60bafbd4a0559"
+  },
+  "originals": 270,
+  "batches": [
+    90,
+    90,
+    90
+  ],
+  "raw_requested_ids": 326,
+  "displayed_contexts": 56,
+  "repeat_digest_clusters": 0,
+  "allocation": [
+    {
+      "sharing": "0 only",
+      "band": "100+",
+      "fresh": 3069,
+      "sample": 30
+    },
+    {
+      "sharing": "0 only",
+      "band": "10\u201399",
+      "fresh": 14823,
+      "sample": 30
+    },
+    {
+      "sharing": "0 only",
+      "band": "1\u20139",
+      "fresh": 117753,
+      "sample": 30
+    },
+    {
+      "sharing": "3 only",
+      "band": "100+",
+      "fresh": 1745,
+      "sample": 30
+    },
+    {
+      "sharing": "3 only",
+      "band": "10\u201399",
+      "fresh": 6771,
+      "sample": 30
+    },
+    {
+      "sharing": "3 only",
+      "band": "1\u20139",
+      "fresh": 50928,
+      "sample": 30
+    },
+    {
+      "sharing": "shared",
+      "band": "100+",
+      "fresh": 2269,
+      "sample": 30
+    },
+    {
+      "sharing": "shared",
+      "band": "10\u201399",
+      "fresh": 2065,
+      "sample": 30
+    },
+    {
+      "sharing": "shared",
+      "band": "1\u20139",
+      "fresh": 1725,
+      "sample": 30
+    }
+  ],
+  "reader_file_sha256": {
+    "independente_lote_01.tsv": "37b54b105a413eddad06131888df0b464998d41b13de30b86cabb4808a2b86a9",
+    "independente_lote_02.tsv": "99ddfb51551dd6ae76fee79bb736781ff66e2f88388f56260afe010571106fd1",
+    "independente_lote_03.tsv": "162061431a127a2f849aeb70f8667879477057f4291e5b39649ba0ad16733442",
+    "manual.md": "0fd7e0bca502307f4cb54e6ade296c99f07bbfdc14d9afb621207a0c2970a3d8",
+    "adendo.md": "76f6e8c59c346606abbe313e2b3b78c496cc05aab1996311310eb9cd998d8d5e",
+    "LEIA-ME.txt": "b18081b88bfe9944953dd9865f49c5e7747a57eed0318fce4ed11cb9a8a470f9"
+  }
+}

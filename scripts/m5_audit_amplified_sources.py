@@ -61,7 +61,8 @@ def audit(db, inputs, packets):
         UNION SELECT sha256(template_text(body)) FROM context_templates;
     """)
     output = {}
-    for name, expected in EXPECTED_EVENTS.items():
+    for name in inputs:
+        expected = EXPECTED_EVENTS[name]
         db.execute(f"""
             CREATE OR REPLACE TEMP TABLE eligible AS
             SELECT * FROM {name}

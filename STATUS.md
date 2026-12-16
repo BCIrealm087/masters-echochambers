@@ -4,7 +4,7 @@ Last updated 2026-12-15.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | Draw rules frozen. Private packet construction pending. |
+| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | Complete. Three private batches verified. Independent annotation pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -63,6 +63,8 @@ Last updated 2026-12-15.
 **Amplified criticism design handoff, 2026-12-15.** Drafted the [secondary amplification design](docs/reports/m5-amplified-criticism-design.md), with distinct-original and repost-event estimands and a proposed fresh amplified reliability sample. Complete the source-frame audit before freezing allocations or drawing items.
 
 **Amplified source audit handoff, 2026-12-15.** Rebuilt both private evidence windows from the relocated corpus and verified the frozen counts. The [source audit](docs/reports/m5-amplified-source-audit.md#findings-and-decision) supports the planned 270-original discovery reliability packet and records unequal prior-use exclusions and concentrated event weights. Next freeze and build the independent reliability packet.
+
+**Amplified reliability packet handoff, 2026-12-15.** Verified the [270-original packet](docs/reports/m5-amplified-reliability-protocol.md#verified-packet-handoff), with 30 originals per cell and three blinded batches of 90. Independent double annotation is next.
 
 ## M4 · Distinct-item circulation and prior contact
 
