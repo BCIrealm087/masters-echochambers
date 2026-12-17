@@ -23,6 +23,12 @@ Unless the researcher explicitly specifies a different workflow, prioritize step
 
 Include a human task only when a critical input is beyond the automated workflow’s capabilities or when credible validation requires independent human judgment. State what is needed and why, ask for the minimum input required, and continue any work that can proceed independently.
 
+## Human annotation handoffs
+
+- For labeling that requires active reading and later discussion, prepare two self-contained private ZIPs. Give readers identical blinded items in separate working copies, the frozen manual and addenda, and a README in their working language. Explain the task, fields, uncertainty, independent completion, and how to return each batch.
+- Include a coordinator README, baseline batches, frozen instructions and protocol, the verified manifest and restricted crosswalk when applicable, and the materials needed to validate submissions, measure independent agreement and prepare the discussion. Explain how to archive the untouched returns and record joint decisions, rationales, both confirmations and unresolved cases in separate fields.
+- Verify the item keys, batch counts, archive contents and blinding before handoff. When email delivery is authorized, attach both ZIPs to the same email to the researcher and clearly mark the coordinator archive as restricted. Record only shareable workflow and aggregate evidence in Git.
+
 ## Large data runs
 
 - Treat performance as a design requirement for scripts that process substantial data. Time a representative workload on the Ubuntu research host that stores ITED-Br, identify bottlenecks, and estimate the full run cost. Take available CPU cores, RAM, disk space, storage throughput, and other active workloads into account when choosing worker counts, memory limits, and batch sizes.
