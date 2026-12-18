@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    "0",
+    "3",
+    "1",
+    "Other groups",
+    "Outside partition"
+  ],
+  "matrix": [
+    [
+      2468911,
+      26190,
+      8716,
+      2186,
+      47250
+    ],
+    [
+      39568,
+      2114544,
+      2995,
+      617,
+      31864
+    ],
+    [
+      8722,
+      3785,
+      8674,
+      236,
+      1947
+    ],
+    [
+      2308,
+      612,
+      144,
+      401,
+      544
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "eligible_actions": 4770214,
+  "internal_actions": 4592489,
+  "top_outgoing_groups": [
+    {
+      "group": 0,
+      "actions": 2553253
+    },
+    {
+      "group": 3,
+      "actions": 2189588
+    },
+    {
+      "group": 1,
+      "actions": 23364
+    },
+    {
+      "group": 78,
+      "actions": 738
+    },
+    {
+      "group": 2,
+      "actions": 260
+    },
+    {
+      "group": 1919,
+      "actions": 100
+    },
+    {
+      "group": 94,
+      "actions": 84
+    },
+    {
+      "group": 143,
+      "actions": 65
+    }
+  ],
+  "groups_with_outgoing": 1185,
+  "frozen_groups": 4061,
+  "holdout_ledger_sha256": "1863b0d0d87d586033c98b15c6af291bf9aeed25df0b3d45388f4424d5d03828"
+}

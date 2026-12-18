@@ -1,6 +1,6 @@
 # Research progress
 
-Last updated 2026-12-17.
+Last updated 2026-12-18.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
@@ -67,6 +67,8 @@ Last updated 2026-12-17.
 **Amplified reliability packet handoff, 2026-12-15.** Verified the [270-original packet](docs/reports/m5-amplified-reliability-protocol.md#verified-packet-handoff), with 30 originals per cell and three blinded batches of 90. Independent double annotation is next.
 
 **Amplified annotation distribution, 2026-12-17.** Emailed both private ZIPs together to the researcher. The reader kit contains three blinded batches and Portuguese instructions. The coordinator kit includes original batches, protocol, crosswalk, manifest and a submission-validation and review tool verified on synthetic ratings. The [project instructions](AGENTS.md#human-annotation-handoffs) now establish this handoff as the standard for annotation with independent reading and discussion.
+
+**Supervisor figure handoff, 2026-12-18.** Archived [four shareable PNG and PDF figures](docs/figures/m5-supervisor/README.md) for held-out internal reposting, shared originals, authored criticism and directed group flows. The graph reconciles the frozen holdout margins. The amplified reliability task still awaits independent annotations.
 
 ## M4 · Distinct-item circulation and prior contact
 
