@@ -4,7 +4,7 @@ Last updated 2026-12-18.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | Verified reader and coordinator ZIPs emailed to the researcher. Independent annotation pending. |
+| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | M19 adjudication exports verified. Original reader batches pending direct validation. |
 
 ## M5 · Text coverage and attribution
 
@@ -69,6 +69,8 @@ Last updated 2026-12-18.
 **Amplified annotation distribution, 2026-12-17.** Emailed both private ZIPs together to the researcher. The reader kit contains three blinded batches and Portuguese instructions. The coordinator kit includes original batches, protocol, crosswalk, manifest and a submission-validation and review tool verified on synthetic ratings. The [project instructions](AGENTS.md#human-annotation-handoffs) now establish this handoff as the standard for annotation with independent reading and discussion.
 
 **Supervisor figure handoff, 2026-12-18.** Archived [four shareable PNG and PDF figures](docs/figures/m5-supervisor/README.md) for held-out internal reposting, shared originals, authored criticism and directed group flows. The graph reconciles the frozen holdout margins. The amplified reliability task still awaits independent annotations.
+
+**Amplified M19 intake, 2026-12-18.** Archived three private TSVs and reconciled all 540 frozen pairs. The [intake report](docs/reports/m5-amplified-m19-intake.md) records 57 jointly confirmed resolutions, 26 outstanding disagreements and agreement from the original-label columns. Direct comparison with the six original reader files remains pending.
 
 ## M4 · Distinct-item circulation and prior contact
 
