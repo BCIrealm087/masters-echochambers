@@ -14,9 +14,12 @@ from m5_measure_text import TEMPLATE_MACRO
 EXPECTED_EVENTS = {"discovery": 6_764_928, "later": 4_770_214}
 
 
-def packet_index(root):
+def packet_index(root, *, include_amplified=False):
     items, contexts = set(), set()
-    for directory in (root, root/"recheck", root/"authored-main"):
+    directories = [root, root/"recheck", root/"authored-main"]
+    if include_amplified:
+        directories.append(root/"amplified-reliability")
+    for directory in directories:
         crosswalk = json.loads((directory/"crosswalk.json").read_text())
         mapping = crosswalk.get("keys") or {
             r["packet_key"]:r["text_id"] for r in crosswalk["items"]
@@ -37,10 +40,10 @@ def packet_index(root):
     return sorted(items), sorted(contexts)
 
 
-def audit(db, inputs, packets):
+def audit(db, inputs, packets, *, include_amplified=False):
     for name, path in inputs.items():
         db.read_parquet(str(path)).create_view(name)
-    items, contexts = packet_index(packets)
+    items, contexts = packet_index(packets, include_amplified=include_amplified)
     db.execute(TEMPLATE_MACRO)
     db.execute("CREATE TEMP TABLE prior(id UBIGINT, body VARCHAR, displayed_context BOOLEAN)")
     db.executemany("INSERT INTO prior VALUES (?,?,?)", items)
