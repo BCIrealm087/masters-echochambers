@@ -1100,5 +1100,23 @@
         }
       }
     }
+  },
+  "original_reader_checks": {
+    "A": {
+      "items": 270,
+      "labels": 540,
+      "label_mismatches": 0,
+      "source_mismatches": 0,
+      "missing_criticism_evidence": 0,
+      "missing_uncertainty": 0
+    },
+    "B": {
+      "items": 270,
+      "labels": 540,
+      "label_mismatches": 0,
+      "source_mismatches": 0,
+      "missing_criticism_evidence": 0,
+      "missing_uncertainty": 0
+    }
   }
 }

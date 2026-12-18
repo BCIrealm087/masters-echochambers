@@ -4,7 +4,7 @@ Last updated 2026-12-18.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | M19 adjudication exports verified. Original reader batches pending direct validation. |
+| M5 · Text coverage and attribution | [Build the amplified reliability packet](docs/reports/m5-amplified-reliability-protocol.md) | Original reader exports verified against M19. Next freeze the later-window amplified sampling plan. |
 
 ## M5 · Text coverage and attribution
 
@@ -71,6 +71,8 @@ Last updated 2026-12-18.
 **Supervisor figure handoff, 2026-12-18.** Archived [four shareable PNG and PDF figures](docs/figures/m5-supervisor/README.md) for held-out internal reposting, shared originals, authored criticism and directed group flows. The graph reconciles the frozen holdout margins. The amplified reliability task still awaits independent annotations.
 
 **Amplified M19 intake, 2026-12-18.** Archived three private TSVs and reconciled all 540 frozen pairs. The [intake report](docs/reports/m5-amplified-m19-intake.md) records 57 jointly confirmed resolutions, 26 outstanding disagreements and agreement from the original-label columns. Direct comparison with the six original reader files remains pending.
+
+**Amplified reliability handoff, 2026-12-18.** Both consolidated M18 reader exports matched the frozen packet and all 1,080 pre-adjudication labels in M19. The [verified agreement](docs/reports/m5-amplified-m19-intake.md#verification-against-the-original-reader-exports) supports drafting the later-window protocol, with a fresh reliability check before pooling later judgments.
 
 ## M4 · Distinct-item circulation and prior contact
 

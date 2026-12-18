@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-from m5_score_annotation import LABELS, read, summarize
+from m5_score_annotation import LABELS, SOURCES, read, summarize
 
 
 def load_export(path):
@@ -75,10 +75,45 @@ def check(packet, directory):
                               for c in candidates} for name,keys in frames.items()})
 
 
+def verify_reader_exports(packet, exports, reader_dir):
+    sources = {}
+    for batch in range(1, 4):
+        _, rows = read(packet / f"independente_lote_{batch:02}.tsv")
+        sources.update(rows)
+    decisions = load_export(exports / "decisions.tsv")
+    checks = {}
+    for reader in ("A", "B"):
+        path = reader_dir / f"independent-{reader.lower()}.tsv"
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        if (len(rows) != len(sources) or {row["id"] for row in rows} != sources.keys()
+                or any(None in row or None in row.values() for row in rows)):
+            raise ValueError(f"Invalid original reader {reader} export")
+        counts = Counter(label_mismatches=0, source_mismatches=0,
+                         missing_criticism_evidence=0, missing_uncertainty=0)
+        for row in rows:
+            key = row["id"]
+            counts["source_mismatches"] += any(row[field] != sources[key][field] for field in SOURCES)
+            for candidate in ("lula", "bolsonaro"):
+                prefix = candidate + "_"
+                label = row[prefix+"rotulo"].strip()
+                counts["label_mismatches"] += label != decisions[key,candidate][f"original_{reader}"]
+                counts["missing_criticism_evidence"] += (
+                    label == LABELS[2] and not row[prefix+"evidencia_critica"].strip())
+                counts["missing_uncertainty"] += (
+                    label == LABELS[3] and not row[prefix+"incerteza"].strip())
+        checks[reader] = dict(items=len(rows), labels=2*len(rows), **counts)
+    return checks
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet",type=Path)
     parser.add_argument("exports",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--reader-dir", type=Path)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(check(args.packet,args.exports),indent=2,ensure_ascii=False)+"\n")
+    result = check(args.packet,args.exports)
+    if args.reader_dir:
+        result["original_reader_checks"] = verify_reader_exports(args.packet,args.exports,args.reader_dir)
+    args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
