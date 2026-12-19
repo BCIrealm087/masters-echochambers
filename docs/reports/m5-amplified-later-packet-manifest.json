@@ -1,0 +1,109 @@
+{
+  "evidence_sha256": {
+    "discovery": "8ba0564be0f5cde1e9d3ba25f5acb9a72f211a44a57b8eafdf0e116c9a4ffa9a",
+    "later": "6e2d1c69a2ec82bbfe4ada43e04e439b5d1cce7a6ace18fe4a017079c1f5eeaa"
+  },
+  "previous_evidence_sha256": {
+    "discovery": "cd95efa48d12f334ce9c6be0d8847e0518aac3be1646ace946f78d010909e861",
+    "later": "98b7ebe11a7fb3219d9b4ab6a2470ec8f0d4b0441ab4254db8e60bafbd4a0559"
+  },
+  "allocation": [
+    {
+      "sharing": "0 only",
+      "band": "100+",
+      "population": 1839,
+      "draw": 42
+    },
+    {
+      "sharing": "0 only",
+      "band": "10\u201399",
+      "population": 9495,
+      "draw": 22
+    },
+    {
+      "sharing": "0 only",
+      "band": "1\u20139",
+      "population": 76597,
+      "draw": 101
+    },
+    {
+      "sharing": "3 only",
+      "band": "100+",
+      "population": 1281,
+      "draw": 51
+    },
+    {
+      "sharing": "3 only",
+      "band": "10\u201399",
+      "population": 5433,
+      "draw": 20
+    },
+    {
+      "sharing": "3 only",
+      "band": "1\u20139",
+      "population": 45705,
+      "draw": 97
+    },
+    {
+      "sharing": "shared",
+      "band": "100+",
+      "population": 1959,
+      "draw": 167
+    },
+    {
+      "sharing": "shared",
+      "band": "10\u201399",
+      "population": 1753,
+      "draw": 20
+    },
+    {
+      "sharing": "shared",
+      "band": "1\u20139",
+      "population": 1478,
+      "draw": 20
+    }
+  ],
+  "denominators": {
+    "originals_0": 104200,
+    "originals_3": 59285,
+    "events_0": 2553253,
+    "events_3": 2189588,
+    "fresh_originals_0": 93181,
+    "fresh_originals_3": 57669,
+    "fresh_events_0": 2315200,
+    "fresh_events_3": 2016034
+  },
+  "certainty": {
+    "originals": 60,
+    "events_0": 255338,
+    "events_3": 250615,
+    "originals_0": 60,
+    "originals_3": 60
+  },
+  "design": "amplified-later-v1",
+  "seed": "20261218-m5-amplified-later-v1",
+  "batches": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "protocol_sha256": "fd929876faaa5963a4f808cad48aa6708d16dd0d49da3389fb0c1a6d134996bd",
+  "planning_sha256": "c72420ceb63c303b843bd8d24900babbd095e1341854f8846fd56e11873310c5",
+  "raw_requested_ids": 723,
+  "displayed_contexts": 132,
+  "repeat_digest_clusters": 1,
+  "reader_file_sha256": {
+    "LEIA-ME.md": "15ce13bcfe14957951e77f3f483465386188c003e0b74b0449cb0d4e83e69ea2",
+    "manual.md": "0fd7e0bca502307f4cb54e6ade296c99f07bbfdc14d9afb621207a0c2970a3d8",
+    "adendo.md": "76f6e8c59c346606abbe313e2b3b78c496cc05aab1996311310eb9cd998d8d5e",
+    "independente_lote_01.tsv": "32e8762e34333423b5336a82ada71e984790bc0a3f94302c2ddca834ee38e99b",
+    "independente_lote_02.tsv": "61952575d6e5ff81290ddbb8350fa9aa2f66fae451e0af74b5cb8025cc32402f",
+    "independente_lote_03.tsv": "8475abfc3f35863d8e919200f304846e999aa04193252f1b1d8f813c3f95b1f9",
+    "independente_lote_04.tsv": "3e7d960f75cf84e85a38c601fd9a913f8a4c502aa06bb222237cdea3358c09dc",
+    "independente_lote_05.tsv": "81a6ec39371e958c9843a25ba2946e57a14145e1e6c127497f9ffd6d0a73d1d8",
+    "independente_lote_06.tsv": "afdaab1c9f0b44d560ab2ee9b177950a4fbbac5dbd184f5fed081463f721a26c"
+  }
+}
