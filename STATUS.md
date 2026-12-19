@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-12-18.
+Last updated 2026-12-19.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Freeze the later-window amplified protocol](docs/reports/m5-amplified-later-protocol.md) | Complete. Next build and verify the private evaluation packet. |
+| M5 · Text coverage and attribution | [Build the later-window amplified packets](docs/reports/m5-amplified-later-packet.md) | Rebuilding the audited evidence. Packet construction and verification pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -75,6 +75,8 @@ Last updated 2026-12-18.
 **Amplified reliability handoff, 2026-12-18.** Both consolidated M18 reader exports matched the frozen packet and all 1,080 pre-adjudication labels in M19. The [verified agreement](docs/reports/m5-amplified-m19-intake.md#verification-against-the-original-reader-exports) supports drafting the later-window protocol, with a fresh reliability check before pooling later judgments.
 
 **Later amplified protocol freeze, 2026-12-18.** Refreshed the prior-use inventory after the discovery reliability packet and froze the [600-original design](docs/reports/m5-amplified-later-protocol.md) before drawing IDs or opening evaluation outcomes. The plan combines a 60-original certainty stratum with 540 probability selections and defines separate breadth and volume contrasts, full-frame missingness bounds and a later reliability gate.
+
+**Later amplified packet build started, 2026-12-19.** Rebuilding private coverage from the frozen ledgers and preparing separate reader and coordinator materials. Complete after reproducing the frozen selection, verifying source text and writer attribution, and checking the role-specific archives. [Build record](docs/reports/m5-amplified-later-packet.md)
 
 ## M4 · Distinct-item circulation and prior contact
 

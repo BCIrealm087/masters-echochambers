@@ -9,17 +9,20 @@ import duckdb
 
 from m2_repost_coverage import rows
 from m3_reference_score import atomic_json, digest
-from m5_audit_amplified_sources import audit
+from m5_audit_amplified_sources import audit, verify_rebuild
 
 REPORTS = Path(__file__).resolve().parents[1] / "docs" / "reports"
 
 
-def plan(db, discovery, later, packet):
+def plan(db, discovery, later, packet, *, rebuilt=False):
     # Work from the same two evidence snapshots as the source audit.
     archived = json.loads((REPORTS/"m5-amplified-source-audit.json").read_text())
     inputs = {"discovery":discovery,"later":later}
     if {k:digest(v) for k,v in inputs.items()}!=archived["evidence_sha256"]:
-        raise ValueError("Evidence hashes differ from audited inputs")
+        if not rebuilt:
+            raise ValueError("Evidence hashes differ from audited inputs")
+        verify_rebuild(discovery, "m5-text-coverage-discovery")
+        verify_rebuild(later, "m5-later-window")
     refreshed = audit(db,inputs,packet,include_amplified=True)
     db.execute("""
         CREATE TEMP TABLE certainty AS

@@ -12,12 +12,15 @@ from m5_score_annotation import LABELS, SOURCES, read, summarize
 def review(packet, output):
     items = json.loads((packet / "crosswalk.json").read_text())["items"]
     metadata = {row["packet_key"]: row for row in items}
+    manifest = json.loads((packet / "manifest.json").read_text())
+    later = manifest.get("design") == "amplified-later-v1"
+    sizes = (100,) * 6 if later else (90,) * 3
     baseline = {}
     readers = {name: {} for name in ("A", "B")}
-    for batch in range(1, 4):
+    for batch, size in enumerate(sizes, start=1):
         stem = f"independente_lote_{batch:02}"
         header, source = read(packet / f"{stem}.tsv")
-        if len(source) != 90 or source.keys() & baseline.keys():
+        if len(source) != size or source.keys() & baseline.keys():
             raise ValueError(f"Lote {batch}: quadro original inválido")
         baseline.update(source)
         for name, ratings in readers.items():
@@ -31,16 +34,23 @@ def review(packet, output):
                     raise ValueError(f"Lote {batch}, leitor {name}: rótulo vazio ou inválido")
             ratings.update(submitted)
 
-    if baseline.keys() != metadata.keys() or len(items) != 270:
+    if baseline.keys() != metadata.keys() or len(items) != sum(sizes):
         raise ValueError("Crosswalk incompatível com os lotes")
-    cells = Counter((row["sharing"], row["band"]) for row in items)
-    if len(cells) != 9 or set(cells.values()) != {30}:
+    probability = [row for row in items if not row.get("certainty", False)]
+    cells = Counter((row["sharing"], row["band"]) for row in probability)
+    expected = ({(row["sharing"], row["band"]): row["draw"] for row in manifest["allocation"]}
+                if later else {cell:30 for cell in cells})
+    if len(cells) != 9 or cells != expected or (later and len(probability)!=540):
         raise ValueError("Alocação incompatível com o protocolo")
     paired = tuple(readers.values())
-    frames = {"balanced": set(baseline)}
+    frames = {"evaluation" if later else "balanced": set(baseline)}
+    if later:
+        frames["certainty"] = {key for key,row in metadata.items() if row["certainty"]}
+        frames["probability"] = set(baseline) - frames["certainty"]
     for sharing, band in sorted(cells):
         frames[f"{sharing} / {band}"] = {
             key for key, row in metadata.items() if (row["sharing"], row["band"]) == (sharing, band)
+            and not row.get("certainty", False)
         }
     scores = {
         frame: {candidate: summarize(keys, candidate, paired, lambda key: metadata[key]["body_digest"])
