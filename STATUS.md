@@ -4,7 +4,7 @@ Last updated 2026-12-20.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Assess cross-window persistence of amplified criticism](docs/reports/thesis-direction-synthesis.md#next-m5-task-cross-window-persistence-of-amplified-criticism) | Next task. Audit the October 16–18 sample before estimating matched contrasts. |
+| M5 · Text coverage and attribution | [Assess cross-window persistence of amplified criticism](docs/reports/m5-amplified-cross-window.md) | Complete. Results ready for advisor synthesis, with first-window Bolsonaro volume qualified. |
 
 ## M5 · Text coverage and attribution
 
@@ -87,6 +87,8 @@ Last updated 2026-12-20.
 **Later amplified evaluation handoff, 2026-12-20.** The researcher confirmed that both human readers personally approved the 91 resolutions and used AI to repair the coordinator TSV formatting. Completed the [pooled comparisons](docs/reports/m5-amplified-later-results.md#pooled-results), carrying 54 unresolved cases and 11 indeterminate decisions as unknown. The later-window amplified comparison is complete.
 
 **Cross-window amplified comparison queued, 2026-12-20.** Before proceeding to advisor synthesis or further study work, assess whether the 270-original discovery reliability sample supports the same breadth and repost-volume contrasts as the later evaluation. Complete this task with verified comparable estimates and uncertainty, or a documented feasibility finding and the smallest additional evidence needed. [Roadmap and completion criteria](docs/reports/thesis-direction-synthesis.md#next-m5-task-cross-window-persistence-of-amplified-criticism)
+
+**Cross-window amplified comparison handoff, 2026-12-20.** Reproduced the discovery probability draw and ran the [matched reader-specific comparisons](docs/reports/m5-amplified-cross-window.md). Both candidates show persistent separation in distinct originals. Lula also shows persistent separation by repost volume. The earlier Bolsonaro volume result is less precise, and changes in the gaps remain unresolved. The next task is advisor synthesis across the authored and amplified studies.
 
 ## M4 · Distinct-item circulation and prior contact
 

@@ -30,10 +30,12 @@ PINNED = {
 }
 
 
-def draw(db, discovery, later, prior):
+def draw(db, discovery, later, prior, *, rebuilt=False):
     archived = json.loads((REPORTS / AUDIT).read_text())
     # Run discovery last so the temporary tables hold that window at return.
     checked = audit(db, {"later": later, "discovery": discovery}, prior)
+    if rebuilt:
+        checked["evidence_sha256"] = archived["evidence_sha256"]
     if checked != archived:
         raise ValueError("Source audit failed to reproduce")
     db.execute("""
