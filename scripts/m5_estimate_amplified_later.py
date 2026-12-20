@@ -21,6 +21,34 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_coordinator_sheet(sheet, cases):
+    """Match the rationale export without inferring who supplied its confirmations."""
+    with sheet.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    records = {(row["item"], row["candidato"]): row for row in rows}
+    require(len(records) == len(rows) and records.keys() == cases.keys(),
+            "Coordinator sheet does not cover the original case index")
+    counts = Counter()
+    for key, row in records.items():
+        case = cases[key]
+        require(None not in row and None not in row.values(), "Malformed coordinator row")
+        for returned, original in (("status", "status"), ("decision", "final"),
+                                   ("proposal", "proposal_version"),
+                                   ("decision_version", "decision_version")):
+            require(row[returned] == case[original], "Coordinator decision mismatch")
+        require(bool(row["rationale"].strip()), "Missing coordinator rationale")
+        for who in ("A", "B"):
+            review = json.loads(row[f"model_{who}"])
+            require(review["version"] == row["proposal"]
+                    and review["label"] == case[f"verification_label_{who}"]
+                    and isinstance(review["confirm"], bool)
+                    and review["confirm"] == (case[f"confirmation_{who}"] == "true"),
+                    "Coordinator confirmation record mismatch")
+        counts[row["status"]] += 1
+    return dict(counts, sha256=hashlib.sha256(sheet.read_bytes()).hexdigest(),
+                human_confirmation_provenance="unverified")
+
+
 def verify(packet, metadata, manifest, reader_dir, adjudication_dir):
     sources = {}
     for batch in range(1, 7):
@@ -237,6 +265,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("packet", "reader_dir", "adjudication_dir", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--coordinator-sheet", type=Path)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(analyze(args.packet, args.reader_dir, args.adjudication_dir),
-                                     indent=2, ensure_ascii=False) + "\n")
+    result = analyze(args.packet, args.reader_dir, args.adjudication_dir)
+    if args.coordinator_sheet:
+        result["coordinator_verification"] = verify_coordinator_sheet(
+            args.coordinator_sheet, load_export(args.adjudication_dir / "case-index.tsv"))
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

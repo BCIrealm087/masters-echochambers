@@ -4,7 +4,7 @@ Last updated 2026-12-20.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Verify and analyze the later-window amplified returns](docs/reports/m5-amplified-later-results.md) | Independent comparisons complete. Pooling review awaits written decision rationales. |
+| M5 · Text coverage and attribution | [Verify and analyze the later-window amplified returns](docs/reports/m5-amplified-later-results.md) | Independent comparisons complete. Rationales and decision records reconciled. Human confirmation provenance pending. |
 
 ## M5 · Text coverage and attribution
 
@@ -81,6 +81,8 @@ Last updated 2026-12-20.
 **Later amplified packet handoff, 2026-12-19.** The rebuilt evidence reproduced the frozen planning totals. Verified the [600-original reader and coordinator ZIPs](docs/reports/m5-amplified-later-packet.md#verified-handoff) and tested the packaged review utility with synthetic ratings. Both readers can now annotate separate copies of the same six blinded batches.
 
 **Later amplified intake and analysis, 2026-12-20.** Verified both private reader exports and all coordinator rows against the frozen packet. The [independent results](docs/reports/m5-amplified-later-results.md) agree in direction on all four contrasts. Both candidates meet the point reliability gate. Complete the pooling review after verifying the written rationales for the 91 jointly confirmed resolutions.
+
+**Later amplified coordinator intake, 2026-12-20.** Verified the [keyed rationales](docs/reports/m5-amplified-later-results.md#coordinator-sheet-verification) against all 145 cases. The export identifies the review fields as `model_A` and `model_B`. Confirm that the two human readers personally approved the 91 resolutions before using them for the pooled estimates.
 
 ## M4 · Distinct-item circulation and prior contact
 

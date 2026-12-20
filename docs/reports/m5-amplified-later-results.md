@@ -15,7 +15,7 @@ The emails carried the opposite attachments from their subject lines. Intake use
 
 ¹ Originals marked positive by either reader among determinate pairs. Lula has 585 determinate pairs and Bolsonaro 588. The positive-agreement sensitivity uses 2,000 bootstrap draws over 599 exact-body clusters. The point estimates meet the registered gate for both candidates, with both positive-agreement intervals extending below 0.80. Among the 60 certainty originals, positive agreement was 77.8% for Lula and 84.8% for Bolsonaro.
 
-The case index accounts for all 145 disagreements and the outstanding file matches its 54 unresolved rows. The 91 resolved rows have both recorded confirmations. The coordinator exports omit the written rationales required to verify those decisions for pooling. Inverse-probability estimates put about 18.4% of group 3’s fresh repost volume in items with any Lula label disagreement. For Bolsonaro the corresponding figures are 12.2% in group 0 and 15.1% in group 3. These include differences among nonpositive categories. The estimates below use each reader's original labels.
+The case index accounts for all 145 disagreements and the outstanding file matches its 54 unresolved rows. The 91 resolved rows have both recorded confirmations. The first coordinator exports omitted the written rationales. A subsequent sheet supplied them and raised a question about the source of the recorded confirmations. Inverse-probability estimates put about 18.4% of group 3’s fresh repost volume in items with any Lula label disagreement. For Bolsonaro the corresponding figures are 12.2% in group 0 and 15.1% in group 3. These include differences among nonpositive categories. The estimates below use each reader's original labels.
 
 ## Group comparisons
 
@@ -44,7 +44,12 @@ Run the following from the repository root. The private intake folders retain th
 packet=data/local/m5-criticism-annotation/amplified-later
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/m5_estimate_amplified_later.py \
   "$packet" "$packet/submissions/adjudication" "$packet/submissions/independent" \
-  docs/reports/m5-amplified-later-results.json
+  docs/reports/m5-amplified-later-results.json \
+  --coordinator-sheet "$packet/submissions/coordinator/machine-reviewed.tsv"
 ```
 
-To complete the pooling review, recover the coordinator’s deliberation sheet or an equivalent keyed rationale export for the 91 resolutions. Verify the rationale and both confirmations against the decision log and retain the 54 outstanding disagreements as unknown. The independent evidence can already be discussed with the advisor.
+## Coordinator sheet verification
+
+The later email supplied `machine-reviewed.tsv`. Every case matches the previous case index on candidate, proposal version, status, final label and decision version. All 145 cases include a written rationale. The embedded review labels and confirmation flags also match the previous index for both review columns. This includes 91 rows with both flags set and 54 unresolved rows.
+
+The embedded confirmations are stored as `model_A` and `model_B`. Their agreement with the earlier flags verifies consistency across the exports. The protocol requires personal confirmation by both human readers. The origin of the flags remains unverified, so the primary findings continue to use the independent reader files. The 54 unresolved cases remain open in the coordinator record.

@@ -1585,5 +1585,11 @@
     "decisions.tsv": "b35979d675a1f2a4b9b3d66919c98d7c6037e300cec25d81e5150bf510755295",
     "case-index.tsv": "f1449564945f20dea0835ddcc7e84cbc0c0ee00468ba993a0171604fb8ff18d3",
     "outstanding.tsv": "0409f06f7cd493febb2c0a91f43ee726ce1e3142615b4b17b149f89b65c587b1"
+  },
+  "coordinator_verification": {
+    "resolved": 91,
+    "unresolved": 54,
+    "sha256": "6e3415378d9271c3fb761a08f3a466530ffe911d96efdb8943c1c3cf0248eafe",
+    "human_confirmation_provenance": "unverified"
   }
 }
