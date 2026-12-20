@@ -1,10 +1,10 @@
 # Research progress
 
-Last updated 2026-12-19.
+Last updated 2026-12-20.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Build the later-window amplified packets](docs/reports/m5-amplified-later-packet.md) | Both private ZIPs verified. Independent annotation pending. |
+| M5 · Text coverage and attribution | [Verify and analyze the later-window amplified returns](docs/reports/m5-amplified-later-results.md) | Independent comparisons complete. Pooling review awaits written decision rationales. |
 
 ## M5 · Text coverage and attribution
 
@@ -79,6 +79,8 @@ Last updated 2026-12-19.
 **Later amplified packet build started, 2026-12-19.** Rebuilding private coverage from the frozen ledgers and preparing separate reader and coordinator materials. Complete after reproducing the frozen selection, verifying source text and writer attribution, and checking the role-specific archives. [Build record](docs/reports/m5-amplified-later-packet.md)
 
 **Later amplified packet handoff, 2026-12-19.** The rebuilt evidence reproduced the frozen planning totals. Verified the [600-original reader and coordinator ZIPs](docs/reports/m5-amplified-later-packet.md#verified-handoff) and tested the packaged review utility with synthetic ratings. Both readers can now annotate separate copies of the same six blinded batches.
+
+**Later amplified intake and analysis, 2026-12-20.** Verified both private reader exports and all coordinator rows against the frozen packet. The [independent results](docs/reports/m5-amplified-later-results.md) agree in direction on all four contrasts. Both candidates meet the point reliability gate. Complete the pooling review after verifying the written rationales for the 91 jointly confirmed resolutions.
 
 ## M4 · Distinct-item circulation and prior contact
 
