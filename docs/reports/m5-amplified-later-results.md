@@ -2,7 +2,7 @@
 
 **M5 · Later-window evaluation · 2026-12-20**
 
-Across recorded native reposts on October 19–21, 2022 (São Paulo time), both readers found that criticism of Lula appeared in a larger share of group 3’s reposted originals and events. Both found the reverse for criticism of Bolsonaro. The direction survives removal of the 60 highest-volume sampled sources. The size of the Bolsonaro event contrast is more sensitive to whose labels are used. These comparisons describe the criticism expressed or adopted by the original writers whose posts each group amplified. [Frozen protocol](m5-amplified-later-protocol.md) · [Aggregate estimates and diagnostics](m5-amplified-later-results.json)
+Across recorded native reposts on October 19–21, 2022 (São Paulo time), both readers found that criticism of Lula appeared in a larger share of group 3’s reposted originals and events. Both found the reverse for criticism of Bolsonaro. The direction survives removal of the 60 highest-volume sampled sources. The pooled estimates put the event differences at 29.3 percentage points for Lula and 34.7 for Bolsonaro. The size of the Bolsonaro event contrast is more sensitive to whose labels are used. These comparisons describe the criticism expressed or adopted by the original writers whose posts each group amplified. [Frozen protocol](m5-amplified-later-protocol.md) · [Aggregate estimates and diagnostics](m5-amplified-later-results.json)
 
 ## Intake and reliability
 
@@ -15,9 +15,22 @@ The emails carried the opposite attachments from their subject lines. Intake use
 
 ¹ Originals marked positive by either reader among determinate pairs. Lula has 585 determinate pairs and Bolsonaro 588. The positive-agreement sensitivity uses 2,000 bootstrap draws over 599 exact-body clusters. The point estimates meet the registered gate for both candidates, with both positive-agreement intervals extending below 0.80. Among the 60 certainty originals, positive agreement was 77.8% for Lula and 84.8% for Bolsonaro.
 
-The case index accounts for all 145 disagreements and the outstanding file matches its 54 unresolved rows. The 91 resolved rows have both recorded confirmations. The first coordinator exports omitted the written rationales. A subsequent sheet supplied them and raised a question about the source of the recorded confirmations. Inverse-probability estimates put about 18.4% of group 3’s fresh repost volume in items with any Lula label disagreement. For Bolsonaro the corresponding figures are 12.2% in group 0 and 15.1% in group 3. These include differences among nonpositive categories. The estimates below use each reader's original labels.
+The case index accounts for all 145 disagreements and the outstanding file matches its 54 unresolved rows. The 91 resolved rows have both recorded confirmations. The first coordinator exports omitted the written rationales. A subsequent sheet supplied them and the researcher confirmed that both human readers personally approved the 91 resolutions. Inverse-probability estimates put about 18.4% of group 3’s fresh repost volume in items with any Lula label disagreement. For Bolsonaro the corresponding figures are 12.2% in group 0 and 15.1% in group 3. These include differences among nonpositive categories. The estimates below use each reader's original labels.
 
-## Group comparisons
+## Pooled results
+
+Both candidates met the preregistered point thresholds. The pooled labels use the original agreements and the 91 confirmed decisions. The 54 unresolved cases and the 11 decisions labeled indeterminate are unknown for estimation. Group percentages are among determinate labels. Contrasts are group 0 minus group 3 in percentage points.
+
+| Candidate | Measure | Group 0 | Group 3 | Contrast (98.75% interval) | Full-frame bounds |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Lula | Breadth | 0.7% | 38.6% | -37.9 (-48.6 to -27.2) | -44.1 to -22.0 |
+| Lula | Volume | 0.4% | 29.7% | -29.3 (-40.6 to -18.0) | -39.7 to -14.9 |
+| Bolsonaro | Breadth | 45.6% | 4.0% | 41.6 (30.0 to 53.2) | 25.5 to 50.8 |
+| Bolsonaro | Volume | 35.3% | 0.6% | 34.7 (24.1 to 45.3) | 18.6 to 44.4 |
+
+Weighted determinate coverage ranges from 92.5% to 99.2% across groups, candidates and measures. The full-frame bounds retain the direction of each contrast, and the separate 98.75% sampling intervals for their endpoints stay on the same side of zero. Removing the 60 certainty originals changes the pooled event contrasts to −28.8 points for Lula and +33.4 for Bolsonaro. The breadth contrasts round to the same estimates. [Aggregate estimates and diagnostics](m5-amplified-later-results.json)
+
+## Independent-reader comparisons
 
 Estimates use inverse inclusion probabilities and give one unit per group original for breadth or one unit per qualifying repost for volume. Group percentages are among determinate labels. All contrasts and bounds in the last three columns are group 0 minus group 3, in percentage points. The 98.75% intervals cover sampling uncertainty for each reader’s four registered contrasts. The full-frame bounds assign unknown labels and out-of-frame material to both extremes. The linked aggregate output gives fresh-frame bounds, endpoint intervals, effective sample sizes and the separate results outside the certainty stratum.
 
@@ -45,11 +58,12 @@ packet=data/local/m5-criticism-annotation/amplified-later
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/m5_estimate_amplified_later.py \
   "$packet" "$packet/submissions/adjudication" "$packet/submissions/independent" \
   docs/reports/m5-amplified-later-results.json \
-  --coordinator-sheet "$packet/submissions/coordinator/machine-reviewed.tsv"
+  --coordinator-sheet "$packet/submissions/coordinator/machine-reviewed.tsv" \
+  --human-confirmations-verified
 ```
 
 ## Coordinator sheet verification
 
 The later email supplied `machine-reviewed.tsv`. Every case matches the previous case index on candidate, proposal version, status, final label and decision version. All 145 cases include a written rationale. The embedded review labels and confirmation flags also match the previous index for both review columns. This includes 91 rows with both flags set and 54 unresolved rows.
 
-The embedded confirmations are stored as `model_A` and `model_B`. Their agreement with the earlier flags verifies consistency across the exports. The protocol requires personal confirmation by both human readers. The origin of the flags remains unverified, so the primary findings continue to use the independent reader files. The 54 unresolved cases remain open in the coordinator record.
+The researcher confirmed that both human readers personally approved the 91 resolutions after discussion. The researcher used AI to repair TSV formatting and reported checking the repaired file against the coordinator’s delivery wherever the original fields could be checked. The `model_A` and `model_B` field names in the repaired file prompted the provenance check. Human authorship of the approvals rests on the researcher’s confirmation. Reconciliation against the earlier export verified case keys, decision fields and confirmation flags. The repaired attachment is preserved privately.

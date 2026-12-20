@@ -190,7 +190,8 @@ def compare(rows, labels, allocation, totals, measure, outside_certainty):
     return dict(groups=groups, contrasts=contrasts)
 
 
-def analyze(packet, reader_dir, adjudication_dir):
+def analyze(packet, reader_dir, adjudication_dir, coordinator_sheet=None,
+            human_confirmations_verified=False):
     manifest = json.loads((packet / "manifest.json").read_text())
     rows = json.loads((packet / "crosswalk.json").read_text())["items"]
     metadata = {r["packet_key"]: r for r in rows}
@@ -214,6 +215,14 @@ def analyze(packet, reader_dir, adjudication_dir):
                                 *reader_dir.glob("independent-*.tsv"),
                                 *(adjudication_dir / name for name in
                                   ("decisions.tsv", "case-index.tsv", "outstanding.tsv"))]})
+    require(coordinator_sheet is not None or not human_confirmations_verified,
+            "Pooling requires a verified coordinator sheet")
+    if coordinator_sheet is not None:
+        verification = verify_coordinator_sheet(
+            coordinator_sheet, load_export(adjudication_dir / "case-index.tsv"))
+        if human_confirmations_verified:
+            verification["human_confirmation_provenance"] = "confirmed by researcher"
+        result["coordinator_verification"] = verification
     for candidate in CANDIDATES:
         field = candidate + "_rotulo"
         reader_labels = {who: {k: r[field] for k, r in data.items()}
@@ -242,7 +251,9 @@ def analyze(packet, reader_dir, adjudication_dir):
                                   and (agreement["negative_agreement"] or 0) >= .80)
         result["agreement"][candidate] = agreement
         result["estimates"][candidate] = {}
-        # Coordinator exports provide confirmations but omit the written case rationales.
+        if agreement["gate_pass"] and human_confirmations_verified:
+            reader_labels["pooled"] = {key: decisions[key, candidate]["final"]
+                                       for key in metadata}
         for who, labels in reader_labels.items():
             result["estimates"][candidate][who] = {}
             for measure in ("originals", "events"):
@@ -266,9 +277,9 @@ if __name__ == "__main__":
     for name in ("packet", "reader_dir", "adjudication_dir", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--coordinator-sheet", type=Path)
+    parser.add_argument("--human-confirmations-verified", action="store_true",
+                        help="Use only after verifying both readers personally confirmed the resolutions")
     args = parser.parse_args()
-    result = analyze(args.packet, args.reader_dir, args.adjudication_dir)
-    if args.coordinator_sheet:
-        result["coordinator_verification"] = verify_coordinator_sheet(
-            args.coordinator_sheet, load_export(args.adjudication_dir / "case-index.tsv"))
+    result = analyze(args.packet, args.reader_dir, args.adjudication_dir,
+                     args.coordinator_sheet, args.human_confirmations_verified)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

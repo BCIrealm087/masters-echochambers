@@ -4,7 +4,7 @@ Last updated 2026-12-20.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Verify and analyze the later-window amplified returns](docs/reports/m5-amplified-later-results.md) | Independent comparisons complete. Rationales and decision records reconciled. Human confirmation provenance pending. |
+| M5 · Text coverage and attribution | [Verify and analyze the later-window amplified returns](docs/reports/m5-amplified-later-results.md) | Later-window evaluation complete. Pooled and independent comparisons archived. |
 
 ## M5 · Text coverage and attribution
 
@@ -83,6 +83,8 @@ Last updated 2026-12-20.
 **Later amplified intake and analysis, 2026-12-20.** Verified both private reader exports and all coordinator rows against the frozen packet. The [independent results](docs/reports/m5-amplified-later-results.md) agree in direction on all four contrasts. Both candidates meet the point reliability gate. Complete the pooling review after verifying the written rationales for the 91 jointly confirmed resolutions.
 
 **Later amplified coordinator intake, 2026-12-20.** Verified the [keyed rationales](docs/reports/m5-amplified-later-results.md#coordinator-sheet-verification) against all 145 cases. The export identifies the review fields as `model_A` and `model_B`. Confirm that the two human readers personally approved the 91 resolutions before using them for the pooled estimates.
+
+**Later amplified evaluation handoff, 2026-12-20.** The researcher confirmed that both human readers personally approved the 91 resolutions and used AI to repair the coordinator TSV formatting. Completed the [pooled comparisons](docs/reports/m5-amplified-later-results.md#pooled-results), carrying 54 unresolved cases and 11 indeterminate decisions as unknown. The later-window amplified comparison is complete and ready for advisor synthesis alongside the authored study.
 
 ## M4 · Distinct-item circulation and prior contact
 
