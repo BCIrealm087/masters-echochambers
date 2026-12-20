@@ -4,7 +4,7 @@ Last updated 2026-12-20.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Verify and analyze the later-window amplified returns](docs/reports/m5-amplified-later-results.md) | Later-window evaluation complete. Pooled and independent comparisons archived. |
+| M5 · Text coverage and attribution | [Assess cross-window persistence of amplified criticism](docs/reports/thesis-direction-synthesis.md#next-m5-task-cross-window-persistence-of-amplified-criticism) | Next task. Audit the October 16–18 sample before estimating matched contrasts. |
 
 ## M5 · Text coverage and attribution
 
@@ -84,7 +84,9 @@ Last updated 2026-12-20.
 
 **Later amplified coordinator intake, 2026-12-20.** Verified the [keyed rationales](docs/reports/m5-amplified-later-results.md#coordinator-sheet-verification) against all 145 cases. The export identifies the review fields as `model_A` and `model_B`. Confirm that the two human readers personally approved the 91 resolutions before using them for the pooled estimates.
 
-**Later amplified evaluation handoff, 2026-12-20.** The researcher confirmed that both human readers personally approved the 91 resolutions and used AI to repair the coordinator TSV formatting. Completed the [pooled comparisons](docs/reports/m5-amplified-later-results.md#pooled-results), carrying 54 unresolved cases and 11 indeterminate decisions as unknown. The later-window amplified comparison is complete and ready for advisor synthesis alongside the authored study.
+**Later amplified evaluation handoff, 2026-12-20.** The researcher confirmed that both human readers personally approved the 91 resolutions and used AI to repair the coordinator TSV formatting. Completed the [pooled comparisons](docs/reports/m5-amplified-later-results.md#pooled-results), carrying 54 unresolved cases and 11 indeterminate decisions as unknown. The later-window amplified comparison is complete.
+
+**Cross-window amplified comparison queued, 2026-12-20.** Before proceeding to advisor synthesis or further study work, assess whether the 270-original discovery reliability sample supports the same breadth and repost-volume contrasts as the later evaluation. Complete this task with verified comparable estimates and uncertainty, or a documented feasibility finding and the smallest additional evidence needed. [Roadmap and completion criteria](docs/reports/thesis-direction-synthesis.md#next-m5-task-cross-window-persistence-of-amplified-criticism)
 
 ## M4 · Distinct-item circulation and prior contact
 
