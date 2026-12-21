@@ -1,0 +1,214 @@
+{
+  "window": [
+    "2022-10-22",
+    "2022-10-25"
+  ],
+  "training_profile_window": [
+    "2022-10-16",
+    "2022-10-22"
+  ],
+  "duckdb": "1.5.6",
+  "threads": 4,
+  "totals": [
+    {
+      "date": "2022-10-22",
+      "membership": "Bolsonaro only",
+      "reposts": 985782,
+      "copies": 985782,
+      "resolved": 984586,
+      "assigned_sharer": 891403,
+      "eligible": 887358,
+      "known_author": 863558,
+      "common_one": 622732,
+      "common_three": 473061,
+      "common_three_unseen": 200922
+    },
+    {
+      "date": "2022-10-22",
+      "membership": "Lula only",
+      "reposts": 335984,
+      "copies": 335984,
+      "resolved": 335254,
+      "assigned_sharer": 306265,
+      "eligible": 304422,
+      "known_author": 291144,
+      "common_one": 213318,
+      "common_three": 164924,
+      "common_three_unseen": 80860
+    },
+    {
+      "date": "2022-10-22",
+      "membership": "both",
+      "reposts": 166686,
+      "copies": 333372,
+      "resolved": 166608,
+      "assigned_sharer": 152956,
+      "eligible": 152343,
+      "known_author": 150464,
+      "common_one": 109184,
+      "common_three": 83787,
+      "common_three_unseen": 35212
+    },
+    {
+      "date": "2022-10-22",
+      "membership": null,
+      "reposts": 1488452,
+      "copies": 1655138,
+      "resolved": 1486448,
+      "assigned_sharer": 1350624,
+      "eligible": 1344123,
+      "known_author": 1305166,
+      "common_one": 945234,
+      "common_three": 721772,
+      "common_three_unseen": 316994
+    },
+    {
+      "date": "2022-10-23",
+      "membership": "Bolsonaro only",
+      "reposts": 1239058,
+      "copies": 1239058,
+      "resolved": 1235726,
+      "assigned_sharer": 1120637,
+      "eligible": 1115276,
+      "known_author": 1082343,
+      "common_one": 770258,
+      "common_three": 575904,
+      "common_three_unseen": 245787
+    },
+    {
+      "date": "2022-10-23",
+      "membership": "Lula only",
+      "reposts": 396835,
+      "copies": 396835,
+      "resolved": 395593,
+      "assigned_sharer": 360644,
+      "eligible": 358121,
+      "known_author": 329657,
+      "common_one": 243610,
+      "common_three": 184938,
+      "common_three_unseen": 91893
+    },
+    {
+      "date": "2022-10-23",
+      "membership": "both",
+      "reposts": 153997,
+      "copies": 307994,
+      "resolved": 153809,
+      "assigned_sharer": 139396,
+      "eligible": 138877,
+      "known_author": 136279,
+      "common_one": 97281,
+      "common_three": 73054,
+      "common_three_unseen": 33526
+    },
+    {
+      "date": "2022-10-23",
+      "membership": null,
+      "reposts": 1789890,
+      "copies": 1943887,
+      "resolved": 1785128,
+      "assigned_sharer": 1620677,
+      "eligible": 1612274,
+      "known_author": 1548279,
+      "common_one": 1111149,
+      "common_three": 833896,
+      "common_three_unseen": 371206
+    },
+    {
+      "date": "2022-10-24",
+      "membership": "Bolsonaro only",
+      "reposts": 1181439,
+      "copies": 1181439,
+      "resolved": 1178742,
+      "assigned_sharer": 1059210,
+      "eligible": 1054595,
+      "known_author": 1022660,
+      "common_one": 732012,
+      "common_three": 552586,
+      "common_three_unseen": 246868
+    },
+    {
+      "date": "2022-10-24",
+      "membership": "Lula only",
+      "reposts": 465099,
+      "copies": 465099,
+      "resolved": 464044,
+      "assigned_sharer": 414406,
+      "eligible": 412278,
+      "known_author": 388883,
+      "common_one": 278451,
+      "common_three": 207901,
+      "common_three_unseen": 97450
+    },
+    {
+      "date": "2022-10-24",
+      "membership": "both",
+      "reposts": 276578,
+      "copies": 553156,
+      "resolved": 276467,
+      "assigned_sharer": 251049,
+      "eligible": 250463,
+      "known_author": 247111,
+      "common_one": 178977,
+      "common_three": 135932,
+      "common_three_unseen": 59838
+    },
+    {
+      "date": "2022-10-24",
+      "membership": null,
+      "reposts": 1923116,
+      "copies": 2199694,
+      "resolved": 1919253,
+      "assigned_sharer": 1724665,
+      "eligible": 1717336,
+      "known_author": 1658654,
+      "common_one": 1189440,
+      "common_three": 896419,
+      "common_three_unseen": 404156
+    },
+    {
+      "date": null,
+      "membership": null,
+      "reposts": 5201458,
+      "copies": 5798719,
+      "resolved": 5190829,
+      "assigned_sharer": 4695966,
+      "eligible": 4673733,
+      "known_author": 4512099,
+      "common_one": 3245823,
+      "common_three": 2452087,
+      "common_three_unseen": 1092356
+    }
+  ],
+  "focal": [
+    {
+      "group_id": 0,
+      "eligible": 2867837,
+      "common_three": 1594716,
+      "matched_sharers": 59283,
+      "matched_authors": 16632,
+      "common_three_unseen": 703714
+    },
+    {
+      "group_id": 3,
+      "eligible": 1780860,
+      "common_three": 850012,
+      "matched_sharers": 35184,
+      "matched_authors": 9624,
+      "common_three_unseen": 383516
+    }
+  ],
+  "prior_author_support": {
+    "known_authors": 107876,
+    "profile_one": 105932,
+    "profile_three": 80962
+  },
+  "sha256": {
+    "discovery_evidence": "8ba0564be0f5cde1e9d3ba25f5acb9a72f211a44a57b8eafdf0e116c9a4ffa9a",
+    "development_evidence": "6e2d1c69a2ec82bbfe4ada43e04e439b5d1cce7a6ace18fe4a017079c1f5eeaa",
+    "holdout_ledger": "1863b0d0d87d586033c98b15c6af291bf9aeed25df0b3d45388f4424d5d03828",
+    "accounts": "8fc97d044b492e7c81922219aa5d84a0171570d4bc671a0623c55e7392fa5e59",
+    "labels": "0f53ca34a1ed5b0a9142bb3679eeca3ea0be3932de20d439d20ce3e18c0ca679"
+  },
+  "seconds": 128.91928024200024
+}

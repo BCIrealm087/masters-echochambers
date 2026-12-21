@@ -56,3 +56,7 @@ Compare October 16–18 with October 19–21, 2022 by São Paulo repost date. As
 3. Where supported, estimate group 0 minus group 3 for each candidate and measure, counting distinct originals once for breadth and weighting by repost counts for volume. Compare the directions and gap sizes using design-based uncertainty and bounds for unknown labels and unavailable material. Distinguish persistence in direction from evidence that a gap changed. If a like-for-like comparison is infeasible, document which contrasts remain supportable and what additional sampling or labeling would resolve the rest.
 
 Further labeling for first-window Bolsonaro repost volume is deferred. Revisit if the thesis needs a firmer claim about persistence by volume for both candidates. [Arguments and conditions for revisiting](m5-amplified-annotation-follow-up.md)
+
+## M6 language-prediction readiness
+
+The [readiness audit](m6-language-prediction-readiness.md) identifies October 22–24 as the candidate evaluation reserve. Use earlier material for a matched development benchmark and freeze the comparison, feature rules and computational plan before scoring the reserve.

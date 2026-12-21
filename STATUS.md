@@ -4,7 +4,11 @@ Last updated 2026-12-21.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M5 · Text coverage and attribution | [Synthesize M3–M5 findings for the advisor](docs/reports/m5-advisor-synthesis.md) | Complete. Report and shareable figures ready for advisor review. |
+| M6 · Language and repost prediction | [Benchmark the matched source-choice models on development actions](docs/reports/m6-language-prediction-readiness.md#matched-development-comparison) | Readiness audit complete. October 22–24 reserved from scoring. |
+
+## M6 · Language and repost prediction
+
+**Readiness handoff, 2026-12-21.** The [outcome-blind audit](docs/reports/m6-language-prediction-readiness.md) identified October 22–24 as the candidate reserve and 2,452,087 eligible actions with a known author and at least three earlier qualifying posts for both endpoints. The next task is a development-only matched benchmark. Complete it after verifying feature provenance, candidate normalization, topic and stance controls, computation cost and a score-ready protocol. Keep the reserve closed to prediction scoring until the protocol is frozen.
 
 ## M5 · Text coverage and attribution
 
