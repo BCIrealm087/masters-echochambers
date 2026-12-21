@@ -8,6 +8,8 @@ Last updated 2026-12-21.
 
 ## M6 · Language and repost prediction
 
+**Article handoff, 2026-12-21.** The [research article](README.md) brings the network, circulation and political language findings together for computer science and political science readers. The [update protocol](readme-protocol) makes article review part of future research handoffs. The active research task is the development benchmark.
+
 **Readiness handoff, 2026-12-21.** The [outcome-blind audit](docs/reports/m6-language-prediction-readiness.md) identified October 22–24 as the candidate reserve and 2,452,087 eligible actions with a known author and at least three earlier qualifying posts for both endpoints. The next task is a development-only matched benchmark. Complete it after verifying feature provenance, candidate normalization, topic and stance controls, computation cost and a score-ready protocol. Keep the reserve closed to prediction scoring until the protocol is frozen.
 
 ## M5 · Text coverage and attribution

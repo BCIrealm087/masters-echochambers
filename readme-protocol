@@ -1,0 +1,56 @@
+# Maintaining the research article in README.md
+
+The front page is a short scientific article for computer scientists and political scientists. A reader arriving from a colleague's link should be able to describe the finding, explain how it was tested, identify the strongest competing interpretation and find the underlying evidence.
+
+## When to run this procedure
+
+At each research handoff, apply this procedure before committing the work. AGENTS.md makes the check part of the assistant's normal workflow. Also run it on a direct request to refresh the article. Use the repository root as the working directory.
+
+1. Read STATUS.md, README.md and the current study plan. Inspect the working changes and the research history since the last article revision. These commands help recover changes from earlier sessions.
+
+   git log -1 --format='%h %cs %s' -- README.md
+   git log --oneline "$(git log -1 --format=%H -- README.md)"..HEAD -- STATUS.md docs/reports docs/figures scripts
+   git status --short
+
+2. Ask whether the evidence changes the question, population, design, estimate, uncertainty, interpretation, figure or future direction presented to readers. Update the article in the same handoff if any answer changes. A correction to a denominator or a failed robustness check can matter as much as a new result. Routine setup, delivery, speedups and interim job status belong in the research record. If the article already reflects the evidence, skip the edit.
+3. Use the latest dated report for each affected result, its governing protocol and its aggregate output. Follow corrections and superseding reports from STATUS.md. Work from shareable evidence. Keep the reserved evaluation interval closed during editorial work.
+
+## Build the evidence before writing
+
+For each affected claim, make a temporary note of the question, source path and field, dates and timezone, population, unit, denominator, weighting, comparison, uncertainty and main limitation. Compare the report with the aggregate, including any plotted values. Recompute percentages and differences from unrounded values. Check the sign and whether the quantity is a percent, percentage-point difference or log score. Where a file contains subtotals, use a single aggregation level. For example, the coverage audit includes both day-by-query counts and a grand total. Resolve conflicting versions at the source or narrow the claim to what can be verified.
+
+The following entry points identify distinct kinds of evidence. Follow their links to the protocols and numerical records. Refresh this map when paths move or another analysis becomes central.
+
+- docs/prior-study.md and docs/reports/reflexive-report-8.md give the historical baseline and criteria for an echo-chamber interpretation.
+- docs/reports/m2-repost-coverage-audit.md and docs/reports/m3-discovery-implementation.md define the observed population, action clock, exclusions and account graph.
+- docs/reports/m3-holdout-first-review.md and m3-holdout-second-review.md give the matched comparison, prediction benchmarks and sensitivity results. Check the candidate author set and the strongest simple comparator.
+- docs/reports/m4-item-overlap-holdout.md gives the primary date reference and the date-and-query sensitivity. Distinguish the two groups' union of posts from account–post links across all assigned sharers.
+- docs/reports/m5-authored-main-results.md, m5-amplified-later-results.md and m5-amplified-cross-window.md distinguish writer, original and event weights. Preserve separate reader results where required, the treatment of unknown labels and the retrospective status of the first-window comparison.
+- docs/reports/m6-language-prediction-readiness.md gives coverage for a proposed test. Replace planning language with findings only when the corresponding evaluation has been reported. Check that both models use the same actions and candidate authors and that features precede the cutoff.
+
+## Write for two disciplines
+
+Lead with a concrete puzzle and answer it in a short abstract. Give enough Brazilian election context to explain why the question matters. Situate the contribution against the prior study and a few directly relevant sources. Use a single descriptive title and informative section headings. Write in English, preserving meaningful Portuguese terms with a brief gloss.
+
+Organize by scientific question. Introduce the observation behind each term before relying on it. Explain what a node and a directed edge mean, how groups were learned, which observations tested them and what a reference comparison holds fixed. Translate model scores into what the model predicted. Explain what evidence connects group membership to political expression and whose voice a label describes.
+
+Prefer a compact table for exact comparisons and a figure for a pattern the reader can see. Supply units, dates, population and direction. Include a short caption and meaningful alt text. Link to the report for uncertainty, alternatives and reproduction. Distinguish uncertainty from sampling, missing material and disagreement. Preserve an inconvenient result when it limits the central inference.
+
+End with what the findings imply, a plausible alternative explanation and the next question that would distinguish them. Keep proposed work in the future tense. Limit claims to the observed setting. Approval, audience exposure, trust and causal effects need their own measurements.
+
+Aim for about 800–1,200 words of article text. Replace outdated prose and compress older methods as results accumulate. Keep administrative history, milestone codes, local commands and logistics in the linked records. Use a small closing guide to the evidence, figures, code and research record. Use relative links for project material and stable publication links for outside scholarship.
+
+## Refresh the page figure
+
+The comparison in docs/figures/shared-originals.png uses the public aggregate in docs/reports/m4-item-overlap-holdout-observed.json. When those data or the figure change, run the following from the root with Matplotlib 3.10.8.
+
+    python3 scripts/readme_figure.py
+
+Check overlap divided by union for the upper bar and binary_edges_to_shared_items divided by binary_edges for the lower bar. Update the abstract, caption, alt text and any rounded values together. Inspect both denominators even if only one percentage moves.
+
+## Check and publish
+
+- Read the article from the first line as a new reader. Can a political scientist explain the comparison without learning the software? Can a computer scientist reconstruct the split and distinguish discovery, evaluation and exploratory reuse? Make the prose carry the argument even if the reader skips the images.
+- Check the abstract, captions, table and discussion against one another. If a number changes, search the article for the old value, its rounded forms and related conclusions. Regenerate an affected plot with its documented script and inspect the rendered image. Check that link destinations and heading anchors exist in the checkout. Confirm the tracked files include every local asset.
+- Render as GitHub Flavored Markdown and inspect desktop and narrow layouts. Check heading rhythm, abbreviations, table widths, figure legibility and link labels. Put essential quantities in text as well as in graphics. Check the diff for unsupported superlatives, copied post text, identifiers, credentials and private paths.
+- Run git diff --check and git diff --cached --check. Record a dated handoff in STATUS.md, preserving the active scientific task. Commit the verified changes with their evidence under AGENTS.md. Report what changed and any unresolved verification limits. Leave preview files and working notes outside the repository.
