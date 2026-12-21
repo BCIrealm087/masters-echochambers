@@ -90,7 +90,7 @@ Last updated 2026-12-21.
 
 **Cross-window amplified comparison handoff, 2026-12-20.** Reproduced the discovery probability draw and ran the [matched reader-specific comparisons](docs/reports/m5-amplified-cross-window.md). Both candidates show persistent separation in distinct originals. Lula also shows persistent separation by repost volume. The earlier Bolsonaro volume result is less precise, and changes in the gaps remain unresolved. The next task is advisor synthesis across the authored and amplified studies.
 
-**Advisor synthesis handoff, 2026-12-21.** Archived the [M3–M5 synthesis](docs/reports/m5-advisor-synthesis.md) and [supervisor figures](docs/figures/m5-supervisor/README.md) covering structural reposting, authored criticism and amplification across both windows. The open advisor decision is whether tighter first-window Bolsonaro volume precision warrants additional labels.
+**Advisor synthesis handoff, 2026-12-21.** Archived the [M3–M5 synthesis](docs/reports/m5-advisor-synthesis.md) and [supervisor figures](docs/figures/m5-supervisor/README.md) covering structural reposting, authored criticism and amplification across both windows. Additional labeling for first-window Bolsonaro repost volume is deferred. The [decision record](docs/reports/m5-amplified-annotation-follow-up.md) archives the literature and conditions for reconsidering after advisor review.
 
 ## M4 · Distinct-item circulation and prior contact
 
