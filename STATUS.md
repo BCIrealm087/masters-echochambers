@@ -4,13 +4,15 @@ Last updated 2026-12-21.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M6 · Language and repost prediction | [Benchmark the matched source-choice models on development actions](docs/reports/m6-language-prediction-readiness.md#matched-development-comparison) | Readiness audit complete. October 22–24 reserved from scoring. |
+| M6 · Language and repost prediction | [Validate language controls and refine the matched comparison](docs/reports/m6-development-benchmark.md#decision-before-opening-the-reserve) | First development benchmark complete. October 22–24 reserved from scoring. |
 
 ## M6 · Language and repost prediction
 
 **Article handoff, 2026-12-21.** The [research article](README.md) brings the network, circulation and political language findings together for computer science and political science readers. The [update protocol](readme-protocol) runs only on explicit request. The active research task is the development benchmark.
 
 **Readiness handoff, 2026-12-21.** The [outcome-blind audit](docs/reports/m6-language-prediction-readiness.md) identified October 22–24 as the candidate reserve and 2,452,087 eligible actions with a known author and at least three earlier qualifying posts for both endpoints. The next task is a development-only matched benchmark. Complete it after verifying feature provenance, candidate normalization, topic and stance controls, computation cost and a score-ready protocol. Keep the reserve closed to prediction scoring until the protocol is frozen.
+
+**Development benchmark handoff, 2026-12-21.** The [matched benchmark](docs/reports/m6-development-benchmark.md) verified exact normalization on common author support. Bigram similarity improved the October 21 development log score chiefly on familiar ties and high-volume authors. The current topic and stance proxies do not establish a controlled language effect. Validate the controls and refine the comparison in development before freezing a reserve test.
 
 ## M5 · Text coverage and attribution
 

@@ -1,0 +1,422 @@
+{
+  "template": {
+    "fixed_coefficient_one_test_gain": -0.0005576878580764627,
+    "candidate_authors": 77817,
+    "baseline_settings": [
+      0,
+      0,
+      0
+    ],
+    "repertoire_settings": [
+      0,
+      0,
+      0
+    ],
+    "calibration": {
+      "actions": 4096,
+      "sharers": 3480,
+      "mean_gain": 0.0,
+      "clustered_se": 0.0,
+      "baseline": -6.531913978447173,
+      "network": -6.531913978447173
+    },
+    "test": {
+      "actions": 4096,
+      "sharers": 3424,
+      "mean_gain": 0.0,
+      "clustered_se": 0.0,
+      "baseline": -6.776167089941208,
+      "network": -6.776167089941208
+    },
+    "unseen": {
+      "actions": 2062,
+      "sharers": 1919,
+      "mean_gain": 0.0,
+      "clustered_se": 0.0,
+      "baseline": -8.931645666492233,
+      "network": -8.931645666492233
+    },
+    "seen": {
+      "actions": 2034,
+      "sharers": 1733,
+      "mean_gain": 0.0,
+      "clustered_se": 0.0,
+      "baseline": -4.591016241933237,
+      "network": -4.591016241933237
+    },
+    "outside_top_percent": {
+      "actions": 965,
+      "sharers": 904,
+      "mean_gain": 0.0,
+      "clustered_se": 0.0,
+      "baseline": -11.901617768163844,
+      "network": -11.901617768163844
+    },
+    "new_originals": {
+      "actions": 4067,
+      "sharers": 3404,
+      "mean_gain": 0.0,
+      "clustered_se": 0.0,
+      "baseline": -6.781159264768758,
+      "network": -6.781159264768758
+    },
+    "focal": {
+      "0": {
+        "actions": 2634,
+        "sharers": 2148,
+        "mean_gain": 0.0,
+        "clustered_se": 0.0,
+        "baseline": -6.869779707368555,
+        "network": -6.869779707368555
+      },
+      "3": {
+        "actions": 1450,
+        "sharers": 1264,
+        "mean_gain": 0.0,
+        "clustered_se": 0.0,
+        "baseline": -6.574897203539722,
+        "network": -6.574897203539722
+      }
+    },
+    "controls": {
+      "candidate_topic_fraction": 0.41406119485459475,
+      "candidate_explicit_stance_fraction": 0.013184779675392267,
+      "candidate_repertoire_fraction": 0.13202770602824576
+    },
+    "stance_audit": {
+      "A": {
+        "lula": [
+          472,
+          103,
+          0,
+          1
+        ],
+        "bolsonaro": [
+          504,
+          71,
+          2,
+          0
+        ]
+      },
+      "B": {
+        "lula": [
+          483,
+          113,
+          0,
+          1
+        ],
+        "bolsonaro": [
+          491,
+          103,
+          0,
+          2
+        ]
+      }
+    },
+    "representation": "template",
+    "coverage": [
+      2315121,
+      2312681,
+      594305
+    ],
+    "cohort_by_day_query": [
+      [
+        "2022-10-19",
+        "Bolsonaro only",
+        644295,
+        627166,
+        252282
+      ],
+      [
+        "2022-10-19",
+        "Lula only",
+        690402,
+        671851,
+        262888
+      ],
+      [
+        "2022-10-19",
+        "both",
+        224458,
+        221115,
+        91824
+      ],
+      [
+        "2022-10-20",
+        "Bolsonaro only",
+        926742,
+        888610,
+        348915
+      ],
+      [
+        "2022-10-20",
+        "Lula only",
+        515370,
+        488639,
+        186877
+      ],
+      [
+        "2022-10-20",
+        "both",
+        205619,
+        200493,
+        80954
+      ],
+      [
+        "2022-10-21",
+        "Bolsonaro only",
+        914652,
+        875847,
+        334932
+      ],
+      [
+        "2022-10-21",
+        "Lula only",
+        437734,
+        415624,
+        169345
+      ],
+      [
+        "2022-10-21",
+        "both",
+        210942,
+        205325,
+        81954
+      ]
+    ],
+    "sample_per_split": 4096,
+    "preparation_seconds": 9.154978028993355,
+    "score_seconds": 63.488894588983385,
+    "threads": 4,
+    "versions": {
+      "duckdb": "1.5.6",
+      "numpy": "1.26.4"
+    },
+    "input_sha256": {
+      "evidence": "8ba0564be0f5cde1e9d3ba25f5acb9a72f211a44a57b8eafdf0e116c9a4ffa9a",
+      "train": "657ceaf3b2369f8524555ccf0b945865f769f479800207b04b5ad7f51e4781d6",
+      "dev": "1863b0d0d87d586033c98b15c6af291bf9aeed25df0b3d45388f4424d5d03828",
+      "accounts": "8fc97d044b492e7c81922219aa5d84a0171570d4bc671a0623c55e7392fa5e59",
+      "labels": "0f53ca34a1ed5b0a9142bb3679eeca3ea0be3932de20d439d20ce3e18c0ca679"
+    }
+  },
+  "bigram": {
+    "fixed_coefficient_one_test_gain": 0.010684628664957474,
+    "candidate_authors": 77817,
+    "baseline_settings": [
+      0,
+      0,
+      0
+    ],
+    "repertoire_settings": [
+      0,
+      0,
+      1
+    ],
+    "calibration": {
+      "actions": 4096,
+      "sharers": 3480,
+      "mean_gain": 0.0026874077452285266,
+      "clustered_se": 0.0013192874636204948,
+      "baseline": -6.531913978447173,
+      "network": -6.531913978447173
+    },
+    "test": {
+      "actions": 4096,
+      "sharers": 3424,
+      "mean_gain": 0.010684628664957474,
+      "clustered_se": 0.0014077449903251854,
+      "baseline": -6.776167089941208,
+      "network": -6.776167089941208
+    },
+    "unseen": {
+      "actions": 2062,
+      "sharers": 1919,
+      "mean_gain": -0.000473354857162085,
+      "clustered_se": 0.0020987400883369436,
+      "baseline": -8.931645666492233,
+      "network": -8.931645666492233
+    },
+    "seen": {
+      "actions": 2034,
+      "sharers": 1733,
+      "mean_gain": 0.021996212746870226,
+      "clustered_se": 0.001840802857844599,
+      "baseline": -4.591016241933237,
+      "network": -4.591016241933237
+    },
+    "outside_top_percent": {
+      "actions": 965,
+      "sharers": 904,
+      "mean_gain": -0.018234258828423267,
+      "clustered_se": 0.003471523176328457,
+      "baseline": -11.901617768163844,
+      "network": -11.901617768163844
+    },
+    "new_originals": {
+      "actions": 4067,
+      "sharers": 3404,
+      "mean_gain": 0.01080905704521851,
+      "clustered_se": 0.0014140667039693293,
+      "baseline": -6.781159264768758,
+      "network": -6.781159264768758
+    },
+    "focal": {
+      "0": {
+        "actions": 2634,
+        "sharers": 2148,
+        "mean_gain": 0.014428062381858548,
+        "clustered_se": 0.0019008102666074609,
+        "baseline": -6.869779707368555,
+        "network": -6.869779707368555
+      },
+      "3": {
+        "actions": 1450,
+        "sharers": 1264,
+        "mean_gain": 0.0038734883292589565,
+        "clustered_se": 0.0019516739647190246,
+        "baseline": -6.574897203539722,
+        "network": -6.574897203539722
+      }
+    },
+    "controls": {
+      "candidate_topic_fraction": 0.41406119485459475,
+      "candidate_explicit_stance_fraction": 0.013184779675392267,
+      "candidate_repertoire_fraction": 0.8427721449040698
+    },
+    "stance_audit": {
+      "A": {
+        "lula": [
+          472,
+          103,
+          0,
+          1
+        ],
+        "bolsonaro": [
+          504,
+          71,
+          2,
+          0
+        ]
+      },
+      "B": {
+        "lula": [
+          483,
+          113,
+          0,
+          1
+        ],
+        "bolsonaro": [
+          491,
+          103,
+          0,
+          2
+        ]
+      }
+    },
+    "representation": "bigram",
+    "coverage": [
+      2315121,
+      2312681,
+      594305
+    ],
+    "cohort_by_day_query": [
+      [
+        "2022-10-19",
+        "Bolsonaro only",
+        644295,
+        627166,
+        252282
+      ],
+      [
+        "2022-10-19",
+        "Lula only",
+        690402,
+        671851,
+        262888
+      ],
+      [
+        "2022-10-19",
+        "both",
+        224458,
+        221115,
+        91824
+      ],
+      [
+        "2022-10-20",
+        "Bolsonaro only",
+        926742,
+        888610,
+        348915
+      ],
+      [
+        "2022-10-20",
+        "Lula only",
+        515370,
+        488639,
+        186877
+      ],
+      [
+        "2022-10-20",
+        "both",
+        205619,
+        200493,
+        80954
+      ],
+      [
+        "2022-10-21",
+        "Bolsonaro only",
+        914652,
+        875847,
+        334932
+      ],
+      [
+        "2022-10-21",
+        "Lula only",
+        437734,
+        415624,
+        169345
+      ],
+      [
+        "2022-10-21",
+        "both",
+        210942,
+        205325,
+        81954
+      ]
+    ],
+    "sample_per_split": 4096,
+    "preparation_seconds": 21.846768010000233,
+    "score_seconds": 61.922970916028135,
+    "threads": 4,
+    "versions": {
+      "duckdb": "1.5.6",
+      "numpy": "1.26.4"
+    },
+    "input_sha256": {
+      "evidence": "8ba0564be0f5cde1e9d3ba25f5acb9a72f211a44a57b8eafdf0e116c9a4ffa9a",
+      "train": "657ceaf3b2369f8524555ccf0b945865f769f479800207b04b5ad7f51e4781d6",
+      "dev": "1863b0d0d87d586033c98b15c6af291bf9aeed25df0b3d45388f4424d5d03828",
+      "accounts": "8fc97d044b492e7c81922219aa5d84a0171570d4bc671a0623c55e7392fa5e59",
+      "labels": "0f53ca34a1ed5b0a9142bb3679eeca3ea0be3932de20d439d20ce3e18c0ca679"
+    }
+  },
+  "runtime_comparison": {
+    "parallel": true,
+    "blas_threads_each": 4,
+    "workers_each": 4,
+    "wall_seconds": {
+      "template": 73.41,
+      "bigram": 84.46
+    },
+    "peak_rss_kib": {
+      "template": 3598844,
+      "bigram": 4027028
+    },
+    "pilot_per_split": 64,
+    "pilot_wall_seconds": {
+      "template": 8.36,
+      "bigram": 19.12
+    }
+  }
+}
