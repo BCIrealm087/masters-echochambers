@@ -14,7 +14,7 @@ These instructions apply throughout `BCIrealm087/masters-echochambers`, the work
 ## Milestones and the research record
 
 - Keep [STATUS.md](STATUS.md) as the single record of the current milestone and task. At task start, give the objective, status and completion condition. At meaningful checkpoints, record what changed, link the evidence, and note any blocker or open decision. At completion, date the handoff, summarize the result and update the active task.
-- Before archiving a research change or revising the front page, follow [readme-protocol](readme-protocol). Check whether the change affects the public article and update it with the supporting work when it does. Do this as part of the handoff without waiting for a separate README request.
+- Only open [readme-protocol](readme-protocol) for an explicit user request to review or update the root README.md. Edit the article or regenerate its figure only when the user requests an update. Skip README work during routine research handoffs.
 - Archive substantive work on GitHub as it progresses. Commit the relevant documents, code or shareable results together with the tracker update. Use relative links to the evidence so a later reader can follow the history from a checkout.
 - Make routine organizational decisions within the agreed scope. Record consequential choices and their rationale near the affected work. Respect the stage boundary set by the researcher. For setup, report completion before beginning another milestone.
 

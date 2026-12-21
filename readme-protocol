@@ -4,7 +4,7 @@ The front page is a short scientific article for computer scientists and politic
 
 ## When to run this procedure
 
-At each research handoff, apply this procedure before committing the work. AGENTS.md makes the check part of the assistant's normal workflow. Also run it on a direct request to refresh the article. Use the repository root as the working directory.
+Run this procedure only when the user explicitly requests a review or update of the root README.md. For a review alone, report findings and stop before editing. For a targeted request, limit the work and checks to the requested scope. Use the repository root as the working directory.
 
 1. Read STATUS.md, README.md and the current study plan. Inspect the working changes and the research history since the last article revision. These commands help recover changes from earlier sessions.
 
@@ -12,7 +12,7 @@ At each research handoff, apply this procedure before committing the work. AGENT
    git log --oneline "$(git log -1 --format=%H -- README.md)"..HEAD -- STATUS.md docs/reports docs/figures scripts
    git status --short
 
-2. Ask whether the evidence changes the question, population, design, estimate, uncertainty, interpretation, figure or future direction presented to readers. Update the article in the same handoff if any answer changes. A correction to a denominator or a failed robustness check can matter as much as a new result. Routine setup, delivery, speedups and interim job status belong in the research record. If the article already reflects the evidence, skip the edit.
+2. Check whether the evidence changes the question, population, design, estimate, uncertainty, interpretation, figure or future direction presented to readers. A correction to a denominator or a failed robustness check can matter as much as a new result. Routine setup, delivery, speedups and interim job status belong in the research record. If the article already reflects the evidence, skip the edit.
 3. Use the latest dated report for each affected result, its governing protocol and its aggregate output. Follow corrections and superseding reports from STATUS.md. Work from shareable evidence. Keep the reserved evaluation interval closed during editorial work.
 
 ## Build the evidence before writing
