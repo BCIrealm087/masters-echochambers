@@ -4,7 +4,7 @@ Last updated 2026-12-21.
 
 | Current milestone | Current task | Status |
 | --- | --- | --- |
-| M6 · Language and repost prediction | [Validate language controls and refine the matched comparison](docs/reports/m6-development-benchmark.md#decision-before-opening-the-reserve) | First development benchmark complete. October 22–24 reserved from scoring. |
+| M6 · Language and repost prediction | [Set the scope of the language-prediction evaluation](docs/reports/m6-development-controls.md#decision-before-evaluation) | Development control audit complete. October 22–24 reserved from scoring. |
 
 ## M6 · Language and repost prediction
 
@@ -13,6 +13,8 @@ Last updated 2026-12-21.
 **Readiness handoff, 2026-12-21.** The [outcome-blind audit](docs/reports/m6-language-prediction-readiness.md) identified October 22–24 as the candidate reserve and 2,452,087 eligible actions with a known author and at least three earlier qualifying posts for both endpoints. The next task is a development-only matched benchmark. Complete it after verifying feature provenance, candidate normalization, topic and stance controls, computation cost and a score-ready protocol. Keep the reserve closed to prediction scoring until the protocol is frozen.
 
 **Development benchmark handoff, 2026-12-21.** The [matched benchmark](docs/reports/m6-development-benchmark.md) verified exact normalization on common author support. Bigram similarity improved the October 21 development log score chiefly on familiar ties and high-volume authors. The current topic and stance proxies do not establish a controlled language effect. Validate the controls and refine the comparison in development before freezing a reserve test.
+
+**Development control audit handoff, 2026-12-21.** The [criticism validation and matched lexical sensitivity](docs/reports/m6-development-controls.md) found limited transfer for the classifier and zero calibrated bigram weight once single-word similarity was shared. The archived labels cover candidate criticism. Evaluating prediction beyond topic and stance requires independent references for those constructs. Set the scope before freezing a reserve comparison.
 
 ## M5 · Text coverage and attribution
 

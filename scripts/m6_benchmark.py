@@ -24,7 +24,7 @@ SEED = "m6-development-v1"
 CUTOFF = 1666148400  # 2022-10-19 00:00 America/Sao_Paulo
 
 
-def prepare(db, corpus, evidence, train, dev, accounts, labels, size, representation):
+def prepare(db, corpus, evidence, train, dev, accounts, labels, size, representation, unigram_control=False):
     verify_inputs(train, accounts, labels, False)
     verify_inputs(dev, accounts, labels, True)
     db.register("groups", {"account": np.load(accounts), "label": np.load(labels)})
@@ -109,10 +109,24 @@ def prepare(db, corpus, evidence, train, dev, accounts, labels, size, representa
             ORDER BY slot LIMIT 256;
             CREATE TABLE repertoire AS SELECT account,slot FROM phrases JOIN phrase_vocab USING(phrase)
         """)
+    if unigram_control:
+        db.execute(r"""
+            CREATE TABLE words AS
+            SELECT DISTINCT account, unnest(regexp_extract_all(
+                regexp_replace(lower(body), 'https?://[^ ]+|@[a-z0-9_]+', ' ', 'g'),
+                '[#]?[\p{L}\p{M}]{2,}')) AS word
+            FROM bodies WHERE account IN (SELECT account FROM authors UNION SELECT sharer FROM sample);
+            CREATE TABLE word_vocab AS
+            SELECT word,row_number() OVER(ORDER BY authors DESC,word)-1 AS slot
+            FROM (SELECT word,count(*) AS authors FROM words SEMI JOIN authors USING(account)
+                  GROUP BY word HAVING authors>=2)
+            ORDER BY slot LIMIT 256;
+            CREATE TABLE unigrams AS SELECT account,slot FROM words JOIN word_vocab USING(word);
+        """)
     return coverage, cohort
 
 
-def profiles(db):
+def profiles(db, unigram_control):
     data = db.execute("""
         SELECT a.account,coalesce(g.label,-1) AS label,coalesce(a.popularity,0) AS popularity,
                coalesce(c.posts,0) AS posts, c.* EXCLUDE(account,posts)
@@ -126,14 +140,20 @@ def profiles(db):
     # The omitted collection category is the residual share.
     covariates = np.column_stack([1-covariates[:,0]-covariates[:,1], covariates])
     covariates[data["posts"]==0] = 0
-    repertoire = np.zeros((len(accounts),256),dtype=np.float32)
-    pairs = db.execute("""
-        SELECT r.account,r.slot FROM repertoire r WHERE account IN
+    repertoire = profile_matrix(db, accounts, "repertoire")
+    unigrams = profile_matrix(db, accounts, "unigrams") if unigram_control else None
+    return accounts, data, covariates, repertoire, unigrams
+
+
+def profile_matrix(db, accounts, table):
+    matrix = np.zeros((len(accounts),256),dtype=np.float32)
+    pairs = db.execute(f"""
+        SELECT r.account,r.slot FROM {table} r WHERE account IN
         (SELECT account FROM authors UNION SELECT sharer FROM sample)
     """).fetchnumpy()
-    repertoire[np.searchsorted(accounts,pairs["account"]),pairs["slot"]] = 1
-    repertoire /= np.maximum(np.linalg.norm(repertoire,axis=1,keepdims=True),1)
-    return accounts, data, covariates, repertoire
+    matrix[np.searchsorted(accounts,pairs["account"]),pairs["slot"]] = 1
+    matrix /= np.maximum(np.linalg.norm(matrix,axis=1,keepdims=True),1)
+    return matrix
 
 
 def history_mass(popularity, context, own, past_index, past_weight, same):
@@ -164,8 +184,8 @@ def verify():
         np.testing.assert_allclose(mass/mass.sum(),[reference.get(a,0) for a in risk],atol=1e-12)
 
 
-def score(db):
-    accounts, data, controls, repertoire = profiles(db)
+def score(db, unigram_control=False):
+    accounts, data, controls, repertoire, unigrams = profiles(db, unigram_control)
     support = np.flatnonzero(data["popularity"]>0)
     support_ids = accounts[support]
     sampled = db.execute("SELECT * FROM sample ORDER BY test,post_id").fetchnumpy()
@@ -194,6 +214,7 @@ def score(db):
     unseen = np.empty(len(values),dtype=bool)
     support_cov = controls[support].astype(np.float32)
     support_repertoire = repertoire[support]
+    support_words = unigrams[support] if unigram_control else None
     sharers = np.searchsorted(accounts,sampled["sharer"])
     choices = np.searchsorted(support_ids,sampled["author"])
     for start in range(0,len(values),32):
@@ -202,6 +223,7 @@ def score(db):
         topic = controls[writer,:9].astype(np.float32) @ support_cov[:,:9].T
         stance = controls[writer,9:].astype(np.float32) @ support_cov[:,9:].T
         language = repertoire[writer] @ support_repertoire.T
+        words = unigrams[writer] @ support_words.T if unigram_control else None
         for i in range(start, stop):
             j = i-start
             sharer = sampled["sharer"][i]
@@ -214,6 +236,8 @@ def score(db):
                                 context_counts[sampled["membership"][i]],own,dest,
                                 weight*np.exp2(-(sampled["action_second"][i]-CUTOFF)/86400),
                                 data["label"][support]==sampled["label"][i])
+            if unigram_control:
+                mass *= np.exp(words[j])
             for col,(t,s,l) in enumerate(combinations):
                 tilted = mass*np.exp(t*topic[j]+s*stance[j]+l*language[j])
                 total = tilted.sum()
@@ -227,11 +251,13 @@ def score(db):
     extended = max((i for i,key in enumerate(combinations) if key[:2]==combinations[base][:2]),
                    key=lambda i:means[i])
     criterion = values[:,extended]-values[:,base]
+    fixed = combinations.index((*combinations[base][:2],1))
+    fixed_criterion = values[:,fixed]-values[:,base]
 
-    def summary(mask):
+    def summary(mask, gains=criterion):
         if mask.sum()==0:
             return {"actions":0}
-        y = criterion[mask]
+        y = gains[mask]
         groups, cluster = np.unique(sampled["sharer"][mask],return_inverse=True)
         average = y.mean()
         residuals = np.bincount(cluster,weights=y-average)
@@ -243,10 +269,14 @@ def score(db):
 
     top = np.argsort(data["popularity"][support])[-max(1,len(support)//100):]
     train_target = db.execute("SELECT DISTINCT target FROM history WHERE target IN (SELECT target FROM sample)").fetchnumpy()["target"]
-    fixed = next(i for i,key in enumerate(combinations) if key==(*combinations[base][:2],1))
-    test_language = values[test,fixed]-values[test,base]
     return dict(
-        fixed_coefficient_one_test_gain=float(test_language.mean()),
+        fixed_coefficient_one_test_gain=float(fixed_criterion[test].mean()),
+        fixed_coefficient_one={
+            "test":summary(test,fixed_criterion),
+            "seen":summary(test & ~unseen,fixed_criterion),
+            "unseen":summary(test & unseen,fixed_criterion),
+            "outside_top_percent":summary(test & ~np.isin(choices,top),fixed_criterion),
+        },
         candidate_authors=len(support),baseline_settings=combinations[base],
         repertoire_settings=combinations[extended],calibration=summary(~test),test=summary(test),
         unseen=summary(test & unseen),seen=summary(test & ~unseen),
@@ -287,6 +317,7 @@ def main():
         parser.add_argument(name,type=Path)
     parser.add_argument("--size",type=int,default=1024)
     parser.add_argument("--representation",choices=("template","bigram"),default="template")
+    parser.add_argument("--unigram-control",action="store_true")
     parser.add_argument("--authored-annotations",type=Path)
     parser.add_argument("--threads",type=int,default=4)
     args = parser.parse_args()
@@ -295,12 +326,12 @@ def main():
     with duckdb.connect(config={"threads":args.threads,"memory_limit":"8GB",
                                 "temp_directory":str(args.output.parent/"spill")}) as db:
         coverage,cohort = prepare(db,args.corpus,args.evidence,args.train,args.dev,
-                                  args.accounts,args.labels,args.size,args.representation)
+                                  args.accounts,args.labels,args.size,args.representation,args.unigram_control)
         prepared = perf_counter()
-        report = score(db)
+        report = score(db,args.unigram_control)
     if args.authored_annotations:
         report["stance_audit"] = audit_stance(args.authored_annotations)
-    report.update(representation=args.representation,coverage=coverage,cohort_by_day_query=cohort,sample_per_split=args.size,
+    report.update(representation=args.representation,unigram_control=args.unigram_control,coverage=coverage,cohort_by_day_query=cohort,sample_per_split=args.size,
                   preparation_seconds=prepared-began,score_seconds=perf_counter()-prepared,
                   threads=args.threads,versions={"duckdb":duckdb.__version__,"numpy":np.__version__},
                   input_sha256={k:digest(getattr(args,k)) for k in ("evidence","train","dev","accounts","labels")})
